@@ -6190,5 +6190,56 @@
     "fb_id": "2131855614362607"
    }
   ]
+ },
+ {
+  "time": "2026-11-28T20:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-11-28T20:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/46173497161",
+  "topic": "answering customers in any language automatically",
+  "pillar": "answering customers in any language automatically",
+  "hook": "Stop letting language barriers block your sales.",
+  "caption": "Language barriers shouldn't stop your business from growing internationally. When foreign customers visit your website at night, waiting hours for a reply loses the sale.\n\nVelosyntech answers website visitors in any language automatically, turning traffic into booked demos around the clock.\n\nComment DEMO and we'll send you a free demo in DM.\n\n#Velosyntech #AI #Automation #Business #Growth",
+  "hook_type": "pain",
+  "hook_options": [
+   {
+    "text": "Myth: You need translators to sell globally.",
+    "type": "myth"
+   },
+   {
+    "text": "Stop letting language barriers block your sales.",
+    "type": "pain"
+   },
+   {
+    "text": "How do you reply to foreign buyers instantly?",
+    "type": "question"
+   }
+  ],
+  "style": "story",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "plan": {
+   "style": "story",
+   "theme": "light",
+   "palette": "tangerine",
+   "business": "cafe",
+   "story_type": "myth_bust",
+   "sets": [
+    "home",
+    "office",
+    "shop",
+    "stage"
+   ],
+   "names": [
+    "Leo",
+    "Zoe"
+   ]
+  },
+  "ig_id": "18118823633031969",
+  "permalink": "https://www.instagram.com/reel/DgS3lvtAFKk/",
+  "fb_id": "1334978105391034",
+  "fb_link": "https://www.facebook.com/reel/1334978105391034",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
