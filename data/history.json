@@ -6156,5 +6156,22 @@
   "fb_link": "https://www.facebook.com/reel/1167687418939770",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-11-28T19:01+02:00",
+  "type": "carousel",
+  "mode": "scheduled",
+  "slot": "carousel@2026-11-28T19:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/46168168865",
+  "topic": "myths vs facts about AI chatbots for small businesses",
+  "pillar": "myths vs facts about AI chatbots for small businesses",
+  "hook": "AI chatbots are *too complex*",
+  "caption": "Most small business owners miss out on growth because outdated myths keep them stuck in manual workflows. They think AI requires massive budgets or painful tech setups that drain time.\n\nThe truth is much simpler. Modern website assistants launch fast, sound completely human, and handle your repetitive customer questions while you sleep.\n\nWhich of these myths have you heard before?\n\n#SmallBusiness #Automation #BusinessGrowth #ArtificialIntelligence #CustomerService\n\n#SmallBusiness #Automation #BusinessGrowth #ArtificialIntelligence #CustomerService",
+  "ig_id": "18103504073424682",
+  "permalink": "https://www.instagram.com/p/DgSvvTJmruz/",
+  "fb_id": "1491182390739007_122112066813546258",
+  "fb_link": "https://www.facebook.com/1491182390739007_122112066813546258",
+  "status": "posted",
+  "repost": "ok"
  }
 ]

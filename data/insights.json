@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T14:01+00:00",
- "posts_measured": 124,
+ "updated": "2026-11-28T17:01+00:00",
+ "posts_measured": 125,
  "basic_only": false,
  "by_type": {
   "reel": {
-   "avg": 132.1,
-   "n": 89
+   "avg": 131.8,
+   "n": 90
   },
   "carousel": {
    "avg": 141.5,
@@ -18,8 +18,8 @@
    "n": 21
   },
   "liquid_glass": {
-   "avg": 132.4,
-   "n": 16
+   "avg": 131.2,
+   "n": 17
   },
   "story": {
    "avg": 133.9,
@@ -32,8 +32,8 @@
    "n": 13
   },
   "losing customers because nobody replies fast enough": {
-   "avg": 132.9,
-   "n": 23
+   "avg": 132.1,
+   "n": 24
   },
   "turning website visitors into leads and booked demos": {
    "avg": 132.5,
@@ -62,8 +62,8 @@
  },
  "by_hook_type": {
   "pain": {
-   "avg": 133.3,
-   "n": 40
+   "avg": 132.8,
+   "n": 41
   },
   "question": {
    "avg": 129.1,
@@ -140,8 +140,8 @@
    "n": 1
   },
   "16:01": {
-   "avg": 126.1,
-   "n": 11
+   "avg": 124.9,
+   "n": 12
   },
   "19:01": {
    "avg": 140.6,
