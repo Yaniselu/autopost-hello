@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-28T17:01+00:00",
- "posts_measured": 125,
+ "updated": "2026-11-28T17:31+00:00",
+ "posts_measured": 126,
  "basic_only": false,
  "by_type": {
   "reel": {
@@ -8,8 +8,8 @@
    "n": 90
   },
   "carousel": {
-   "avg": 141.5,
-   "n": 35
+   "avg": 140.4,
+   "n": 36
   }
  },
  "by_style": {
@@ -52,8 +52,8 @@
    "n": 23
   },
   "myths vs facts about AI chatbots for small businesses": {
-   "avg": 132.6,
-   "n": 5
+   "avg": 127.0,
+   "n": 6
   },
   "what happens after hours when your website gets a question": {
    "avg": 122.5,
@@ -144,8 +144,8 @@
    "n": 12
   },
   "19:01": {
-   "avg": 140.6,
-   "n": 11
+   "avg": 137.2,
+   "n": 12
   },
   "20:54": {
    "avg": 137.2,

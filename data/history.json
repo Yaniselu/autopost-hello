@@ -6173,5 +6173,22 @@
   "fb_link": "https://www.facebook.com/1491182390739007_122112066813546258",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-11-28T19:31+02:00",
+  "type": "story",
+  "mode": "scheduled",
+  "slot": "story@2026-11-28T19:30:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/46170838483",
+  "topic": "Most website visitors leave instantly",
+  "hook": "Most website visitors leave instantly",
+  "caption": "Most website visitors leave instantly — If you do not reply in seconds, they buy from your competitor instead. Request a demo.",
+  "status": "posted",
+  "stories": [
+   {
+    "ig_id": "18173755063476549",
+    "fb_id": "2131855614362607"
+   }
+  ]
  }
 ]
