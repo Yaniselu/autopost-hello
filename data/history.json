@@ -6430,5 +6430,22 @@
   "fb_link": "https://www.facebook.com/1491182390739007_122112352845546258",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-11-29T15:31+02:00",
+  "type": "story",
+  "mode": "scheduled",
+  "slot": "story@2026-11-29T15:30:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/46267815966",
+  "topic": "Nighttime traffic leaks revenue",
+  "hook": "Nighttime traffic leaks revenue",
+  "caption": "Nighttime traffic leaks revenue — Most website visitors arrive after closing time. If your site stays silent, you lose them.",
+  "status": "posted",
+  "stories": [
+   {
+    "ig_id": "18158658880532830",
+    "fb_id": "1218218393864303"
+   }
+  ]
  }
 ]
