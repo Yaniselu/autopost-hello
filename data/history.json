@@ -6447,5 +6447,44 @@
     "fb_id": "1218218393864303"
    }
   ]
+ },
+ {
+  "time": "2026-11-29T16:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-11-29T16:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/46270457243",
+  "topic": "simple n8n automations that save hours every week",
+  "pillar": "simple n8n automations that save hours every week",
+  "hook": "Stop *wasting* hours on weekly tasks",
+  "caption": "Administrative busywork is quietly draining the hours you should be spending on actual business growth. When you spend your day moving data between apps and doing manual checks, you have zero time left for strategy.\n\nThe fix is setting up basic workflows that run quietly in the background. They handle the repetitive steps so you don't have to touch them.\n\nTake back control of your schedule and focus on high-value work instead.\n\nComment DEMO and we'll send you a free demo in DM.\n\n#businessautomation #savetime #workflowautomation #productivityhacks #scaleup",
+  "hook_type": "pain",
+  "hook_options": [
+   {
+    "text": "Stop *wasting* hours on weekly tasks",
+    "type": "pain"
+   },
+   {
+    "text": "Three *simple* workflows save your time",
+    "type": "number"
+   },
+   {
+    "text": "Why do manual work when *automations* exist?",
+    "type": "question"
+   }
+  ],
+  "style": "liquid_glass",
+  "voice": "en-US-BrianMultilingualNeural",
+  "plan": {
+   "style": "liquid_glass",
+   "theme": "light",
+   "palette": "emerald"
+  },
+  "ig_id": "18118684748170769",
+  "permalink": "https://www.instagram.com/reel/DgVAIUVsSA9/",
+  "fb_id": "1831261231456628",
+  "fb_link": "https://www.facebook.com/reel/1831261231456628",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
