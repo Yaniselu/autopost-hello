@@ -2707,5 +2707,26 @@
   "hour": "10:01",
   "time": "2026-11-29T10:01+02:00",
   "permalink": "https://www.instagram.com/reel/DgUY4eevEOL/"
+ },
+ "17957659314315114": {
+  "fetched": "2026-11-29T11:01:25.894688+00:00",
+  "metrics": {
+   "views": 92,
+   "reach": 42,
+   "likes": 1,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 2
+  },
+  "score": 114.31,
+  "type": "reel",
+  "style": "story",
+  "pillar": "customer support questions an AI can handle for you",
+  "hook_type": "pain",
+  "hook": "Your entire workday is stolen by repetitive customer questions.",
+  "hour": "10:31",
+  "time": "2026-11-29T10:31+02:00",
+  "permalink": "https://www.instagram.com/reel/DgUbmpivxcC/"
  }
 }
