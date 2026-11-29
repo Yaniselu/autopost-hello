@@ -6359,5 +6359,59 @@
   "fb_link": "https://www.facebook.com/reel/1117115637992656",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-11-29T10:31+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-11-29T10:30:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/46242932173",
+  "topic": "customer support questions an AI can handle for you",
+  "pillar": "customer support questions an AI can handle for you",
+  "hook": "Your entire workday is stolen by repetitive customer questions.",
+  "caption": "Most business owners lose hours every single week typing out the exact same answers: operating hours, service prices, shipping estimates, and appointment availability.\n\nWhen you are stuck answering basic support inquiries from morning until midnight, you cannot focus on actual revenue-driving work. Even worse, delaying a reply means an interested customer walks right to your competitor.\n\nAn AI website assistant handles standard customer questions 24/7 in seconds, captures visitor details, and logs booked appointments without touching your team's schedule.\n\nComment DEMO and we'll send you a free demo in DM.\n\n#businessautomation #customersupport #smallbizowner #speedtolead #n8n",
+  "hook_type": "pain",
+  "hook_options": [
+   {
+    "text": "Your entire workday is stolen by repetitive customer questions.",
+    "type": "pain"
+   },
+   {
+    "text": "How many times did you type your store hours today?",
+    "type": "question"
+   },
+   {
+    "text": "Basic website questions are quietly eating your profit margins.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "story",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "plan": {
+   "style": "story",
+   "theme": "light",
+   "palette": "cobalt",
+   "business": "store",
+   "story_type": "day_in_life",
+   "sets": [
+    "home",
+    "office",
+    "park",
+    "shop",
+    "street",
+    "warehouse"
+   ],
+   "names": [
+    "Toby",
+    "Chloe",
+    "Liam"
+   ]
+  },
+  "ig_id": "17957659314315114",
+  "permalink": "https://www.instagram.com/reel/DgUbmpivxcC/",
+  "fb_id": "1163132069558240",
+  "fb_link": "https://www.facebook.com/reel/1163132069558240",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
