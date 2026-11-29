@@ -6241,5 +6241,58 @@
   "fb_link": "https://www.facebook.com/reel/1334978105391034",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-11-29T08:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-11-29T08:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/46231559417",
+  "topic": "answering customers in any language automatically",
+  "pillar": "answering customers in any language automatically",
+  "hook": "Language barriers are quietly costing you foreign website buyers.",
+  "caption": "Thirty years ago, getting an inquiry in another language meant dictionaries, delayed faxes, and lost deals. Most international clients simply walked away before you could formulate a reply.\n\nToday, buyer expectations haven't changed—they still want immediate answers in their native language. What HAS changed is the tech behind your website.\n\nWith Velosyntech AI assistants built on n8n, your site answers every question in any language 24/7, captures intent, and books sales automatically while you sleep.\n\nAre you missing out on foreign visitors because of language barriers?\n\nComment DEMO and we'll send you a free demo in DM.\n\n#AIAssistant #WorkflowAutomation #n8n #CustomerSupportAI #SmallBusinessGrowth",
+  "hook_type": "pain",
+  "hook_options": [
+   {
+    "text": "How businesses handled international customers in 1995 vs today.",
+    "type": "curiosity"
+   },
+   {
+    "text": "Language barriers are quietly costing you foreign website buyers.",
+    "type": "pain"
+   },
+   {
+    "text": "Your website can now speak 50+ languages automatically.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "story",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "plan": {
+   "style": "story",
+   "theme": "light",
+   "palette": "coral",
+   "business": "bakery",
+   "story_type": "time_travel",
+   "sets": [
+    "home",
+    "office",
+    "shop",
+    "stage",
+    "warehouse"
+   ],
+   "names": [
+    "Bruno",
+    "Elena",
+    "Mark"
+   ]
+  },
+  "ig_id": "18029981897875429",
+  "permalink": "https://www.instagram.com/reel/DgUKYD3B0iG/",
+  "fb_id": "1178570841175992",
+  "fb_link": "https://www.facebook.com/reel/1178570841175992",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
