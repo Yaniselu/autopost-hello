@@ -6311,5 +6311,53 @@
     "fb_id": "1188077583660579"
    }
   ]
+ },
+ {
+  "time": "2026-11-29T10:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-11-29T10:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/46240566128",
+  "topic": "answering customers in any language automatically",
+  "pillar": "answering customers in any language automatically",
+  "hook": "Speak every *language* instantly",
+  "caption": "Language barriers should never stop your business from growing across borders. When a potential customer lands on your site from another country, every second counts.\n\nInstead of losing them to translation issues, your website can converse fluently in any language 24/7. It turns international traffic into qualified leads automatically.\n\nExpand your reach without adding headcount.\n\nComment DEMO and we will send you a free demo in DM.\n\n#GlobalBusiness #AIAutomation #SmallBusiness #LeadGeneration #Velosyntech",
+  "hook_type": "bold_claim",
+  "hook_options": [
+   {
+    "text": "Speak every *language* instantly",
+    "type": "bold_claim"
+   },
+   {
+    "text": "Lost a sale to a *language* barrier?",
+    "type": "question"
+   },
+   {
+    "text": "Global *sales* made simple",
+    "type": "curiosity"
+   }
+  ],
+  "style": "cinematic",
+  "voice": "en-US-AvaMultilingualNeural",
+  "plan": {
+   "hook": "macro_pull",
+   "problem": "high_angle",
+   "solution": "phone_focus",
+   "result": "low_hero",
+   "cta": "duo_cta",
+   "bg": "grid",
+   "type": "typewriter",
+   "transition": "whip",
+   "finish_phone": "desert",
+   "finish_laptop": "spaceblack",
+   "theme": "light",
+   "palette": "emerald"
+  },
+  "ig_id": "18130233727986950",
+  "permalink": "https://www.instagram.com/reel/DgUY4eevEOL/",
+  "fb_id": "1117115637992656",
+  "fb_link": "https://www.facebook.com/reel/1117115637992656",
+  "status": "posted",
+  "repost": "ok"
  }
 ]

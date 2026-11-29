@@ -1,29 +1,29 @@
 {
- "updated": "2026-11-29T07:31+00:00",
- "posts_measured": 126,
+ "updated": "2026-11-29T08:01+00:00",
+ "posts_measured": 128,
  "basic_only": false,
  "by_type": {
   "reel": {
-   "avg": 131.9,
-   "n": 90
+   "avg": 133.4,
+   "n": 92
   },
   "carousel": {
-   "avg": 140.4,
+   "avg": 141.7,
    "n": 36
   }
  },
  "by_style": {
   "cinematic": {
-   "avg": 124.7,
+   "avg": 129.6,
    "n": 21
   },
   "liquid_glass": {
-   "avg": 131.3,
+   "avg": 132.1,
    "n": 17
   },
   "story": {
-   "avg": 133.9,
-   "n": 51
+   "avg": 134.3,
+   "n": 53
   }
  },
  "by_pillar": {
@@ -32,27 +32,27 @@
    "n": 13
   },
   "losing customers because nobody replies fast enough": {
-   "avg": 132.1,
+   "avg": 135.0,
    "n": 24
   },
   "turning website visitors into leads and booked demos": {
-   "avg": 132.5,
+   "avg": 134.8,
    "n": 21
   },
   "answering customers in any language automatically": {
-   "avg": 140.7,
-   "n": 21
+   "avg": 138.8,
+   "n": 23
   },
   "simple n8n automations that save hours every week": {
-   "avg": 134.4,
+   "avg": 135.6,
    "n": 17
   },
   "customer support questions an AI can handle for you": {
-   "avg": 135.0,
+   "avg": 136.6,
    "n": 23
   },
   "myths vs facts about AI chatbots for small businesses": {
-   "avg": 127.3,
+   "avg": 133.2,
    "n": 6
   },
   "what happens after hours when your website gets a question": {
@@ -62,11 +62,11 @@
  },
  "by_hook_type": {
   "pain": {
-   "avg": 132.9,
-   "n": 41
+   "avg": 133.4,
+   "n": 43
   },
   "question": {
-   "avg": 129.1,
+   "avg": 132.7,
    "n": 29
   },
   "bold_claim": {
@@ -78,11 +78,11 @@
    "n": 3
   },
   "number": {
-   "avg": 130.7,
+   "avg": 132.9,
    "n": 5
   },
   "curiosity": {
-   "avg": 132.8,
+   "avg": 132.9,
    "n": 8
   }
  },
@@ -108,23 +108,23 @@
    "n": 2
   },
   "20:01": {
-   "avg": 133.9,
-   "n": 14
-  },
-  "08:01": {
-   "avg": 132.6,
+   "avg": 135.2,
    "n": 15
   },
+  "08:01": {
+   "avg": 132.4,
+   "n": 16
+  },
   "10:01": {
-   "avg": 125.1,
+   "avg": 128.0,
    "n": 16
   },
   "10:31": {
-   "avg": 135.4,
+   "avg": 135.6,
    "n": 14
   },
   "13:01": {
-   "avg": 140.1,
+   "avg": 140.6,
    "n": 16
   },
   "18:54": {
@@ -140,11 +140,11 @@
    "n": 1
   },
   "16:01": {
-   "avg": 125.0,
+   "avg": 126.0,
    "n": 12
   },
   "19:01": {
-   "avg": 137.2,
+   "avg": 140.3,
    "n": 12
   },
   "20:54": {
@@ -152,7 +152,7 @@
    "n": 1
   },
   "20:55": {
-   "avg": 130.5,
+   "avg": 130.6,
    "n": 3
   },
   "08:04": {
@@ -188,7 +188,7 @@
    "n": 1
   },
   "17:46": {
-   "avg": 122.2,
+   "avg": 122.3,
    "n": 2
   },
   "19:55": {
@@ -200,7 +200,7 @@
    "n": 1
   },
   "10:11": {
-   "avg": 62.1,
+   "avg": 117.0,
    "n": 1
   }
  },
