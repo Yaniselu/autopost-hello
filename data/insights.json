@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-29T14:01+00:00",
- "posts_measured": 131,
+ "updated": "2026-11-29T17:01+00:00",
+ "posts_measured": 132,
  "basic_only": false,
  "by_type": {
   "reel": {
-   "avg": 132.6,
-   "n": 94
+   "avg": 132.4,
+   "n": 95
   },
   "carousel": {
    "avg": 141.2,
@@ -18,8 +18,8 @@
    "n": 22
   },
   "liquid_glass": {
-   "avg": 132.1,
-   "n": 17
+   "avg": 131.2,
+   "n": 18
   },
   "story": {
    "avg": 133.9,
@@ -44,8 +44,8 @@
    "n": 24
   },
   "simple n8n automations that save hours every week": {
-   "avg": 135.6,
-   "n": 17
+   "avg": 134.6,
+   "n": 18
   },
   "customer support questions an AI can handle for you": {
    "avg": 135.6,
@@ -62,8 +62,8 @@
  },
  "by_hook_type": {
   "pain": {
-   "avg": 133.0,
-   "n": 44
+   "avg": 132.6,
+   "n": 45
   },
   "question": {
    "avg": 132.7,
@@ -140,8 +140,8 @@
    "n": 1
   },
   "16:01": {
-   "avg": 126.0,
-   "n": 12
+   "avg": 125.3,
+   "n": 13
   },
   "19:01": {
    "avg": 140.3,
