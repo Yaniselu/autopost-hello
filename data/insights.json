@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-29T17:01+00:00",
- "posts_measured": 132,
+ "updated": "2026-11-29T17:31+00:00",
+ "posts_measured": 133,
  "basic_only": false,
  "by_type": {
   "reel": {
@@ -8,8 +8,8 @@
    "n": 95
   },
   "carousel": {
-   "avg": 141.2,
-   "n": 37
+   "avg": 140.1,
+   "n": 38
   }
  },
  "by_style": {
@@ -40,8 +40,8 @@
    "n": 21
   },
   "answering customers in any language automatically": {
-   "avg": 136.0,
-   "n": 24
+   "avg": 134.4,
+   "n": 25
   },
   "simple n8n automations that save hours every week": {
    "avg": 134.6,
@@ -144,8 +144,8 @@
    "n": 13
   },
   "19:01": {
-   "avg": 140.3,
-   "n": 12
+   "avg": 136.9,
+   "n": 13
   },
   "20:54": {
    "avg": 137.2,

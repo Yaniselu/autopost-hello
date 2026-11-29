@@ -6503,5 +6503,22 @@
   "fb_link": "https://www.facebook.com/1491182390739007_122112475491546258",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-11-29T19:31+02:00",
+  "type": "story",
+  "mode": "scheduled",
+  "slot": "story@2026-11-29T19:30:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/46289971169",
+  "topic": "Most website leads vanish instantly.",
+  "hook": "Most website leads vanish instantly.",
+  "caption": "Most website leads vanish instantly. — Over half of online shoppers expect a reply within minutes or they buy elsewhere.",
+  "status": "posted",
+  "stories": [
+   {
+    "ig_id": "17952745350348599",
+    "fb_id": "2708251519646401"
+   }
+  ]
  }
 ]
