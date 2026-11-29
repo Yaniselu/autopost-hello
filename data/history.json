@@ -6520,5 +6520,55 @@
     "fb_id": "2708251519646401"
    }
   ]
+ },
+ {
+  "time": "2026-11-29T20:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-11-29T20:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/46292760061",
+  "topic": "what happens after hours when your website gets a question",
+  "pillar": "what happens after hours when your website gets a question",
+  "hook": "Why is this closed shop always answering late night questions?",
+  "caption": "While you sleep, potential customers are visiting your website with urgent questions. If nobody replies instantly, they simply close the tab and move on to your competitor.\n\nVelosyntech builds smart AI assistants on n8n that answer your visitors 24/7 in any language, capturing leads while your doors are closed.\n\nStop losing after-hours traffic and start waking up to booked appointments.\n\nComment DEMO and we'll send you a free demo in DM.\n\n#businessautomation #leadgeneration #smallbusiness #n8n #velosyntech",
+  "hook_type": "curiosity",
+  "hook_options": [
+   {
+    "text": "Why is this closed shop always answering late night questions?",
+    "type": "curiosity"
+   },
+   {
+    "text": "Most websites go dark at night while customers keep buying.",
+    "type": "bold_claim"
+   },
+   {
+    "text": "How do you capture midnight website chats without staying awake?",
+    "type": "question"
+   }
+  ],
+  "style": "story",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "plan": {
+   "style": "story",
+   "theme": "light",
+   "palette": "coral",
+   "business": "restaurant",
+   "story_type": "secret",
+   "sets": [
+    "shop",
+    "stage",
+    "street"
+   ],
+   "names": [
+    "Ben",
+    "Mila"
+   ]
+  },
+  "ig_id": "17955358053354559",
+  "permalink": "https://www.instagram.com/reel/DgVcICiOIIE/",
+  "fb_id": "1885954542288028",
+  "fb_link": "https://www.facebook.com/reel/1885954542288028",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
