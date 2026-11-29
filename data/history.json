@@ -6294,5 +6294,22 @@
   "fb_link": "https://www.facebook.com/reel/1178570841175992",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-11-29T09:31+02:00",
+  "type": "story",
+  "mode": "scheduled",
+  "slot": "story@2026-11-29T09:30:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/46238312280",
+  "topic": "Most website visitors leave instantly",
+  "hook": "Most website visitors leave instantly",
+  "caption": "Most website visitors leave instantly — Over half of all online shoppers abandon sites if they cannot get an immediate answer to a pricing question.",
+  "status": "posted",
+  "stories": [
+   {
+    "ig_id": "18138448921680085",
+    "fb_id": "1188077583660579"
+   }
+  ]
  }
 ]
