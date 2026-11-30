@@ -6639,5 +6639,53 @@
     "fb_id": "1899964527841333"
    }
   ]
+ },
+ {
+  "time": "2026-11-30T10:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-11-30T10:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/46378113120",
+  "topic": "losing customers because nobody replies fast enough",
+  "pillar": "losing customers because nobody replies fast enough",
+  "hook": "Every *delayed* reply costs you money.",
+  "caption": "Waiting hours to answer a simple website question means handing paying customers directly to your competitors.\n\nBuyers expect instant answers. If your inbox sits empty while you are busy running your business, your website traffic is quietly leaking revenue.\n\nFix the delay and watch your conversion rates climb.\n\nComment DEMO and we'll send you a free demo in DM.\n\n#businessgrowth #sales #automation #smallbusiness #productivity",
+  "hook_type": "pain",
+  "hook_options": [
+   {
+    "text": "Every *delayed* reply costs you money.",
+    "type": "pain"
+   },
+   {
+    "text": "Why are you making buyers *wait*?",
+    "type": "question"
+   },
+   {
+    "text": "Speed wins every online *deal*.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "cinematic",
+  "voice": "en-US-BrianMultilingualNeural",
+  "plan": {
+   "hook": "rise_turn",
+   "problem": "screen_push",
+   "solution": "phone_focus",
+   "result": "phone_result",
+   "cta": "duo_cta",
+   "bg": "bokeh",
+   "type": "kinetic",
+   "transition": "zoom",
+   "finish_phone": "desert",
+   "finish_laptop": "spaceblack",
+   "theme": "light",
+   "palette": "emerald"
+  },
+  "ig_id": "18110513879215929",
+  "permalink": "https://www.instagram.com/reel/DgW9VVHsVsb/",
+  "fb_id": "1281822664164754",
+  "fb_link": "https://www.facebook.com/reel/1281822664164754",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
