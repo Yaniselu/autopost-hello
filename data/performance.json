@@ -2875,5 +2875,26 @@
   "hour": "10:31",
   "time": "2026-11-30T10:31+02:00",
   "permalink": "https://www.instagram.com/reel/DgXAXrDh1pD/"
+ },
+ "18097961561173584": {
+  "fetched": "2026-11-30T13:31:25.879883+00:00",
+  "metrics": {
+   "views": 160,
+   "reach": 35,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 0
+  },
+  "score": 127.04,
+  "type": "carousel",
+  "style": null,
+  "pillar": "simple n8n automations that save hours every week",
+  "hook_type": null,
+  "hook": "Stop *wasting* hours on manual tasks",
+  "hour": "13:01",
+  "time": "2026-11-30T13:01+02:00",
+  "permalink": "https://www.instagram.com/p/DgXQGXtDM4M/"
  }
 }

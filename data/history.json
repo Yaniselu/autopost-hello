@@ -6756,5 +6756,22 @@
   "fb_link": "https://www.facebook.com/1491182390739007_122112773517546258",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-11-30T15:31+02:00",
+  "type": "story",
+  "mode": "scheduled",
+  "slot": "story@2026-11-30T15:30:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/46429107715",
+  "topic": "Half of online buyers walk away",
+  "hook": "Half of online buyers walk away",
+  "caption": "Half of online buyers walk away — When a website takes more than five minutes to reply, most visitors close the tab for good.",
+  "status": "posted",
+  "stories": [
+   {
+    "ig_id": "18122448623083890",
+    "fb_id": "1452118210323580"
+   }
+  ]
  }
 ]
