@@ -6812,5 +6812,44 @@
   "fb_link": "https://www.facebook.com/reel/4525825107705643",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-11-30T16:06+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-11-30T16:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/46434574153",
+  "topic": "turning website visitors into leads and booked demos",
+  "pillar": "turning website visitors into leads and booked demos",
+  "hook": "Why most website *visitors* vanish instantly.",
+  "caption": "Getting traffic to your website is only half the battle. If visitors cannot talk to someone immediately, they close the tab and move on to your competitors.\n\nMost business owners miss out on revenue simply because they cannot reply to every chat, form, or question the second it comes in.\n\nAdding an automated assistant changes everything by engaging people instantly and booking calls while you focus on running your business.\n\nHow many potential clients leave your website every day without talking to you?\n\n#BusinessGrowth #LeadGeneration #Automation #SalesStrategy #SmallBusiness\n\n#BusinessGrowth #LeadGeneration #Automation #SalesStrategy #SmallBusiness",
+  "hook_type": "curiosity",
+  "hook_options": [
+   {
+    "text": "Are you *ignoring* your best leads?",
+    "type": "question"
+   },
+   {
+    "text": "Your website is *wasting* paying customers.",
+    "type": "bold_claim"
+   },
+   {
+    "text": "Why most website *visitors* vanish instantly.",
+    "type": "curiosity"
+   }
+  ],
+  "style": "liquid_glass",
+  "voice": "en-US-BrianMultilingualNeural",
+  "plan": {
+   "style": "liquid_glass",
+   "theme": "light",
+   "palette": "emerald"
+  },
+  "ig_id": "18097940498176185",
+  "permalink": "https://www.instagram.com/reel/DgXlXmIyuDF/",
+  "fb_id": "1729215528851864",
+  "fb_link": "https://www.facebook.com/reel/1729215528851864",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
