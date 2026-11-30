@@ -6570,5 +6570,57 @@
   "fb_link": "https://www.facebook.com/reel/1885954542288028",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-11-30T08:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-11-30T08:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/46363371843",
+  "topic": "an AI assistant answering website visitors 24/7 (before vs after)",
+  "pillar": "an AI assistant answering website visitors 24/7 (before vs after)",
+  "hook": "Two salon owners had 100 website visitors landing on their pages overnight.",
+  "caption": "When potential clients browse your website outside regular business hours, speed to lead makes all the difference.\n\nIf someone asks about pricing or availability at 10 PM and has to wait until morning for an email reply, they will likely book with a competitor who answers instantly.\n\nAn AI website assistant built on n8n handles questions, qualifies visitors, and books appointments 24/7 without adding headcount to your team.\n\nAre you missing leads after hours?\n\nComment DEMO and we'll send you a free demo in DM.\n\n#BusinessAutomation #AIAssistant #n8n #SmallBusinessGrowth #LeadGeneration",
+  "hook_type": "number",
+  "hook_options": [
+   {
+    "text": "What happens when 100 potential clients visit your website at night?",
+    "type": "question"
+   },
+   {
+    "text": "Your website is losing bookings while you sleep every single night.",
+    "type": "bold_claim"
+   },
+   {
+    "text": "Two salon owners had 100 website visitors landing on their pages overnight.",
+    "type": "number"
+   }
+  ],
+  "style": "story",
+  "voice": "en-US-AvaMultilingualNeural",
+  "plan": {
+   "style": "story",
+   "theme": "light",
+   "palette": "violet",
+   "business": "salon",
+   "story_type": "rivals",
+   "sets": [
+    "home",
+    "shop",
+    "stage",
+    "street"
+   ],
+   "names": [
+    "Felix",
+    "Rita",
+    "Sam"
+   ]
+  },
+  "ig_id": "18134937778828674",
+  "permalink": "https://www.instagram.com/reel/DgWvYrEhu4S/",
+  "fb_id": "1835695161004108",
+  "fb_link": "https://www.facebook.com/reel/1835695161004108",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
