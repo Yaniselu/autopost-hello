@@ -2896,5 +2896,47 @@
   "hour": "13:01",
   "time": "2026-11-30T13:01+02:00",
   "permalink": "https://www.instagram.com/p/DgXQGXtDM4M/"
+ },
+ "18062236163566332": {
+  "fetched": "2026-11-30T17:01:18.353830+00:00",
+  "metrics": {
+   "views": 101,
+   "reach": 38,
+   "likes": 1,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 1
+  },
+  "score": 116.62,
+  "type": "reel",
+  "style": "liquid_glass",
+  "pillar": "turning website visitors into leads and booked demos",
+  "hook_type": "curiosity",
+  "hook": "Turn clicks into *booked* meetings instantly.",
+  "hour": "16:01",
+  "time": "2026-11-30T16:01+02:00",
+  "permalink": "https://www.instagram.com/reel/DgXk8uyCkpH/"
+ },
+ "18097940498176185": {
+  "fetched": "2026-11-30T17:01:18.353830+00:00",
+  "metrics": {
+   "views": 88,
+   "reach": 39,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 0
+  },
+  "score": 112.22,
+  "type": "reel",
+  "style": "liquid_glass",
+  "pillar": "turning website visitors into leads and booked demos",
+  "hook_type": "curiosity",
+  "hook": "Why most website *visitors* vanish instantly.",
+  "hour": "16:06",
+  "time": "2026-11-30T16:06+02:00",
+  "permalink": "https://www.instagram.com/reel/DgXlXmIyuDF/"
  }
 }

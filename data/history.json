@@ -6851,5 +6851,22 @@
   "fb_link": "https://www.facebook.com/reel/1729215528851864",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-11-30T19:01+02:00",
+  "type": "carousel",
+  "mode": "scheduled",
+  "slot": "carousel@2026-11-30T19:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/46468434063",
+  "topic": "answering customers in any language automatically",
+  "pillar": "answering customers in any language automatically",
+  "hook": "Speak *Every* Language Online",
+  "caption": "International customers often leave your site if they cannot get answers in their native language. Missing out on global sales because of a communication gap is completely avoidable for your business.\n\nVelosyntech builds AI assistants that translate and answer website visitors instantly, turning international traffic into booked meetings around the clock.\n\nComment DEMO and we'll send you a free demo in DM.\n\n#GlobalBusiness #AIAutomation #SmallBusiness #LeadGeneration #Velosyntech",
+  "ig_id": "18146429074637276",
+  "permalink": "https://www.instagram.com/p/DgX5Q7ykmRj/",
+  "fb_id": "1491182390739007_122112904503546258",
+  "fb_link": "https://www.facebook.com/1491182390739007_122112904503546258",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
