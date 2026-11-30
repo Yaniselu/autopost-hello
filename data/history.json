@@ -6739,5 +6739,22 @@
   "fb_link": "https://www.facebook.com/reel/1843776596743609",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-11-30T13:01+02:00",
+  "type": "carousel",
+  "mode": "scheduled",
+  "slot": "carousel@2026-11-30T13:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/46405282320",
+  "topic": "simple n8n automations that save hours every week",
+  "pillar": "simple n8n automations that save hours every week",
+  "hook": "Stop *wasting* hours on manual tasks",
+  "caption": "Running a business means wearing too many hats, but you shouldn't spend your days on repetitive computer chores. Setting up simple automated workflows takes away the daily administrative drag so you can focus entirely on high-value work.\n\nWhen your tools talk to each other seamlessly, hours of manual entry vanish from your weekly to-do list. \n\nHow many hours do you waste on repetitive tasks every week?\n\n#automation #productivity #businessgrowth #workflow #smallbiz",
+  "ig_id": "18097961561173584",
+  "permalink": "https://www.instagram.com/p/DgXQGXtDM4M/",
+  "fb_id": "1491182390739007_122112773517546258",
+  "fb_link": "https://www.facebook.com/1491182390739007_122112773517546258",
+  "status": "posted",
+  "repost": "ok"
  }
 ]

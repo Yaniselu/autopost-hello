@@ -2854,5 +2854,26 @@
   "hour": "10:01",
   "time": "2026-11-30T10:01+02:00",
   "permalink": "https://www.instagram.com/reel/DgW9VVHsVsb/"
+ },
+ "18419341171094474": {
+  "fetched": "2026-11-30T11:01:27.052951+00:00",
+  "metrics": {
+   "views": 148,
+   "reach": 90,
+   "likes": 0,
+   "comments": 0,
+   "saved": 1,
+   "shares": 0,
+   "total_interactions": 1
+  },
+  "score": 130.1,
+  "type": "reel",
+  "style": "story",
+  "pillar": "turning website visitors into leads and booked demos",
+  "hook_type": "curiosity",
+  "hook": "What happens when a prospect tries booking on your site at midnight?",
+  "hour": "10:31",
+  "time": "2026-11-30T10:31+02:00",
+  "permalink": "https://www.instagram.com/reel/DgXAXrDh1pD/"
  }
 }
