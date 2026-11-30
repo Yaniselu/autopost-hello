@@ -6773,5 +6773,44 @@
     "fb_id": "1452118210323580"
    }
   ]
+ },
+ {
+  "time": "2026-11-30T16:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-11-30T16:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/46434266763",
+  "topic": "turning website visitors into leads and booked demos",
+  "pillar": "turning website visitors into leads and booked demos",
+  "hook": "Turn clicks into *booked* meetings instantly.",
+  "caption": "Getting traffic to your website is only half the battle. If visitors cannot talk to someone immediately, they close the tab and go straight to your competitors.\n\nAdding an automated assistant changes the math. Instead of hoping people fill out a static contact form, you engage them right when their interest is highest.\n\nThis turns passive browsers into active leads and puts qualified meetings on your calendar automatically.\n\nComment DEMO and we'll send you a free demo in DM.\n\n#LeadGeneration #BusinessGrowth #Automation #SalesStrategy #Velosyntech",
+  "hook_type": "curiosity",
+  "hook_options": [
+   {
+    "text": "Why do visitors *leave* without buying?",
+    "type": "question"
+   },
+   {
+    "text": "Your website is *ignoring* your best buyers.",
+    "type": "bold_claim"
+   },
+   {
+    "text": "Turn clicks into *booked* meetings instantly.",
+    "type": "curiosity"
+   }
+  ],
+  "style": "liquid_glass",
+  "voice": "en-US-BrianMultilingualNeural",
+  "plan": {
+   "style": "liquid_glass",
+   "theme": "light",
+   "palette": "emerald"
+  },
+  "ig_id": "18062236163566332",
+  "permalink": "https://www.instagram.com/reel/DgXk8uyCkpH/",
+  "fb_id": "4525825107705643",
+  "fb_link": "https://www.facebook.com/reel/4525825107705643",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
