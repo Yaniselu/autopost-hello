@@ -7014,5 +7014,53 @@
     "fb_id": "1681155013508874"
    }
   ]
+ },
+ {
+  "time": "2026-12-01T10:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-01T10:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/46603138655",
+  "topic": "answering customers in any language automatically",
+  "pillar": "answering customers in any language automatically",
+  "hook": "Lost a sale in *translation* today?",
+  "caption": "Language barriers quietly drain your online revenue every single week. When a buyer from overseas lands on your site and sees only your local tongue, they bounce immediately.\n\nExpanding globally does not require opening foreign offices or hiring multilingual support teams. Smart automation handles the translation and the chat instantly.\n\nStop letting foreign traffic slip away to competitors who speak their language.\n\nComment DEMO and we will send you a free demo in DM.\n\n#globalbusiness #automation #businesstips #leadgeneration #n8n",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Lost a sale in *translation* today?",
+    "type": "question"
+   },
+   {
+    "text": "Stop ignoring *global* buyers on your site.",
+    "type": "bold_claim"
+   },
+   {
+    "text": "3 ways to *translate* and close deals instantly.",
+    "type": "number"
+   }
+  ],
+  "style": "cinematic",
+  "voice": "en-US-AvaMultilingualNeural",
+  "plan": {
+   "hook": "lid_open",
+   "problem": "high_angle",
+   "solution": "side_track",
+   "result": "phone_result",
+   "cta": "phone_spin",
+   "bg": "spot",
+   "type": "caption",
+   "transition": "whip",
+   "finish_phone": "desert",
+   "finish_laptop": "silver",
+   "theme": "light",
+   "palette": "emerald"
+  },
+  "ig_id": "18364435756217849",
+  "permalink": "https://www.instagram.com/reel/DgZhiyJTXGs/",
+  "fb_id": "1289968620018527",
+  "fb_link": "https://www.facebook.com/reel/1289968620018527",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
