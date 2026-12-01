@@ -3022,5 +3022,26 @@
   "hour": "10:01",
   "time": "2026-12-01T10:01+02:00",
   "permalink": "https://www.instagram.com/reel/DgZhiyJTXGs/"
+ },
+ "18131358373965678": {
+  "fetched": "2026-12-01T11:02:02.291505+00:00",
+  "metrics": {
+   "views": 102,
+   "reach": 75,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 0
+  },
+  "score": 115.87,
+  "type": "reel",
+  "style": "story",
+  "pillar": "customer support questions an AI can handle for you",
+  "hook_type": "bold_claim",
+  "hook": "Three support mistakes are quietly costing your shop sales.",
+  "hour": "10:32",
+  "time": "2026-12-01T10:32+02:00",
+  "permalink": "https://www.instagram.com/reel/DgZko3_v9Sx/"
  }
 }
