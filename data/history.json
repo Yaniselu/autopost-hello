@@ -6946,5 +6946,56 @@
   "fb_link": "https://www.facebook.com/reel/1490973906308467",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-01T08:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-01T08:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/46587164788",
+  "topic": "simple n8n automations that save hours every week",
+  "pillar": "simple n8n automations that save hours every week",
+  "hook": "Ever tried booking a service at midnight and got zero replies?",
+  "caption": "Manual follow-ups and endless repetitive typing drain your time and let eager customers slip away.\n\nAutomating your core website tasks means inquiries turn into confirmed bookings while you focus on actual work.\n\nSet up smart flows that run 24/7 without adding headcount or complex setup.\n\nComment DEMO and we'll send you a free demo in DM.\n\n#automation #business #productivity #growth #ai",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Ever tried booking a service at midnight and got zero replies?",
+    "type": "question"
+   },
+   {
+    "text": "Manual data entry is silently stealing hours from your business.",
+    "type": "pain"
+   },
+   {
+    "text": "Stop wasting 10 hours a week on repetitive customer chats.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "story",
+  "voice": "en-US-BrianMultilingualNeural",
+  "plan": {
+   "style": "story",
+   "theme": "light",
+   "palette": "coral",
+   "business": "gym",
+   "story_type": "customer_pov",
+   "sets": [
+    "home",
+    "shop",
+    "stage",
+    "street"
+   ],
+   "names": [
+    "Evan",
+    "Cara"
+   ]
+  },
+  "ig_id": "18361321543171069",
+  "permalink": "https://www.instagram.com/reel/DgZTX1GPg4f/",
+  "fb_id": "1697093845457509",
+  "fb_link": "https://www.facebook.com/reel/1697093845457509",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
