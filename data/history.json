@@ -7219,5 +7219,55 @@
     "fb_id": "4358407274302838"
    }
   ]
+ },
+ {
+  "time": "2026-12-01T20:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-01T20:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/46709760368",
+  "topic": "losing customers because nobody replies fast enough",
+  "pillar": "losing customers because nobody replies fast enough",
+  "hook": "Slow replies hand your paying customers straight to competitors.",
+  "caption": "When potential customers visit your website with urgent questions, waiting hours for a reply means handing them directly to your competitors. Speed to lead is everything.\n\nVelosyntech answers your website visitors instantly, captures high-intent leads, and books demos automatically around the clock. No missed opportunities, zero manual busywork.\n\nReady to turn website traffic into paying customers while you sleep? 🚀\n\nComment DEMO and we'll send you a free demo in DM.\n\n#Velosyntech #BusinessAutomation #LeadGeneration #CustomerService #n8n",
+  "hook_type": "pain",
+  "hook_options": [
+   {
+    "text": "Slow replies hand your paying customers straight to competitors.",
+    "type": "pain"
+   },
+   {
+    "text": "Why do website visitors leave before you even say hello?",
+    "type": "question"
+   },
+   {
+    "text": "Waiting hours to reply means losing half your online sales.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "story",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "plan": {
+   "style": "story",
+   "theme": "light",
+   "palette": "tangerine",
+   "business": "restaurant",
+   "story_type": "disaster",
+   "sets": [
+    "office",
+    "shop",
+    "warehouse"
+   ],
+   "names": [
+    "Bruno",
+    "Cora"
+   ]
+  },
+  "ig_id": "18114818879215331",
+  "permalink": "https://www.instagram.com/reel/Dgal30ppZ1b/",
+  "fb_id": "1434707118826119",
+  "fb_link": "https://www.facebook.com/reel/1434707118826119",
+  "status": "posted",
+  "repost_error": "InstagramError: HTTP 400: {'message': 'The requested resource does not exist', 'code': 24, 'type': 'OAuthException', 'error_subcode': 2207006, 'is_transient': False, 'error_user_msg': 'The media with ID 18,102,306,305,442,245 cannot be found.', 'error_user_title': 'Media not found', 'fbtrace_id': 'A"
  }
 ]
