@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-01T06:02+00:00",
+ "updated": "2026-12-01T07:31+00:00",
  "posts_measured": 141,
  "basic_only": false,
  "by_type": {
   "reel": {
-   "avg": 132.7,
+   "avg": 132.8,
    "n": 101
   },
   "carousel": {
@@ -28,15 +28,15 @@
  },
  "by_pillar": {
   "an AI assistant answering website visitors 24/7 (before vs after)": {
-   "avg": 133.5,
+   "avg": 133.6,
    "n": 14
   },
   "losing customers because nobody replies fast enough": {
-   "avg": 133.2,
+   "avg": 133.3,
    "n": 25
   },
   "turning website visitors into leads and booked demos": {
-   "avg": 133.2,
+   "avg": 133.3,
    "n": 24
   },
   "answering customers in any language automatically": {
@@ -48,7 +48,7 @@
    "n": 19
   },
   "customer support questions an AI can handle for you": {
-   "avg": 136.2,
+   "avg": 136.3,
    "n": 24
   },
   "myths vs facts about AI chatbots for small businesses": {
@@ -108,11 +108,11 @@
    "n": 2
   },
   "20:01": {
-   "avg": 135.8,
+   "avg": 135.9,
    "n": 16
   },
   "08:01": {
-   "avg": 133.5,
+   "avg": 133.6,
    "n": 17
   },
   "10:01": {
@@ -172,7 +172,7 @@
    "n": 1
   },
   "08:02": {
-   "avg": 123.8,
+   "avg": 124.0,
    "n": 1
   },
   "19:56": {
@@ -180,11 +180,11 @@
    "n": 1
   },
   "16:03": {
-   "avg": 117.1,
+   "avg": 117.3,
    "n": 1
   },
   "11:26": {
-   "avg": 135.4,
+   "avg": 135.7,
    "n": 1
   },
   "17:46": {

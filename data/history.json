@@ -6997,5 +6997,22 @@
   "fb_link": "https://www.facebook.com/reel/1697093845457509",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-01T09:31+02:00",
+  "type": "story",
+  "mode": "scheduled",
+  "slot": "story@2026-12-01T09:30:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/46598925003",
+  "topic": "Buyers disappear in seconds",
+  "hook": "Buyers disappear in seconds",
+  "caption": "Buyers disappear in seconds — Over half of website visitors leave permanently if their questions are not answered immediately.",
+  "status": "posted",
+  "stories": [
+   {
+    "ig_id": "18047897963831651",
+    "fb_id": "1681155013508874"
+   }
+  ]
  }
 ]
