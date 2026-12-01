@@ -3064,5 +3064,26 @@
   "hour": "13:02",
   "time": "2026-12-01T13:02+02:00",
   "permalink": "https://www.instagram.com/p/DgZ1KDuDQGx/"
+ },
+ "18289560973291274": {
+  "fetched": "2026-12-01T17:01:32.623784+00:00",
+  "metrics": {
+   "views": 82,
+   "reach": 37,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 0
+  },
+  "score": 110.47,
+  "type": "reel",
+  "style": "liquid_glass",
+  "pillar": "an AI assistant answering website visitors 24/7 (before vs after)",
+  "hook_type": "number",
+  "hook": "3 *signs* your website is ignoring buyers.",
+  "hour": "16:04",
+  "time": "2026-12-01T16:04+02:00",
+  "permalink": "https://www.instagram.com/reel/DgaKI4Euf3e/"
  }
 }
