@@ -7146,5 +7146,44 @@
     "fb_id": "1482335430534664"
    }
   ]
+ },
+ {
+  "time": "2026-12-01T16:04+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-01T16:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/46662556200",
+  "topic": "an AI assistant answering website visitors 24/7 (before vs after)",
+  "pillar": "an AI assistant answering website visitors 24/7 (before vs after)",
+  "hook": "3 *signs* your website is ignoring buyers.",
+  "caption": "Traffic means nothing if visitors leave before anyone talks to them. Waiting hours to reply to a simple website question means handing paying customers directly to your competitors.\n\nAdding an automated assistant changes everything. It works around the clock, answers questions instantly, and secures meetings without adding extra work to your daily routine.\n\nHow fast do you usually reply to website inquiries?\n\nComment DEMO and we'll send you a free demo in DM.\n\n#businessautomation #leadgeneration #aiassistants #smallbiz #websitetips",
+  "hook_type": "number",
+  "hook_options": [
+   {
+    "text": "Are you losing *sleep* over missed leads?",
+    "type": "question"
+   },
+   {
+    "text": "3 *signs* your website is ignoring buyers.",
+    "type": "number"
+   },
+   {
+    "text": "Your website is *silent* when customers buy.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "liquid_glass",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "plan": {
+   "style": "liquid_glass",
+   "theme": "light",
+   "palette": "cobalt"
+  },
+  "ig_id": "18289560973291274",
+  "permalink": "https://www.instagram.com/reel/DgaKI4Euf3e/",
+  "fb_id": "29362470453391719",
+  "fb_link": "https://www.facebook.com/reel/29362470453391719",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
