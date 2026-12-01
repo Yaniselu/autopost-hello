@@ -3043,5 +3043,26 @@
   "hour": "10:32",
   "time": "2026-12-01T10:32+02:00",
   "permalink": "https://www.instagram.com/reel/DgZko3_v9Sx/"
+ },
+ "18117732719157313": {
+  "fetched": "2026-12-01T13:34:35.455641+00:00",
+  "metrics": {
+   "views": 177,
+   "reach": 34,
+   "likes": 1,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 2
+  },
+  "score": 130.54,
+  "type": "carousel",
+  "style": null,
+  "pillar": "answering customers in any language automatically",
+  "hook_type": null,
+  "hook": "Sell *globally* without translation agencies",
+  "hour": "13:02",
+  "time": "2026-12-01T13:02+02:00",
+  "permalink": "https://www.instagram.com/p/DgZ1KDuDQGx/"
  }
 }

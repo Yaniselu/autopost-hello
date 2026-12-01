@@ -1,11 +1,11 @@
 {
- "time": "2026-11-28T13:31:16.857854+00:00",
+ "time": "2026-12-01T13:34:34.534218+00:00",
  "media_count": 30,
  "guide": {
-  "what_they_sell": "Velosyntech sells AI website assistants built on n8n that respond to customers 24/7 in any language and automate manual workflows.",
-  "audience": "Small business owners, founders, and service providers looking to scale, save time, and stop losing leads due to slow response times or repetitive tasks.",
+  "what_they_sell": "AI assistants built on n8n that respond to website customers 24/7 in any language.",
+  "audience": "Small business owners, entrepreneurs, and website administrators losing leads due to slow replies or language barriers.",
   "language": "English",
-  "tone": "Direct, professional, urgent, pragmatic, and authoritative.",
+  "tone": "Direct, authoritative, practical, and urgent.",
   "recurring_topics": [
    "Slow website response times losing leads",
    "The cost of manual data entry and busywork",
@@ -33,7 +33,9 @@
    "Speed to lead and capturing high-intent website visitors",
    "Eliminating manual busywork and repetitive customer questions",
    "Automating workflows and customer support with AI built on n8n",
-   "Overcoming language barriers for international website traffic"
+   "Overcoming language barriers for international website traffic",
+   "Breaking language barriers for international buyers",
+   "Eliminating repetitive manual busywork and FAQs"
   ],
   "best_performing_patterns": [
    "Event coverage and community engagement (e.g., Craiova Hackathon posts)",
@@ -56,7 +58,10 @@
    "Addressing a painful business bottleneck right in the first sentence",
    "Emphasizing the cost of slow response times (losing clients to competitors)",
    "Providing short, highly actionable and relatable business scenarios",
-   "Reels featuring 3D mini-shops and environments with clear minimalist aesthetics"
+   "Reels featuring 3D mini-shops and environments with clear minimalist aesthetics",
+   "Highlighting lost revenue opportunities from slow response times or international language gaps",
+   "Clean 3D/mockup visuals showing laptops and phones with sleek UI elements",
+   "Short, hard-hitting first sentences that immediately point out a business pain point"
   ],
   "hook_examples": [
    "Most website visitors leave if they do not get an immediate answer.",
@@ -78,10 +83,13 @@
    "Leaving website visitors waiting for a response is the easiest way to hand paying customers straight to your competitors.",
    "Answering the same customer questions all day takes your focus away from growing your business.",
    "Stop moving data by hand when simple automation can do it instantly.",
-   "Most business owners focus entirely on getting more website traffic, completely ignoring what happens after people arrive."
+   "Most business owners focus entirely on getting more website traffic, completely ignoring what happens after people arrive.",
+   "While you sleep, potential customers are visiting your website with urgent questions.",
+   "Language barriers quietly drain your online revenue every single week.",
+   "Your website gets traffic, but how many visitors leave because nobody replies fast enough?"
   ],
-  "cta_style": "Low-friction call to action prompting users to swipe, visit the link, or request a demo.",
-  "visual_notes": "Clean corporate pastel backgrounds, dark UI mockups of laptops and phones showing automated workflows, and 3D miniature storefront isometric visuals with soft lighting.",
+  "cta_style": "Direct prompt to swipe or visit the site to set up automated workflows.",
+  "visual_notes": "Minimalist cream and pastel gradient backgrounds, clean typography with highlighted key phrases in blue or pink, 3D mockups of laptops and smartphones displaying chat interfaces.",
   "do": [
    "Focus heavily on the pain of delayed responses and lost revenue",
    "Keep text overlays clear and easy to read on mobile",
@@ -101,7 +109,10 @@
    "Keep sentences clear, punchy, and benefit-driven",
    "Focus heavily on the pain of slow response times and administrative busywork",
    "Use clear, bold typography with highlighted accent words in captions or thumbnails",
-   "Keep sentences short and punchy for high readability"
+   "Keep sentences short and punchy for high readability",
+   "Focus heavily on the cost of inaction and lost night/weekend sales",
+   "Keep sentences punchy and easy to read",
+   "Maintain a clean, high-tech aesthetic with subtle accent highlights"
   ],
   "dont": [
    "Use overly technical jargon without explaining the business benefit",
@@ -121,7 +132,10 @@
    "Ignore the core pain points of time waste and lost leads",
    "Use overly complex corporate jargon or vague marketing fluff",
    "Leave long paragraphs without a clear narrative hook",
-   "Ignore the core value proposition of saving time and increasing conversions"
+   "Ignore the core value proposition of saving time and increasing conversions",
+   "Use overly complex technical jargon without explaining the business benefit",
+   "Write long, blocky paragraphs that hurt readability",
+   "Ignore the core value propositions of speed and multi-language support"
   ]
  }
 }
