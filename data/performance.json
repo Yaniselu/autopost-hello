@@ -3085,5 +3085,26 @@
   "hour": "16:04",
   "time": "2026-12-01T16:04+02:00",
   "permalink": "https://www.instagram.com/reel/DgaKI4Euf3e/"
+ },
+ "18037389263890331": {
+  "fetched": "2026-12-01T17:31:12.486326+00:00",
+  "metrics": {
+   "views": 48,
+   "reach": 7,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 0
+  },
+  "score": 97.3,
+  "type": "carousel",
+  "style": null,
+  "pillar": "customer support questions an AI can handle for you",
+  "hook_type": null,
+  "hook": "Stop answering the *same* questions.",
+  "hour": "19:01",
+  "time": "2026-12-01T19:01+02:00",
+  "permalink": "https://www.instagram.com/p/DgaeVVejiC8/"
  }
 }

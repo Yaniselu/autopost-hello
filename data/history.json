@@ -7202,5 +7202,22 @@
   "fb_link": "https://www.facebook.com/1491182390739007_122113363845546258",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-01T19:31+02:00",
+  "type": "story",
+  "mode": "scheduled",
+  "slot": "story@2026-12-01T19:30:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/46703953684",
+  "topic": "Most website visitors vanish instantly",
+  "hook": "Most website visitors vanish instantly",
+  "caption": "Most website visitors vanish instantly — If you do not reply in seconds, they buy from your competitor instead. Request a demo.",
+  "status": "posted",
+  "stories": [
+   {
+    "ig_id": "18294773641290382",
+    "fb_id": "4358407274302838"
+   }
+  ]
  }
 ]
