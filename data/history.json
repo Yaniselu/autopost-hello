@@ -7062,5 +7062,55 @@
   "fb_link": "https://www.facebook.com/reel/1289968620018527",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-01T10:32+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-01T10:30:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/46607578430",
+  "topic": "customer support questions an AI can handle for you",
+  "pillar": "customer support questions an AI can handle for you",
+  "hook": "Three support mistakes are quietly costing your shop sales.",
+  "caption": "Answering the exact same customer questions over and over drains your team and steals time from actual work. When website visitors cannot get quick answers about prices or hours, they simply leave.\n\nVelosyntech builds smart AI assistants that talk to your customers 24/7 in any language, handling routine support while you sleep.\n\nComment DEMO and we'll send you a free demo in DM.\n\n#AI #Automation #SmallBusiness #CustomerSupport #Productivity",
+  "hook_type": "bold_claim",
+  "hook_options": [
+   {
+    "text": "Are repetitive website questions slowing down your daily growth?",
+    "type": "question"
+   },
+   {
+    "text": "Three support mistakes are quietly costing your shop sales.",
+    "type": "bold_claim"
+   },
+   {
+    "text": "Stop wasting hours typing the same answers every single day.",
+    "type": "pain"
+   }
+  ],
+  "style": "story",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "plan": {
+   "style": "story",
+   "theme": "light",
+   "palette": "tangerine",
+   "business": "bakery",
+   "story_type": "countdown",
+   "sets": [
+    "home",
+    "office",
+    "shop"
+   ],
+   "names": [
+    "Leo",
+    "Tina"
+   ]
+  },
+  "ig_id": "18131358373965678",
+  "permalink": "https://www.instagram.com/reel/DgZko3_v9Sx/",
+  "fb_id": "1018338350747947",
+  "fb_link": "https://www.facebook.com/reel/1018338350747947",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
