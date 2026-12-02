@@ -7463,5 +7463,22 @@
   "fb_link": "https://www.facebook.com/1491182390739007_122113643907546258",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-02T15:31+02:00",
+  "type": "story",
+  "mode": "scheduled",
+  "slot": "story@2026-12-02T15:30:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/46892227385",
+  "topic": "Instant replies win business",
+  "hook": "Instant replies win business",
+  "caption": "Instant replies win business — Most website visitors leave forever if they wait more than five minutes for a reply.",
+  "status": "posted",
+  "stories": [
+   {
+    "ig_id": "18488860870115992",
+    "fb_id": "1044431138699762"
+   }
+  ]
  }
 ]
