@@ -7536,5 +7536,22 @@
   "fb_link": "https://www.facebook.com/1491182390739007_122113749789546258",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-02T19:31+02:00",
+  "type": "story",
+  "mode": "scheduled",
+  "slot": "story@2026-12-02T19:30:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/46933551871",
+  "topic": "Unspoken website friction",
+  "hook": "Unspoken website friction",
+  "caption": "Unspoken website friction — Most visitors leave if they cannot find pricing instantly. Clear answers keep them on your page.",
+  "status": "posted",
+  "stories": [
+   {
+    "ig_id": "18395510869231165",
+    "fb_id": "2212297419420523"
+   }
+  ]
  }
 ]
