@@ -7519,5 +7519,22 @@
   "fb_link": "https://www.facebook.com/reel/29542824472016173",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-02T19:01+02:00",
+  "type": "carousel",
+  "mode": "scheduled",
+  "slot": "carousel@2026-12-02T19:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/46930638696",
+  "topic": "myths vs facts about AI chatbots for small businesses",
+  "pillar": "myths vs facts about AI chatbots for small businesses",
+  "hook": "Stop believing these *AI myths*",
+  "caption": "Most business owners still believe AI website assistants are expensive, complicated, and only made for giant tech corporations.\n\nThat belief costs you real money every day. Modern website AI sets up fast, answers common customer questions 24/7, and captures high-intent leads automatically.\n\nComment DEMO and we will send you a free demo in DM. Which myth was holding your business back?\n\n#smallbusiness #businessautomation #aiassistant #leadgeneration #n8n",
+  "ig_id": "18123265051750668",
+  "permalink": "https://www.instagram.com/p/DgdDFHZjHDs/",
+  "fb_id": "1491182390739007_122113749789546258",
+  "fb_link": "https://www.facebook.com/1491182390739007_122113749789546258",
+  "status": "posted",
+  "repost": "ok"
  }
 ]

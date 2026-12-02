@@ -3211,5 +3211,26 @@
   "hour": "13:01",
   "time": "2026-12-02T13:01+02:00",
   "permalink": "https://www.instagram.com/p/DgcZtWADWYb/"
+ },
+ "18128369980901200": {
+  "fetched": "2026-12-02T17:01:27.379826+00:00",
+  "metrics": {
+   "views": 130,
+   "reach": 48,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 0
+  },
+  "score": 121.88,
+  "type": "reel",
+  "style": "liquid_glass",
+  "pillar": "answering customers in any language automatically",
+  "hook_type": "number",
+  "hook": "3 ways to *translate* website chats",
+  "hour": "16:01",
+  "time": "2026-12-02T16:01+02:00",
+  "permalink": "https://www.instagram.com/reel/DgcucEnhwRa/"
  }
 }
