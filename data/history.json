@@ -7446,5 +7446,22 @@
   "fb_link": "https://www.facebook.com/reel/1410203287853768",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-02T13:01+02:00",
+  "type": "carousel",
+  "mode": "scheduled",
+  "slot": "carousel@2026-12-02T13:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/46866927918",
+  "topic": "customer support questions an AI can handle for you",
+  "pillar": "customer support questions an AI can handle for you",
+  "hook": "Stop typing the *same* answers",
+  "caption": "Your team spends valuable hours every week typing out identical answers to basic questions. That is time stolen from closing deals and growing your business.\n\nAn automated assistant can handle these repetitive inquiries instantly, day or night, without missing a beat.\n\nWhat is the most repetitive question your team answers every single day?\n\nComment DEMO and we will send you a free demo in DM.\n\n#businessautomation #customerservice #smallbiz #productivity #aiassistants",
+  "ig_id": "18101351753659920",
+  "permalink": "https://www.instagram.com/p/DgcZtWADWYb/",
+  "fb_id": "1491182390739007_122113643907546258",
+  "fb_link": "https://www.facebook.com/1491182390739007_122113643907546258",
+  "status": "posted",
+  "repost": "ok"
  }
 ]

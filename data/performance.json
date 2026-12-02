@@ -3169,5 +3169,26 @@
   "hour": "10:01",
   "time": "2026-12-02T10:01+02:00",
   "permalink": "https://www.instagram.com/reel/DgcGHfHBKq2/"
+ },
+ "18164557372512131": {
+  "fetched": "2026-12-02T11:01:47.246207+00:00",
+  "metrics": {
+   "views": 86,
+   "reach": 34,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 0
+  },
+  "score": 111.65,
+  "type": "reel",
+  "style": "story",
+  "pillar": "answering customers in any language automatically",
+  "hook_type": "curiosity",
+  "hook": "Why is this local cafe always packed while the doors are shut?",
+  "hour": "11:25",
+  "time": "2026-12-02T11:25+02:00",
+  "permalink": "https://www.instagram.com/reel/DgcPbvNBCoZ/"
  }
 }
