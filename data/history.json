@@ -7337,5 +7337,53 @@
     "fb_id": "2207851513500147"
    }
   ]
+ },
+ {
+  "time": "2026-12-02T10:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-02T10:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/46837438038",
+  "topic": "customer support questions an AI can handle for you",
+  "pillar": "customer support questions an AI can handle for you",
+  "hook": "Stop answering the *same* questions daily.",
+  "caption": "Your team should be closing deals, not typing out the same shipping policy for the tenth time today. Routine questions eat up hours of valuable work time every single week.\n\nAutomating standard inquiries lets your staff focus on high-value tasks that actually grow the business, while visitors get the quick replies they expect.\n\nHow many hours does your team lose to basic chat questions each week?\n\nComment DEMO and we'll send you a free demo in DM.\n\n#BusinessAutomation #CustomerSupport #Productivity #SmallBusiness #WorkSmarter",
+  "hook_type": "pain",
+  "hook_options": [
+   {
+    "text": "Stop answering the *same* questions daily.",
+    "type": "pain"
+   },
+   {
+    "text": "Your team is *drowning* in basic chats.",
+    "type": "bold_claim"
+   },
+   {
+    "text": "Are repetitive chats *killing* your productivity?",
+    "type": "question"
+   }
+  ],
+  "style": "cinematic",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "plan": {
+   "hook": "drop_spin",
+   "problem": "screen_push",
+   "solution": "orbit_right",
+   "result": "phone_result",
+   "cta": "phone_spin",
+   "bg": "grid",
+   "type": "typewriter",
+   "transition": "flash",
+   "finish_phone": "black",
+   "finish_laptop": "spaceblack",
+   "theme": "light",
+   "palette": "cobalt"
+  },
+  "ig_id": "18139952128737976",
+  "permalink": "https://www.instagram.com/reel/DgcGHfHBKq2/",
+  "fb_id": "1638052948362282",
+  "fb_link": "https://www.facebook.com/reel/1638052948362282",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
