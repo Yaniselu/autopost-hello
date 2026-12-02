@@ -7553,5 +7553,55 @@
     "fb_id": "2212297419420523"
    }
   ]
+ },
+ {
+  "time": "2026-12-02T20:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-02T20:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/46935334905",
+  "topic": "what happens after hours when your website gets a question",
+  "pillar": "what happens after hours when your website gets a question",
+  "hook": "What actually happens when your website gets a question after hours?",
+  "caption": "Most business owners wake up to missed messages from potential clients who visited their site late at night.\n\nWaiting until morning to reply means handing those ready-to-buy customers straight to competitors who respond instantly.\n\nAutomate your website replies so every single visitor gets answers and books demos around the clock.\n\nComment DEMO and we'll send you a free demo in DM.\n\n#velosyntech #businessautomation #n8n #leadgeneration #smallbusiness",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "What actually happens when your website gets a question after hours?",
+    "type": "question"
+   },
+   {
+    "text": "Your website goes silent the second you log off for the night.",
+    "type": "bold_claim"
+   },
+   {
+    "text": "Midnight website visitors vanish when nobody replies fast enough.",
+    "type": "pain"
+   }
+  ],
+  "style": "story",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "plan": {
+   "style": "story",
+   "theme": "light",
+   "palette": "coral",
+   "business": "gym",
+   "story_type": "day_in_life",
+   "sets": [
+    "home",
+    "office",
+    "shop",
+    "street"
+   ],
+   "names": [
+    "Hank"
+   ]
+  },
+  "ig_id": "18110533529256115",
+  "permalink": "https://www.instagram.com/reel/DgdKw5gBfSc/",
+  "fb_id": "1795322808191802",
+  "fb_link": "https://www.facebook.com/reel/1795322808191802",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
