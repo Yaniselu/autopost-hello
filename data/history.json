@@ -7480,5 +7480,44 @@
     "fb_id": "1044431138699762"
    }
   ]
+ },
+ {
+  "time": "2026-12-02T16:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-02T16:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/46897721200",
+  "topic": "answering customers in any language automatically",
+  "pillar": "answering customers in any language automatically",
+  "hook": "3 ways to *translate* website chats",
+  "caption": "Expanding your business globally should not require a multilingual support team waiting by the screen all day.\n\nWhen a buyer visits your site from another country, every second spent translating or waiting for office hours increases the chance they close the tab for good.\n\nAutomating instant native translations keeps your visitors engaged and turns international curiosity into real revenue.\n\nHow many global visitors do you think leave your site each week?\n\nComment DEMO and we'll send you a free demo in DM.\n\n#GlobalSales #BusinessGrowth #CustomerSupport #SmallBusiness #WebAutomation",
+  "hook_type": "number",
+  "hook_options": [
+   {
+    "text": "Are you *ignoring* global buyers?",
+    "type": "question"
+   },
+   {
+    "text": "Languages cost you *sales* daily.",
+    "type": "bold_claim"
+   },
+   {
+    "text": "3 ways to *translate* website chats",
+    "type": "number"
+   }
+  ],
+  "style": "liquid_glass",
+  "voice": "en-US-AvaMultilingualNeural",
+  "plan": {
+   "style": "liquid_glass",
+   "theme": "light",
+   "palette": "emerald"
+  },
+  "ig_id": "18128369980901200",
+  "permalink": "https://www.instagram.com/reel/DgcucEnhwRa/",
+  "fb_id": "29542824472016173",
+  "fb_link": "https://www.facebook.com/reel/29542824472016173",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
