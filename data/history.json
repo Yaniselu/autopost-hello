@@ -7814,5 +7814,44 @@
     "fb_id": "1454199670202129"
    }
   ]
+ },
+ {
+  "time": "2026-12-03T16:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-03T16:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/47121847621",
+  "topic": "myths vs facts about AI chatbots for small businesses",
+  "pillar": "myths vs facts about AI chatbots for small businesses",
+  "hook": "Are *chatbots* just expensive toys?",
+  "caption": "The internet is full of bad advice about what it takes to upgrade your business website. Many owners think smart assistants require a dedicated developer and a massive monthly budget.\n\nThe reality is much simpler. Modern tools let you build and launch reliable website helpers using the exact information your business already has online.\n\nReady to see how simple it actually is to set up?\n\nComment DEMO and we'll send you a free demo in DM.\n\n#businessautomation #smallbiz #n8n #techmyths #growth",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Are *chatbots* just expensive toys?",
+    "type": "question"
+   },
+   {
+    "text": "Most AI *myths* cost you money.",
+    "type": "myth"
+   },
+   {
+    "text": "Stop believing *outdated* tech lies.",
+    "type": "pain"
+   }
+  ],
+  "style": "liquid_glass",
+  "voice": "en-US-AvaMultilingualNeural",
+  "plan": {
+   "style": "liquid_glass",
+   "theme": "light",
+   "palette": "emerald"
+  },
+  "ig_id": "17996124591067990",
+  "permalink": "https://www.instagram.com/reel/DgfTL1wCpMV/",
+  "fb_id": "28683468604665582",
+  "fb_link": "https://www.facebook.com/reel/28683468604665582",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
