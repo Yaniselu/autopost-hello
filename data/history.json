@@ -7887,5 +7887,57 @@
     "fb_id": "1693688432538928"
    }
   ]
+ },
+ {
+  "time": "2026-12-03T20:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-03T20:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/47168904500",
+  "topic": "losing customers because nobody replies fast enough",
+  "pillar": "losing customers because nobody replies fast enough",
+  "hook": "3 mistakes costing your website paying customers every day",
+  "caption": "Most business websites don't have a traffic problem—they have a speed problem. When potential clients reach out with questions, waiting even one hour often means losing them to a competitor who replied faster.\n\nBy placing an AI assistant on your website, every visitor gets instant answers to their questions, 24 hours a day. It captures high-intent lead details and books consultations directly onto your calendar while your team sleeps.\n\nEliminate delayed follow-ups and start converting website visitors into booked meetings automatically.\n\nComment DEMO and we'll send you a free demo in DM.\n\n#LeadGeneration #BusinessAutomation #AIForBusiness #CustomerSupport #Velosyntech",
+  "hook_type": "number",
+  "hook_options": [
+   {
+    "text": "3 mistakes costing your website paying customers every day",
+    "type": "number"
+   },
+   {
+    "text": "Why website visitors leave before you even read their message",
+    "type": "curiosity"
+   },
+   {
+    "text": "Slow replies are secretly giving your sales directly to competitors",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "story",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "plan": {
+   "style": "story",
+   "theme": "light",
+   "palette": "cobalt",
+   "business": "agency",
+   "story_type": "countdown",
+   "sets": [
+    "home",
+    "office",
+    "shop",
+    "stage"
+   ],
+   "names": [
+    "Leo",
+    "Nina",
+    "Vance"
+   ]
+  },
+  "ig_id": "18140118370657906",
+  "permalink": "https://www.instagram.com/reel/DgfwgUCADIV/",
+  "fb_id": "1587003419853570",
+  "fb_link": "https://www.facebook.com/reel/1587003419853570",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
