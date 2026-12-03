@@ -3379,5 +3379,26 @@
   "hour": "16:01",
   "time": "2026-12-03T16:01+02:00",
   "permalink": "https://www.instagram.com/reel/DgfTL1wCpMV/"
+ },
+ "18653682910011651": {
+  "fetched": "2026-12-03T17:31:27.671613+00:00",
+  "metrics": {
+   "views": 65,
+   "reach": 6,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 0
+  },
+  "score": 104.74,
+  "type": "carousel",
+  "style": null,
+  "pillar": "simple n8n automations that save hours every week",
+  "hook_type": null,
+  "hook": "Stop doing manual *admin work*",
+  "hour": "19:01",
+  "time": "2026-12-03T19:01+02:00",
+  "permalink": "https://www.instagram.com/p/DgfnuVIDV3S/"
  }
 }

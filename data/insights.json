@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-03T17:01+00:00",
- "posts_measured": 161,
+ "updated": "2026-12-03T17:31+00:00",
+ "posts_measured": 162,
  "basic_only": false,
  "by_type": {
   "reel": {
@@ -8,8 +8,8 @@
    "n": 116
   },
   "carousel": {
-   "avg": 141.4,
-   "n": 45
+   "avg": 140.6,
+   "n": 46
   }
  },
  "by_style": {
@@ -44,8 +44,8 @@
    "n": 30
   },
   "simple n8n automations that save hours every week": {
-   "avg": 135.1,
-   "n": 21
+   "avg": 133.7,
+   "n": 22
   },
   "customer support questions an AI can handle for you": {
    "avg": 133.8,
@@ -144,8 +144,8 @@
    "n": 16
   },
   "19:01": {
-   "avg": 140.3,
-   "n": 16
+   "avg": 138.2,
+   "n": 17
   },
   "20:54": {
    "avg": 137.2,
