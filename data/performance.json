@@ -3316,5 +3316,26 @@
   "hour": "10:01",
   "time": "2026-12-03T10:01+02:00",
   "permalink": "https://www.instagram.com/reel/DgerKJPOVzo/"
+ },
+ "18481657816142997": {
+  "fetched": "2026-12-03T11:01:44.775598+00:00",
+  "metrics": {
+   "views": 141,
+   "reach": 79,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 0
+  },
+  "score": 123.9,
+  "type": "reel",
+  "style": "story",
+  "pillar": "losing customers because nobody replies fast enough",
+  "hook_type": "question",
+  "hook": "Why do patients leave when you take hours to reply?",
+  "hour": "10:31",
+  "time": "2026-12-03T10:31+02:00",
+  "permalink": "https://www.instagram.com/reel/DgeuGEONHhe/"
  }
 }
