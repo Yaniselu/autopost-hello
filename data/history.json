@@ -7729,5 +7729,56 @@
     "fb_id": "1360744029409655"
    }
   ]
+ },
+ {
+  "time": "2026-12-03T10:31+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-03T10:30:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/47067142075",
+  "topic": "losing customers because nobody replies fast enough",
+  "pillar": "losing customers because nobody replies fast enough",
+  "hook": "Why do patients leave when you take hours to reply?",
+  "caption": "Waiting hours to reply to website visitors means handing paying customers directly to your competitors.\n\nWhile your team is offline, high-intent buyers leave for businesses that answer instantly. Speed to lead is everything.\n\nVelosyntech builds AI assistants that respond 24/7 on your website, capturing leads and booking meetings automatically.\n\nComment DEMO and we'll send you a free demo in DM.\n\n#velosyntech #businessgrowth #leadgeneration #aiassistant #automation",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Why do patients leave when you take hours to reply?",
+    "type": "question"
+   },
+   {
+    "text": "Waiting hours to answer customers is costing you deals.",
+    "type": "pain"
+   },
+   {
+    "text": "Most website leads vanish because your replies are too slow.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "story",
+  "voice": "en-US-BrianMultilingualNeural",
+  "plan": {
+   "style": "story",
+   "theme": "light",
+   "palette": "emerald",
+   "business": "clinic",
+   "story_type": "myth_bust",
+   "sets": [
+    "home",
+    "office",
+    "shop",
+    "stage"
+   ],
+   "names": [
+    "Jude",
+    "Maya"
+   ]
+  },
+  "ig_id": "18481657816142997",
+  "permalink": "https://www.instagram.com/reel/DgeuGEONHhe/",
+  "fb_id": "2196533514280883",
+  "fb_link": "https://www.facebook.com/reel/2196533514280883",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
