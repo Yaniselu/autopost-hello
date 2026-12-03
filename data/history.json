@@ -7603,5 +7603,56 @@
   "fb_link": "https://www.facebook.com/reel/1795322808191802",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-03T08:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-03T08:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/47046783379",
+  "topic": "what happens after hours when your website gets a question",
+  "pillar": "what happens after hours when your website gets a question",
+  "hook": "What happens when your website gets a question at midnight?",
+  "caption": "When potential clients visit your site after hours, waiting until morning to reply usually means losing them to a faster competitor.\n\nAdding an AI assistant built on n8n ensures every inquiry is answered instantly, no matter the time zone or the hour.\n\nStop letting your website sit empty while you sleep.\n\nComment DEMO and we'll send you a free demo in DM.\n\n#AIBusiness #Automation #SmallBusiness #CustomerService #Velosyntech",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "What happens when your website gets a question at midnight?",
+    "type": "question"
+   },
+   {
+    "text": "Silent websites lose paying customers every single night.",
+    "type": "bold_claim"
+   },
+   {
+    "text": "Are you missing valuable leads while you sleep?",
+    "type": "pain"
+   }
+  ],
+  "style": "story",
+  "voice": "en-US-BrianMultilingualNeural",
+  "plan": {
+   "style": "story",
+   "theme": "light",
+   "palette": "tangerine",
+   "business": "bakery",
+   "story_type": "flash_forward",
+   "sets": [
+    "home",
+    "office",
+    "shop",
+    "stage"
+   ],
+   "names": [
+    "Oscar",
+    "Clara"
+   ]
+  },
+  "ig_id": "18156727681532631",
+  "permalink": "https://www.instagram.com/reel/DgedLT-v7Wf/",
+  "fb_id": "1128892616723260",
+  "fb_link": "https://www.facebook.com/reel/1128892616723260",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
