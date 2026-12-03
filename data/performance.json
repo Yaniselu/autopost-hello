@@ -3337,5 +3337,26 @@
   "hour": "10:31",
   "time": "2026-12-03T10:31+02:00",
   "permalink": "https://www.instagram.com/reel/DgeuGEONHhe/"
+ },
+ "18658373713061214": {
+  "fetched": "2026-12-03T13:31:36.190391+00:00",
+  "metrics": {
+   "views": 190,
+   "reach": 45,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 1
+  },
+  "score": 131.31,
+  "type": "carousel",
+  "style": null,
+  "pillar": "simple n8n automations that save hours every week",
+  "hook_type": null,
+  "hook": "Stop doing *boring* tasks by hand",
+  "hour": "13:01",
+  "time": "2026-12-03T13:01+02:00",
+  "permalink": "https://www.instagram.com/p/Dge-g8uFOcA/"
  }
 }
