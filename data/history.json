@@ -7991,5 +7991,22 @@
   "fb_link": "https://www.facebook.com/reel/4522931977960705",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-04T09:31+02:00",
+  "type": "story",
+  "mode": "scheduled",
+  "slot": "story@2026-12-04T09:30:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/47289765744",
+  "topic": "Half your traffic arrives after hours",
+  "hook": "Half your traffic arrives after hours",
+  "caption": "Half your traffic arrives after hours — When visitors land on your site at midnight, waiting until morning means losing them to competitors.",
+  "status": "posted",
+  "stories": [
+   {
+    "ig_id": "18019343993960891",
+    "fb_id": "1452115310406422"
+   }
+  ]
  }
 ]

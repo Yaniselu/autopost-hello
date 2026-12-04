@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T06:04+00:00",
+ "updated": "2026-12-04T07:32+00:00",
  "posts_measured": 162,
  "basic_only": false,
  "by_type": {
@@ -8,13 +8,13 @@
    "n": 116
   },
   "carousel": {
-   "avg": 140.6,
+   "avg": 140.7,
    "n": 46
   }
  },
  "by_style": {
   "cinematic": {
-   "avg": 126.9,
+   "avg": 127.0,
    "n": 26
   },
   "liquid_glass": {
@@ -22,7 +22,7 @@
    "n": 23
   },
   "story": {
-   "avg": 134.4,
+   "avg": 134.5,
    "n": 66
   }
  },
@@ -36,7 +36,7 @@
    "n": 28
   },
   "turning website visitors into leads and booked demos": {
-   "avg": 134.3,
+   "avg": 134.4,
    "n": 24
   },
   "answering customers in any language automatically": {
@@ -52,17 +52,17 @@
    "n": 30
   },
   "myths vs facts about AI chatbots for small businesses": {
-   "avg": 132.3,
+   "avg": 132.4,
    "n": 8
   },
   "what happens after hours when your website gets a question": {
-   "avg": 131.1,
+   "avg": 131.2,
    "n": 5
   }
  },
  "by_hook_type": {
   "pain": {
-   "avg": 132.2,
+   "avg": 132.3,
    "n": 50
   },
   "question": {
@@ -120,11 +120,11 @@
    "n": 21
   },
   "10:31": {
-   "avg": 134.7,
+   "avg": 134.9,
    "n": 17
   },
   "13:01": {
-   "avg": 140.4,
+   "avg": 140.5,
    "n": 20
   },
   "18:54": {
@@ -144,7 +144,7 @@
    "n": 16
   },
   "19:01": {
-   "avg": 138.3,
+   "avg": 138.4,
    "n": 17
   },
   "20:54": {
@@ -152,7 +152,7 @@
    "n": 1
   },
   "20:55": {
-   "avg": 130.7,
+   "avg": 131.1,
    "n": 3
   },
   "08:04": {
