@@ -8180,5 +8180,22 @@
   "fb_link": "https://www.facebook.com/reel/1133988169446070",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-04T19:01+02:00",
+  "type": "carousel",
+  "mode": "scheduled",
+  "slot": "carousel@2026-12-04T19:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/47382303156",
+  "topic": "answering customers in any language automatically",
+  "pillar": "answering customers in any language automatically",
+  "hook": "Speak their language *without* hiring translators",
+  "caption": "International visitors leave your site the second they hit a language barrier. Relying on basic browser translation tools usually misses nuance and loses high-intent buyers.\n\nAn AI website assistant replies in any language in real time, answers specific questions, and books meetings on autopilot without extra hires. 💬\n\nComment DEMO and we'll send you a free demo link directly in your DMs.\n\nHow many international buyers leave your website every week due to language friction?\n\n#smallbusiness #leadgeneration #automation #aiassistant #customersupport",
+  "ig_id": "18117451742233224",
+  "permalink": "https://www.instagram.com/p/DgiM1TcCc-7/",
+  "fb_id": "1491182390739007_122114618193546258",
+  "fb_link": "https://www.facebook.com/1491182390739007_122114618193546258",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
