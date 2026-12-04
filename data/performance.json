@@ -3526,5 +3526,26 @@
   "hour": "16:01",
   "time": "2026-12-04T16:01+02:00",
   "permalink": "https://www.instagram.com/reel/Dgh4L8KtEq2/"
+ },
+ "18117451742233224": {
+  "fetched": "2026-12-04T17:31:24.046757+00:00",
+  "metrics": {
+   "views": 65,
+   "reach": 3,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 0
+  },
+  "score": 104.74,
+  "type": "carousel",
+  "style": null,
+  "pillar": "answering customers in any language automatically",
+  "hook_type": null,
+  "hook": "Speak their language *without* hiring translators",
+  "hour": "19:01",
+  "time": "2026-12-04T19:01+02:00",
+  "permalink": "https://www.instagram.com/p/DgiM1TcCc-7/"
  }
 }
