@@ -3463,5 +3463,26 @@
   "hour": "10:01",
   "time": "2026-12-04T10:01+02:00",
   "permalink": "https://www.instagram.com/reel/DghQeYPAXPT/"
+ },
+ "17997493295849016": {
+  "fetched": "2026-12-04T11:01:35.370831+00:00",
+  "metrics": {
+   "views": 84,
+   "reach": 35,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 1
+  },
+  "score": 111.07,
+  "type": "reel",
+  "style": "story",
+  "pillar": "simple n8n automations that save hours every week",
+  "hook_type": "question",
+  "hook": "Why do two identical shop owners have completely different stress levels?",
+  "hour": "10:31",
+  "time": "2026-12-04T10:31+02:00",
+  "permalink": "https://www.instagram.com/reel/DghS7S7hXDG/"
  }
 }
