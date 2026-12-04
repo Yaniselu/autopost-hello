@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-04T08:01+00:00",
- "posts_measured": 164,
+ "updated": "2026-12-04T08:31+00:00",
+ "posts_measured": 165,
  "basic_only": false,
  "by_type": {
   "reel": {
-   "avg": 132.8,
-   "n": 118
+   "avg": 132.5,
+   "n": 119
   },
   "carousel": {
    "avg": 141.7,
@@ -14,8 +14,8 @@
  },
  "by_style": {
   "cinematic": {
-   "avg": 129.2,
-   "n": 26
+   "avg": 127.7,
+   "n": 27
   },
   "liquid_glass": {
    "avg": 129.7,
@@ -48,8 +48,8 @@
    "n": 22
   },
   "customer support questions an AI can handle for you": {
-   "avg": 135.0,
-   "n": 31
+   "avg": 133.6,
+   "n": 32
   },
   "myths vs facts about AI chatbots for small businesses": {
    "avg": 133.0,
@@ -62,8 +62,8 @@
  },
  "by_hook_type": {
   "pain": {
-   "avg": 133.1,
-   "n": 51
+   "avg": 132.2,
+   "n": 52
   },
   "question": {
    "avg": 132.5,
@@ -116,8 +116,8 @@
    "n": 20
   },
   "10:01": {
-   "avg": 127.7,
-   "n": 21
+   "avg": 125.9,
+   "n": 22
   },
   "10:31": {
    "avg": 135.7,

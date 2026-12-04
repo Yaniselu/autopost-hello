@@ -8056,5 +8056,56 @@
   "fb_link": "https://www.facebook.com/reel/1668206321562907",
   "status": "posted",
   "repost_error": "InstagramError: HTTP 400: {'message': 'The requested resource does not exist', 'code': 24, 'type': 'OAuthException', 'error_subcode': 2207006, 'is_transient': False, 'error_user_msg': 'The media with ID 18,102,688,214,442,245 cannot be found.', 'error_user_title': 'Media not found', 'fbtrace_id': 'A"
+ },
+ {
+  "time": "2026-12-04T10:31+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-04T10:30:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/47298140595",
+  "topic": "simple n8n automations that save hours every week",
+  "pillar": "simple n8n automations that save hours every week",
+  "hook": "Why do two identical shop owners have completely different stress levels?",
+  "caption": "Running a business shouldn't mean spending half your week copying client details, typing identical status updates, or manually syncing app data.\n\nWhen your website workflows are automated with n8n, admin tasks take seconds instead of hours. You save time, eliminate human error, and keep customers happy without expanding your team.\n\nVelosyntech builds custom AI assistants and automations that handle repetitive website tasks and answer customer questions 24/7.\n\nWant to see how much time your website can save you?\n\nComment DEMO and we'll send you a free demo in DM.\n\n#businessautomation #n8n #aiassistants #productivityhacks #velosyntech",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Why do two identical store owners have completely different stress levels?",
+    "type": "question"
+   },
+   {
+    "text": "Manual admin work is quietly stealing fifteen hours from your week.",
+    "type": "pain"
+   },
+   {
+    "text": "Stop copying client data manually between apps every single day.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "story",
+  "voice": "en-US-BrianMultilingualNeural",
+  "plan": {
+   "style": "story",
+   "theme": "light",
+   "palette": "emerald",
+   "business": "store",
+   "story_type": "rivals",
+   "sets": [
+    "office",
+    "street",
+    "warehouse"
+   ],
+   "names": [
+    "Dan",
+    "Chloe",
+    "Ben"
+   ]
+  },
+  "ig_id": "17997493295849016",
+  "permalink": "https://www.instagram.com/reel/DghS7S7hXDG/",
+  "fb_id": "1848868996386970",
+  "fb_link": "https://www.facebook.com/reel/1848868996386970",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
