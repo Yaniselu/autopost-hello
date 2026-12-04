@@ -7939,5 +7939,57 @@
   "fb_link": "https://www.facebook.com/reel/1587003419853570",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-04T08:04+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-04T08:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/47278034335",
+  "topic": "customer support questions an AI can handle for you",
+  "pillar": "customer support questions an AI can handle for you",
+  "hook": "Need catering answers at midnight? Good luck waiting for a reply.",
+  "caption": "When potential clients visit your website late at night with urgent questions, waiting until morning to reply usually means losing them to a competitor.\n\nVelosyntech builds AI assistants that answer website visitors 24/7 in any language, capturing leads and booking demos automatically.\n\nStop letting simple questions sit in your inbox while buyers look elsewhere.\n\nComment DEMO and we'll send you a free demo in DM.\n\n#AIChatbot #BusinessAutomation #LeadGeneration #SmallBusiness #Velosyntech",
+  "hook_type": "pain",
+  "hook_options": [
+   {
+    "text": "Need catering answers at midnight? Good luck waiting for a reply.",
+    "type": "pain"
+   },
+   {
+    "text": "Most websites leave visitors hanging in the dark.",
+    "type": "bold_claim"
+   },
+   {
+    "text": "Why do customers leave your site after hours?",
+    "type": "question"
+   }
+  ],
+  "style": "story",
+  "voice": "en-US-AvaMultilingualNeural",
+  "plan": {
+   "style": "story",
+   "theme": "light",
+   "palette": "cobalt",
+   "business": "cafe",
+   "story_type": "customer_pov",
+   "sets": [
+    "home",
+    "park",
+    "shop",
+    "stage",
+    "street"
+   ],
+   "names": [
+    "Zoe",
+    "Liam"
+   ]
+  },
+  "ig_id": "17957788677312733",
+  "permalink": "https://www.instagram.com/reel/DghCL4lsK38/",
+  "fb_id": "4522931977960705",
+  "fb_link": "https://www.facebook.com/reel/4522931977960705",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
