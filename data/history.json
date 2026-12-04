@@ -8214,5 +8214,58 @@
     "fb_id": "2587377435091893"
    }
   ]
+ },
+ {
+  "time": "2026-12-04T20:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-04T20:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/47393121743",
+  "topic": "answering customers in any language automatically",
+  "pillar": "answering customers in any language automatically",
+  "hook": "Could your website welcome tourists in their native language?",
+  "caption": "International customers browse your website every single week. But when they ask a question in German, French, or Spanish, manual translation slows everything down.\n\nWhile you are busy running your business, those potential guests leave and book with competitors who reply immediately.\n\nVelosyntech builds smart website AI assistants on n8n that talk to every visitor in their native tongue, answer menu and pricing questions, and lock in bookings automatically 24/7.\n\nHow many international inquiries did your site miss this month? Comment DEMO and we'll send you a free demo in DM.\n\n#multilingualsupport #businessautomation #customerexperience #n8n #hospitalitytech",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Could your website welcome tourists in their native language?",
+    "type": "question"
+   },
+   {
+    "text": "Language barriers quietly turn foreign buyers away to your competitors.",
+    "type": "pain"
+   },
+   {
+    "text": "What happens when an international buyer messages your site right now?",
+    "type": "question"
+   }
+  ],
+  "style": "story",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "plan": {
+   "style": "story",
+   "theme": "light",
+   "palette": "cobalt",
+   "business": "restaurant",
+   "story_type": "day_in_life",
+   "sets": [
+    "home",
+    "park",
+    "shop",
+    "stage",
+    "street"
+   ],
+   "names": [
+    "Hugo",
+    "Elena",
+    "Kenji"
+   ]
+  },
+  "ig_id": "18181876408453376",
+  "permalink": "https://www.instagram.com/reel/DgiVAyMBTyf/",
+  "fb_id": "1696165428679394",
+  "fb_link": "https://www.facebook.com/reel/1696165428679394",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
