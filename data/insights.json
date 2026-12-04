@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-04T11:01+00:00",
- "posts_measured": 166,
+ "updated": "2026-12-04T13:31+00:00",
+ "posts_measured": 167,
  "basic_only": false,
  "by_type": {
   "reel": {
@@ -8,8 +8,8 @@
    "n": 120
   },
   "carousel": {
-   "avg": 141.7,
-   "n": 46
+   "avg": 141.5,
+   "n": 47
   }
  },
  "by_style": {
@@ -32,8 +32,8 @@
    "n": 15
   },
   "losing customers because nobody replies fast enough": {
-   "avg": 134.8,
-   "n": 29
+   "avg": 134.7,
+   "n": 30
   },
   "turning website visitors into leads and booked demos": {
    "avg": 134.4,
@@ -124,8 +124,8 @@
    "n": 18
   },
   "13:01": {
-   "avg": 140.9,
-   "n": 20
+   "avg": 140.4,
+   "n": 21
   },
   "18:54": {
    "avg": 147.5,
