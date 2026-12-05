@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-05T06:01+00:00",
+ "updated": "2026-12-05T07:31+00:00",
  "posts_measured": 169,
  "basic_only": false,
  "by_type": {
   "reel": {
-   "avg": 132.1,
+   "avg": 132.2,
    "n": 121
   },
   "carousel": {
-   "avg": 140.8,
+   "avg": 140.9,
    "n": 48
   }
  },
@@ -18,7 +18,7 @@
    "n": 27
   },
   "liquid_glass": {
-   "avg": 129.1,
+   "avg": 129.2,
    "n": 24
   },
   "story": {
@@ -28,15 +28,15 @@
  },
  "by_pillar": {
   "an AI assistant answering website visitors 24/7 (before vs after)": {
-   "avg": 134.4,
+   "avg": 134.5,
    "n": 15
   },
   "losing customers because nobody replies fast enough": {
-   "avg": 134.1,
+   "avg": 134.2,
    "n": 31
   },
   "turning website visitors into leads and booked demos": {
-   "avg": 134.4,
+   "avg": 134.5,
    "n": 24
   },
   "answering customers in any language automatically": {
@@ -108,7 +108,7 @@
    "n": 2
   },
   "20:01": {
-   "avg": 134.1,
+   "avg": 134.2,
    "n": 19
   },
   "08:01": {
@@ -116,7 +116,7 @@
    "n": 20
   },
   "10:01": {
-   "avg": 125.9,
+   "avg": 126.0,
    "n": 22
   },
   "10:31": {
@@ -124,7 +124,7 @@
    "n": 18
   },
   "13:01": {
-   "avg": 140.4,
+   "avg": 140.5,
    "n": 21
   },
   "18:54": {
@@ -140,11 +140,11 @@
    "n": 1
   },
   "16:01": {
-   "avg": 125.0,
+   "avg": 125.1,
    "n": 17
   },
   "19:01": {
-   "avg": 138.6,
+   "avg": 138.8,
    "n": 18
   },
   "20:54": {
@@ -200,15 +200,15 @@
    "n": 1
   },
   "10:11": {
-   "avg": 119.9,
+   "avg": 120.3,
    "n": 1
   },
   "16:06": {
-   "avg": 118.4,
+   "avg": 119.0,
    "n": 1
   },
   "20:56": {
-   "avg": 137.4,
+   "avg": 137.7,
    "n": 1
   },
   "10:32": {

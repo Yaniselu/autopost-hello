@@ -8318,5 +8318,22 @@
   "fb_link": "https://www.facebook.com/reel/1184422787453624",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-05T09:31+02:00",
+  "type": "story",
+  "mode": "scheduled",
+  "slot": "story@2026-12-05T09:30:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/47494392676",
+  "topic": "Still trading emails to book calls?",
+  "hook": "Still trading emails to book calls?",
+  "caption": "Still trading emails to book calls? — Stop losing ready buyers in scheduling limbo. Let your website assistant qualify visitors and book demos directly inside chat.",
+  "status": "posted",
+  "stories": [
+   {
+    "ig_id": "18139416292708424",
+    "fb_id": "1773319027107424"
+   }
+  ]
  }
 ]
