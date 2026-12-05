@@ -3589,5 +3589,47 @@
   "hour": "08:01",
   "time": "2026-12-05T08:01+02:00",
   "permalink": "https://www.instagram.com/reel/DgjnBE5tPIo/"
+ },
+ "17892494967478363": {
+  "fetched": "2026-12-05T08:31:23.317880+00:00",
+  "metrics": {
+   "views": 18,
+   "reach": 1,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 0
+  },
+  "score": 73.61,
+  "type": "reel",
+  "style": "cinematic",
+  "pillar": "turning website visitors into leads and booked demos",
+  "hook_type": "pain",
+  "hook": "Visitors browse your site then *leave forever*.",
+  "hour": "10:01",
+  "time": "2026-12-05T10:01+02:00",
+  "permalink": "https://www.instagram.com/reel/Dgj0azthT07/"
+ },
+ "18111223040573355": {
+  "fetched": "2026-12-05T08:31:23.317880+00:00",
+  "metrics": {
+   "views": 0,
+   "reach": 0,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 0
+  },
+  "score": 0.0,
+  "type": "reel",
+  "style": "cinematic",
+  "pillar": "turning website visitors into leads and booked demos",
+  "hook_type": "pain",
+  "hook": "Visitors *leave* without booking anything.",
+  "hour": "10:12",
+  "time": "2026-12-05T10:12+02:00",
+  "permalink": "https://www.instagram.com/reel/Dgj2FOpBtYx/"
  }
 }

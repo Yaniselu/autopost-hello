@@ -8431,5 +8431,56 @@
   "fb_link": "https://www.facebook.com/reel/3780102295462339",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-05T10:31+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-05T10:30:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/47499455930",
+  "topic": "customer support questions an AI can handle for you",
+  "pillar": "customer support questions an AI can handle for you",
+  "hook": "Can an AI really answer all your customer questions?",
+  "caption": "Most business owners lose hours every week answering identical website questions: pricing, hours, turnaround times, and booking availability.\n\nWhen high-intent visitors reach out, waiting even two hours for a reply often means losing them to a competitor who responded first.\n\nVelosyntech builds custom AI assistants powered by n8n that handle routine support inquiries instantly, in any language, and schedule calls directly into your calendar.\n\nComment DEMO and we'll send you a free demo in DM.\n\nHow much time does your team spend answering the same questions every day?\n\n#businessautomation #customersupport #n8n #leadgeneration #aiassistant",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Why is his agency always relaxed while clients keep pouring in?",
+    "type": "curiosity"
+   },
+   {
+    "text": "Can an AI really answer all your customer questions?",
+    "type": "question"
+   },
+   {
+    "text": "Stop wasting half your day answering the same five questions.",
+    "type": "pain"
+   }
+  ],
+  "style": "story",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "plan": {
+   "style": "story",
+   "theme": "light",
+   "palette": "cobalt",
+   "business": "agency",
+   "story_type": "secret",
+   "sets": [
+    "office",
+    "shop",
+    "stage",
+    "street"
+   ],
+   "names": [
+    "Maya",
+    "Leo"
+   ]
+  },
+  "ig_id": "17959708998290501",
+  "permalink": "https://www.instagram.com/reel/Dgj4VYfKS8s/",
+  "fb_id": "2437524820318262",
+  "fb_link": "https://www.facebook.com/reel/2437524820318262",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
