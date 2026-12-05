@@ -3631,5 +3631,26 @@
   "hour": "10:12",
   "time": "2026-12-05T10:12+02:00",
   "permalink": "https://www.instagram.com/reel/Dgj2FOpBtYx/"
+ },
+ "17959708998290501": {
+  "fetched": "2026-12-05T11:02:10.261524+00:00",
+  "metrics": {
+   "views": 176,
+   "reach": 129,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 0
+  },
+  "score": 129.4,
+  "type": "reel",
+  "style": "story",
+  "pillar": "customer support questions an AI can handle for you",
+  "hook_type": "question",
+  "hook": "Can an AI really answer all your customer questions?",
+  "hour": "10:31",
+  "time": "2026-12-05T10:31+02:00",
+  "permalink": "https://www.instagram.com/reel/Dgj4VYfKS8s/"
  }
 }
