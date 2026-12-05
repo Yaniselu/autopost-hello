@@ -8335,5 +8335,53 @@
     "fb_id": "1773319027107424"
    }
   ]
+ },
+ {
+  "time": "2026-12-05T10:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-05T10:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/47496881008",
+  "topic": "Turning website visitors into leads and booked demos",
+  "pillar": "turning website visitors into leads and booked demos",
+  "hook": "Visitors browse your site then *leave forever*.",
+  "caption": "Getting website traffic is expensive. Losing those high-intent visitors to a clunky contact form is even worse.\n\nWhen someone lands on your site ready to talk, they do not want to fill out six form fields and wait two business days for an email reply. Every extra step gives them another reason to open a competitor's tab instead.\n\nAn automated website assistant engages qualified prospects the second they show intent, answers their initial questions, and locks in a meeting straight on your calendar while they are still on the page.\n\nComment DEMO and we'll send you a free demo in DM.\n\nHow do most of your qualified leads currently book calls with you?\n\n#leadgeneration #b2bmarketing #automation #salesfunnel #smallbusinessgrowth",
+  "hook_type": "pain",
+  "hook_options": [
+   {
+    "text": "Visitors browse your site then *leave forever*.",
+    "type": "pain"
+   },
+   {
+    "text": "Why do visitors *hate* contact forms?",
+    "type": "question"
+   },
+   {
+    "text": "Static forms are *killing* your bookings.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "cinematic",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "plan": {
+   "hook": "drop_spin",
+   "problem": "screen_push",
+   "solution": "phone_focus",
+   "result": "phone_result",
+   "cta": "duo_cta",
+   "bg": "bokeh",
+   "type": "typewriter",
+   "transition": "zoom",
+   "finish_phone": "black",
+   "finish_laptop": "silver",
+   "theme": "light",
+   "palette": "cobalt"
+  },
+  "ig_id": "17892494967478363",
+  "permalink": "https://www.instagram.com/reel/Dgj0azthT07/",
+  "fb_id": "1196695069703635",
+  "fb_link": "https://www.facebook.com/reel/1196695069703635",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
