@@ -8383,5 +8383,53 @@
   "fb_link": "https://www.facebook.com/reel/1196695069703635",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-05T10:12+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-05T10:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/47497429651",
+  "topic": "turning website visitors into leads and booked demos",
+  "pillar": "turning website visitors into leads and booked demos",
+  "hook": "Visitors *leave* without booking anything.",
+  "caption": "Most business websites lose interested buyers before they ever submit a form.\n\nWhen someone visits your site, their buying intent is at its peak. Forcing them to navigate static pages, type out a message in an inquiry box, and wait days for an email reply kills conversion momentum.\n\nAn AI assistant built on n8n engages visitors when curiosity strikes. It handles their initial questions, verifies they are the right fit, and lets them lock in a demo slot directly on your calendar in seconds.\n\nComment DEMO and we'll send you a free demo in DM.\n\nHow many potential clients bounced from your site this week?\n\n#leadgeneration #websiteconversion #b2bmarketing #businessautomation #n8n",
+  "hook_type": "pain",
+  "hook_options": [
+   {
+    "text": "Visitors *leave* without booking anything.",
+    "type": "pain"
+   },
+   {
+    "text": "Why 95% of *traffic* ghosts you.",
+    "type": "curiosity"
+   },
+   {
+    "text": "Static contact forms *kill* your pipeline.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "cinematic",
+  "voice": "en-US-BrianMultilingualNeural",
+  "plan": {
+   "hook": "drop_spin",
+   "problem": "orbit_left",
+   "solution": "phone_focus",
+   "result": "duo_front",
+   "cta": "phone_spin",
+   "bg": "bokeh",
+   "type": "caption",
+   "transition": "whip",
+   "finish_phone": "blue",
+   "finish_laptop": "spaceblack",
+   "theme": "light",
+   "palette": "violet"
+  },
+  "ig_id": "18111223040573355",
+  "permalink": "https://www.instagram.com/reel/Dgj2FOpBtYx/",
+  "fb_id": "3780102295462339",
+  "fb_link": "https://www.facebook.com/reel/3780102295462339",
+  "status": "posted",
+  "repost": "ok"
  }
 ]

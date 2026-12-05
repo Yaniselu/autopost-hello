@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T08:01+00:00",
+ "updated": "2026-12-05T08:12+00:00",
  "posts_measured": 171,
  "basic_only": false,
  "by_type": {
@@ -40,7 +40,7 @@
    "n": 24
   },
   "answering customers in any language automatically": {
-   "avg": 137.5,
+   "avg": 137.6,
    "n": 33
   },
   "simple n8n automations that save hours every week": {
@@ -112,7 +112,7 @@
    "n": 20
   },
   "08:01": {
-   "avg": 135.0,
+   "avg": 135.1,
    "n": 21
   },
   "10:01": {
