@@ -8516,5 +8516,44 @@
     "fb_id": "1855949002117647"
    }
   ]
+ },
+ {
+  "time": "2026-12-05T16:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-05T16:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/47528081202",
+  "topic": "losing customers because nobody replies fast enough",
+  "pillar": "losing customers because nobody replies fast enough",
+  "hook": "Did a slow reply *cost* you a sale?",
+  "caption": "When someone visits your website ready to buy, the clock starts immediately.\n\nIf they have a simple question about pricing, availability, or services, waiting even thirty minutes feels like an eternity. Most visitors will not stick around; they simply open a new tab and contact the next business on Google.\n\nPutting an intelligent website assistant in place bridges that gap. It provides instant answers, qualifies intent, and locks in the meeting while interest is highest.\n\nComment DEMO and we'll send you a free demo in DM.\n\nHow long does a website lead usually wait for a reply on your site?\n\n#leadgeneration #customersupport #businessautomation #speedtolead #n8n",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Did a slow reply *cost* you a sale?",
+    "type": "question"
+   },
+   {
+    "text": "Fastest reply *always* wins the deal.",
+    "type": "bold_claim"
+   },
+   {
+    "text": "Customers *leave* while you are typing.",
+    "type": "pain"
+   }
+  ],
+  "style": "liquid_glass",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "plan": {
+   "style": "liquid_glass",
+   "theme": "light",
+   "palette": "tangerine"
+  },
+  "ig_id": "17997846090051805",
+  "permalink": "https://www.instagram.com/reel/DgkcycvhrVQ/",
+  "fb_id": "1214053777667845",
+  "fb_link": "https://www.facebook.com/reel/1214053777667845",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
