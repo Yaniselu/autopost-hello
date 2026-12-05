@@ -3652,5 +3652,26 @@
   "hour": "10:31",
   "time": "2026-12-05T10:31+02:00",
   "permalink": "https://www.instagram.com/reel/Dgj4VYfKS8s/"
+ },
+ "17987843124131411": {
+  "fetched": "2026-12-05T13:31:22.379723+00:00",
+  "metrics": {
+   "views": 178,
+   "reach": 41,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 0
+  },
+  "score": 129.68,
+  "type": "carousel",
+  "style": null,
+  "pillar": "turning website visitors into leads and booked demos",
+  "hook_type": null,
+  "hook": "Why do visitors browse but *never* book?",
+  "hour": "13:02",
+  "time": "2026-12-05T13:02+02:00",
+  "permalink": "https://www.instagram.com/p/DgkIJ6kjyEJ/"
  }
 }

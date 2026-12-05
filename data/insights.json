@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-05T11:02+00:00",
- "posts_measured": 174,
+ "updated": "2026-12-05T13:31+00:00",
+ "posts_measured": 175,
  "basic_only": false,
  "by_type": {
   "reel": {
@@ -8,8 +8,8 @@
    "n": 126
   },
   "carousel": {
-   "avg": 141.7,
-   "n": 48
+   "avg": 141.5,
+   "n": 49
   }
  },
  "by_style": {
@@ -36,8 +36,8 @@
    "n": 31
   },
   "turning website visitors into leads and booked demos": {
-   "avg": 127.0,
-   "n": 26
+   "avg": 127.1,
+   "n": 27
   },
   "answering customers in any language automatically": {
    "avg": 137.6,
@@ -216,8 +216,8 @@
    "n": 1
   },
   "13:02": {
-   "avg": 139.0,
-   "n": 1
+   "avg": 134.4,
+   "n": 2
   },
   "16:04": {
    "avg": 121.1,
