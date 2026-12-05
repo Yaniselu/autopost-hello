@@ -8589,5 +8589,56 @@
     "fb_id": "1634527718429689"
    }
   ]
+ },
+ {
+  "time": "2026-12-05T20:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-05T20:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/47551132234",
+  "topic": "answering customers in any language automatically",
+  "pillar": "answering customers in any language automatically",
+  "hook": "72% of online buyers leave when websites can't speak their language.",
+  "caption": "When international customers land on your website, they want fast answers in their own language. If they hit a generic contact form or an English-only wall, they bounce to a competitor who makes it easy.\n\nVelosyntech builds smart website AI assistants on n8n that understand and reply in any language instantly. They explain your offerings, handle custom requests, and book appointments around the clock.\n\nYou do not need an international support team to close foreign buyers. You just need an assistant that never sleeps.\n\nComment DEMO and we'll send you a free demo in DM.\n\nHow many international visitors are currently bouncing from your site?\n\n#AIAssistant #CustomerSupport #LeadGeneration #BusinessAutomation #n8n",
+  "hook_type": "number",
+  "hook_options": [
+   {
+    "text": "72% of buyers leave when websites can't speak their language.",
+    "type": "number"
+   },
+   {
+    "text": "How many sales did you lose to a simple language barrier?",
+    "type": "question"
+   },
+   {
+    "text": "Your website gets foreign visitors every week. You just ignore them.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "story",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "plan": {
+   "style": "story",
+   "theme": "light",
+   "palette": "tangerine",
+   "business": "cafe",
+   "story_type": "customer_pov",
+   "sets": [
+    "home",
+    "shop",
+    "street"
+   ],
+   "names": [
+    "Mateo",
+    "Clara",
+    "Sam"
+   ]
+  },
+  "ig_id": "17881379649634149",
+  "permalink": "https://www.instagram.com/reel/Dgk47nJhtJ7/",
+  "fb_id": "1186721297038239",
+  "fb_link": "https://www.facebook.com/reel/1186721297038239",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
