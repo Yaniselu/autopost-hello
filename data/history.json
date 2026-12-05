@@ -8267,5 +8267,56 @@
   "fb_link": "https://www.facebook.com/reel/1696165428679394",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-05T08:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-05T08:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/47486684095",
+  "topic": "answering customers in any language automatically",
+  "pillar": "answering customers in any language automatically",
+  "hook": "Can your website answer foreign visitors when you cannot?",
+  "caption": "International customers browse your website with high intent, but the second they hit a language barrier, they leave. Translating static pages is never enough when they have urgent questions about pricing, hours, or custom requests.\n\nA dedicated AI assistant built on n8n detects incoming languages instantly. It explains your services, handles objections, and completes bookings in French, Spanish, German, or Japanese without adding headcount.\n\nYour team stays focused on running daily operations while your website closes international buyers automatically.\n\nHow many international visitors browse your site without getting an answer?\n\nComment DEMO and we'll send you a free demo in DM.\n\n#businessautomation #smallbusinessgrowth #customerexperience #n8n #websiteconversion",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Can your website answer foreign visitors when you cannot?",
+    "type": "question"
+   },
+   {
+    "text": "Language barriers quietly turn away international buyers every single day.",
+    "type": "pain"
+   },
+   {
+    "text": "Your website loses half its international leads to simple confusion.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "story",
+  "voice": "en-US-AvaMultilingualNeural",
+  "plan": {
+   "style": "story",
+   "theme": "light",
+   "palette": "tangerine",
+   "business": "gym",
+   "story_type": "disaster",
+   "sets": [
+    "office",
+    "shop",
+    "street"
+   ],
+   "names": [
+    "Tariq",
+    "Sofia",
+    "Marcus"
+   ]
+  },
+  "ig_id": "18139086805738011",
+  "permalink": "https://www.instagram.com/reel/DgjnBE5tPIo/",
+  "fb_id": "1184422787453624",
+  "fb_link": "https://www.facebook.com/reel/1184422787453624",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
