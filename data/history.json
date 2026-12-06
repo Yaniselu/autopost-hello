@@ -8916,5 +8916,56 @@
     "fb_id": "1704792201195468"
    }
   ]
+ },
+ {
+  "time": "2026-12-06T20:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-06T20:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/47682551547",
+  "topic": "customer support questions an AI can handle for you",
+  "pillar": "customer support questions an AI can handle for you",
+  "hook": "Are repetitive website questions stealing hours from your week?",
+  "caption": "Thirty years ago, answering basic customer questions meant picking up a ringing landline every five minutes.\n\nToday, business owners still lose hours every week answering the exact same inquiries: pricing, opening hours, turnaround times, and service availability. You don't need to manually type the same reply fifty times a day.\n\nA custom website AI assistant built on n8n resolves routine customer questions 24/7, captures high-intent leads, and routes complex requests directly to your schedule.\n\nComment DEMO and we'll send you a free demo in DM.\n\nHow much time does your team spend answering routine questions each week?\n\n#CustomerSupport #BusinessAutomation #AIAssistant #NoCodeAutomation #SmallBusinessTips",
+  "hook_type": "pain",
+  "hook_options": [
+   {
+    "text": "Are repetitive website questions stealing hours from your week?",
+    "type": "pain"
+   },
+   {
+    "text": "Customer support in 1995 versus today will surprise you.",
+    "type": "curiosity"
+   },
+   {
+    "text": "You do not need humans to answer simple website FAQs.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "story",
+  "voice": "en-US-AvaMultilingualNeural",
+  "plan": {
+   "style": "story",
+   "theme": "light",
+   "palette": "tangerine",
+   "business": "bakery",
+   "story_type": "time_travel",
+   "sets": [
+    "home",
+    "office",
+    "shop",
+    "stage"
+   ],
+   "names": [
+    "Arlo",
+    "Tina"
+   ]
+  },
+  "ig_id": "18128309170705119",
+  "permalink": "https://www.instagram.com/reel/Dgnd2VzivRW/",
+  "fb_id": "1468412792111535",
+  "fb_link": "https://www.facebook.com/reel/1468412792111535",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
