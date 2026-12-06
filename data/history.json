@@ -8692,5 +8692,22 @@
   "fb_link": "https://www.facebook.com/reel/986402380892064",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-06T09:31+02:00",
+  "type": "story",
+  "mode": "scheduled",
+  "slot": "story@2026-12-06T09:30:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/47623192965",
+  "topic": "1 simple fix for website drop-offs",
+  "hook": "1 simple fix for website drop-offs",
+  "caption": "1 simple fix for website drop-offs — Replace passive contact pages with an AI assistant that answers questions immediately and books qualified calls on the spot.",
+  "status": "posted",
+  "stories": [
+   {
+    "ig_id": "18115092242617546",
+    "fb_id": "4707095742945986"
+   }
+  ]
  }
 ]
