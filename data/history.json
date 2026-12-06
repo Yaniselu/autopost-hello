@@ -8826,5 +8826,22 @@
   "fb_link": "https://www.facebook.com/1491182390739007_122115244563546258",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-06T15:31+02:00",
+  "type": "story",
+  "mode": "scheduled",
+  "slot": "story@2026-12-06T15:30:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/47655377056",
+  "topic": "Instant replies win deals",
+  "hook": "Instant replies win deals",
+  "caption": "Instant replies win deals — Most website visitors leave forever if they do not get an immediate answer.",
+  "status": "posted",
+  "stories": [
+   {
+    "ig_id": "18116760767148579",
+    "fb_id": "2399209397572852"
+   }
+  ]
  }
 ]
