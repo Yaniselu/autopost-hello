@@ -8709,5 +8709,53 @@
     "fb_id": "4707095742945986"
    }
   ]
+ },
+ {
+  "time": "2026-12-06T10:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-06T10:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/47625640169",
+  "topic": "losing customers because nobody replies fast enough",
+  "pillar": "losing customers because nobody replies fast enough",
+  "hook": "Are you *ignoring* your best buyers?",
+  "caption": "Your website works around the clock to attract visitors, but if your inbox sits untouched for hours, those potential clients walk straight to your competitors.\n\nSpeed is everything in online sales. When someone asks a question about your pricing or services, the clock starts immediately.\n\nAutomating your initial website replies ensures no lead goes cold, keeping your pipeline full without adding manual work to your plate.\n\nHow fast is your current email response time? Comment DEMO and we'll send you a free demo in DM.\n\n#salesautomation #businessgrowth #leadgeneration #websitetips #automation",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Are you *ignoring* your best buyers?",
+    "type": "question"
+   },
+   {
+    "text": "Waiting to reply *kills* your sales.",
+    "type": "bold_claim"
+   },
+   {
+    "text": "3 ways to *stop* losing online leads.",
+    "type": "number"
+   }
+  ],
+  "style": "cinematic",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "plan": {
+   "hook": "macro_pull",
+   "problem": "screen_push",
+   "solution": "side_track",
+   "result": "phone_result",
+   "cta": "duo_cta",
+   "bg": "grid",
+   "type": "caption",
+   "transition": "glitch",
+   "finish_phone": "blue",
+   "finish_laptop": "silver",
+   "theme": "light",
+   "palette": "emerald"
+  },
+  "ig_id": "17984425200177350",
+  "permalink": "https://www.instagram.com/reel/DgmZKpYzbQj/",
+  "fb_id": "1466383068328771",
+  "fb_link": "https://www.facebook.com/reel/1466383068328771",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
