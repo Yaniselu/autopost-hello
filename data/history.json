@@ -8809,5 +8809,22 @@
   "fb_link": "https://www.facebook.com/reel/1679993046901227",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-06T13:01+02:00",
+  "type": "carousel",
+  "mode": "scheduled",
+  "slot": "carousel@2026-12-06T13:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/47641466641",
+  "topic": "customer support questions an AI can handle for you",
+  "pillar": "customer support questions an AI can handle for you",
+  "hook": "Stop typing the *same answers* daily.",
+  "caption": "Your team spends hours every week answering the exact same questions over and over. That is time stolen from high-value work and growing your business.\n\nAn AI assistant built on n8n handles routine customer inquiries instantly, day or night. It gives clear, accurate answers while keeping your schedule full.\n\nWhich repetitive question do you wish you never had to type again?\n\n#BusinessAutomation #CustomerSupport #ProductivityTips #SmallBusiness #WorkflowAutomation",
+  "ig_id": "18129411974476544",
+  "permalink": "https://www.instagram.com/p/Dgms46SjOPw/",
+  "fb_id": "1491182390739007_122115244563546258",
+  "fb_link": "https://www.facebook.com/1491182390739007_122115244563546258",
+  "status": "posted",
+  "repost": "ok"
  }
 ]

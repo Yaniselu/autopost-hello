@@ -3778,5 +3778,26 @@
   "hour": "10:01",
   "time": "2026-12-06T10:01+02:00",
   "permalink": "https://www.instagram.com/reel/DgmZKpYzbQj/"
+ },
+ "17910676386599811": {
+  "fetched": "2026-12-06T11:01:35.957033+00:00",
+  "metrics": {
+   "views": 121,
+   "reach": 78,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 0
+  },
+  "score": 120.1,
+  "type": "reel",
+  "style": "story",
+  "pillar": "customer support questions an AI can handle for you",
+  "hook_type": "pain",
+  "hook": "Three support mistakes are draining hours from your business every week.",
+  "hour": "10:31",
+  "time": "2026-12-06T10:31+02:00",
+  "permalink": "https://www.instagram.com/reel/DgmdHSXN-xM/"
  }
 }
