@@ -8967,5 +8967,56 @@
   "fb_link": "https://www.facebook.com/reel/1468412792111535",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-06T20:12+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-06T20:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/47682643885",
+  "topic": "simple n8n automations that save hours every week",
+  "pillar": "simple n8n automations that save hours every week",
+  "hook": "Wasting hours on manual data entry every single week?",
+  "caption": "Manual data entry eats up valuable time that your team could spend talking to real clients or focusing on core work.\n\nConnecting simple automations removes repetitive admin tasks and keeps your business running smoothly without extra staff.\n\nComment DEMO and we'll send you a free demo in DM.\n\n#Automation #Productivity #Workflow #SmallBusiness #Velosyntech",
+  "hook_type": "pain",
+  "hook_options": [
+   {
+    "text": "Wasting hours on manual data entry every single week?",
+    "type": "pain"
+   },
+   {
+    "text": "How one simple workflow saved fifteen hours of busywork.",
+    "type": "curiosity"
+   },
+   {
+    "text": "Stop copying and pasting orders by hand.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "story",
+  "voice": "en-US-BrianMultilingualNeural",
+  "plan": {
+   "style": "story",
+   "theme": "light",
+   "palette": "emerald",
+   "business": "bakery",
+   "story_type": "disaster",
+   "sets": [
+    "office",
+    "shop",
+    "stage",
+    "warehouse"
+   ],
+   "names": [
+    "Theo",
+    "Mila"
+   ]
+  },
+  "ig_id": "18147131074612130",
+  "permalink": "https://www.instagram.com/reel/DgnfD-uzTRy/",
+  "fb_id": "1704976914704586",
+  "fb_link": "https://www.facebook.com/reel/1704976914704586",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
