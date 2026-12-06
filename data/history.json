@@ -8757,5 +8757,57 @@
   "fb_link": "https://www.facebook.com/reel/1466383068328771",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-06T10:31+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-06T10:30:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/47628237360",
+  "topic": "customer support questions an AI can handle for you",
+  "pillar": "customer support questions an AI can handle for you",
+  "hook": "Three support mistakes are draining hours from your business every week.",
+  "caption": "Most business teams spend up to a third of their day answering the exact same customer inquiries: shipping terms, store hours, return policies, and order status updates.\n\nWhen support staff constantly context-switch to copy-paste FAQs, real work grinds to a halt. Even worse, visitors asking questions after hours often bounce to a competitor before getting a reply.\n\nAn AI website assistant handles these repetitive questions instantly in any language, 24/7. It resolves routine inquiries on the spot and books appointments directly onto your calendar.\n\nComment DEMO and we'll send you a free demo in DM.\n\n#customerops #businesstips #ecommerceautomation #customersupport #smallbizgrowth",
+  "hook_type": "pain",
+  "hook_options": [
+   {
+    "text": "Three support mistakes are draining hours from your business every week.",
+    "type": "pain"
+   },
+   {
+    "text": "Stop manually answering the exact same website questions every single day.",
+    "type": "bold_claim"
+   },
+   {
+    "text": "How many hours does your team waste on basic support FAQs?",
+    "type": "question"
+   }
+  ],
+  "style": "story",
+  "voice": "en-US-AvaMultilingualNeural",
+  "plan": {
+   "style": "story",
+   "theme": "light",
+   "palette": "violet",
+   "business": "store",
+   "story_type": "countdown",
+   "sets": [
+    "office",
+    "shop",
+    "stage",
+    "warehouse"
+   ],
+   "names": [
+    "Elena",
+    "Jonas",
+    "Dave"
+   ]
+  },
+  "ig_id": "17910676386599811",
+  "permalink": "https://www.instagram.com/reel/DgmdHSXN-xM/",
+  "fb_id": "1679993046901227",
+  "fb_link": "https://www.facebook.com/reel/1679993046901227",
+  "status": "posted",
+  "repost": "ok"
  }
 ]

@@ -3757,5 +3757,26 @@
   "hour": "08:01",
   "time": "2026-12-06T08:01+02:00",
   "permalink": "https://www.instagram.com/reel/DgmMOPRpxz0/"
+ },
+ "17984425200177350": {
+  "fetched": "2026-12-06T08:31:17.375839+00:00",
+  "metrics": {
+   "views": 21,
+   "reach": 0,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 0
+  },
+  "score": 77.28,
+  "type": "reel",
+  "style": "cinematic",
+  "pillar": "losing customers because nobody replies fast enough",
+  "hook_type": "question",
+  "hook": "Are you *ignoring* your best buyers?",
+  "hour": "10:01",
+  "time": "2026-12-06T10:01+02:00",
+  "permalink": "https://www.instagram.com/reel/DgmZKpYzbQj/"
  }
 }
