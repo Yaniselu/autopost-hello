@@ -8843,5 +8843,44 @@
     "fb_id": "2399209397572852"
    }
   ]
+ },
+ {
+  "time": "2026-12-06T16:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-06T16:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/47658268678",
+  "topic": "simple n8n automations that save hours every week",
+  "pillar": "simple n8n automations that save hours every week",
+  "hook": "Stop *wasting* hours on manual tasks",
+  "caption": "Manual data entry eats up valuable time that your team could spend talking to real clients. When you connect your core business tools together, routine administrative tasks run smoothly in the background without constant supervision.\n\nSetting up basic automated workflows does not require a dedicated software developer or complex coding knowledge. Simple connections between your website and your internal dashboard save your team hours every single week.\n\nHow many hours does your team lose to manual data entry every week?\n\nComment DEMO and we'll send you a free demo in DM.\n\n#businessautomation #savetime #productivty #workflow #smallbiz",
+  "hook_type": "pain",
+  "hook_options": [
+   {
+    "text": "Stop *wasting* hours on manual tasks",
+    "type": "pain"
+   },
+   {
+    "text": "Are you still doing *admin* work manually?",
+    "type": "question"
+   },
+   {
+    "text": "Three *workflows* to save hours weekly",
+    "type": "number"
+   }
+  ],
+  "style": "liquid_glass",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "plan": {
+   "style": "liquid_glass",
+   "theme": "light",
+   "palette": "tangerine"
+  },
+  "ig_id": "18660229360061783",
+  "permalink": "https://www.instagram.com/reel/DgnCAOVTvio/",
+  "fb_id": "1039681875843885",
+  "fb_link": "https://www.facebook.com/reel/1039681875843885",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
