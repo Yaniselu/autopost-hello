@@ -8640,5 +8640,57 @@
   "fb_link": "https://www.facebook.com/reel/1186721297038239",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-06T08:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-06T08:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/47615763680",
+  "topic": "an AI assistant answering website visitors 24/7 (before vs after)",
+  "pillar": "an AI assistant answering website visitors 24/7 (before vs after)",
+  "hook": "We booked 40 new patients this week without lifting a finger.",
+  "caption": "When a potential client lands on your website after hours, they have questions. If they do not get an immediate answer, they leave and find a competitor who picks up.\n\nRunning a business shouldn't mean staying chained to your phone until midnight answering pricing questions. An AI website assistant built on n8n talks to visitors in real time, answers inquiries accurately, and schedules appointments directly into your calendar.\n\nYou wake up to confirmed bookings instead of a pile of missed opportunities.\n\nComment DEMO and we'll send you a free demo in DM.\n\nHow many website leads did your business miss while closed last night?\n\n#businessautomation #customerexperience #leadgeneration #n8n #smallbusinessgrowth",
+  "hook_type": "number",
+  "hook_options": [
+   {
+    "text": "We booked 40 new patients this week without lifting a finger.",
+    "type": "number"
+   },
+   {
+    "text": "How did one clinic add 40 bookings without hiring staff?",
+    "type": "question"
+   },
+   {
+    "text": "Your website loses high-intent buyers the moment your team sleeps.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "story",
+  "voice": "en-US-AvaMultilingualNeural",
+  "plan": {
+   "style": "story",
+   "theme": "light",
+   "palette": "cobalt",
+   "business": "clinic",
+   "story_type": "flash_forward",
+   "sets": [
+    "home",
+    "office",
+    "shop",
+    "street"
+   ],
+   "names": [
+    "Noah",
+    "Lila",
+    "Viktor"
+   ]
+  },
+  "ig_id": "18196091092409368",
+  "permalink": "https://www.instagram.com/reel/DgmMOPRpxz0/",
+  "fb_id": "986402380892064",
+  "fb_link": "https://www.facebook.com/reel/986402380892064",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
