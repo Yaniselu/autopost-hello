@@ -8899,5 +8899,22 @@
   "fb_link": "https://www.facebook.com/1491182390739007_122115373293546258",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-06T19:31+02:00",
+  "type": "story",
+  "mode": "scheduled",
+  "slot": "story@2026-12-06T19:30:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/47679520888",
+  "topic": "Update AI answers without code",
+  "hook": "Update AI answers without code",
+  "caption": "Update AI answers without code — Link your website assistant to a spreadsheet. Change pricing or terms once, and your AI updates everywhere instantly.",
+  "status": "posted",
+  "stories": [
+   {
+    "ig_id": "18499888468104670",
+    "fb_id": "1704792201195468"
+   }
+  ]
  }
 ]
