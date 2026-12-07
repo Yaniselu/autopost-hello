@@ -9204,5 +9204,22 @@
   "fb_link": "https://www.facebook.com/1491182390739007_122115629847546258",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-07T15:32+02:00",
+  "type": "story",
+  "mode": "scheduled",
+  "slot": "story@2026-12-07T15:30:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/47831311096",
+  "topic": "Midnight buyers hate waiting.",
+  "hook": "Midnight buyers hate waiting.",
+  "caption": "Midnight buyers hate waiting. — Up to half of online purchases happen after standard business hours when your office is empty.",
+  "status": "posted",
+  "stories": [
+   {
+    "ig_id": "18152413924851555",
+    "fb_id": "1890233085328179"
+   }
+  ]
  }
 ]

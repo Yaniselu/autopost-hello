@@ -3967,5 +3967,26 @@
   "hour": "10:32",
   "time": "2026-12-07T10:32+02:00",
   "permalink": "https://www.instagram.com/reel/DgpBInnB6Mp/"
+ },
+ "18643593832023207": {
+  "fetched": "2026-12-07T13:32:18.814923+00:00",
+  "metrics": {
+   "views": 191,
+   "reach": 43,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 0
+  },
+  "score": 131.44,
+  "type": "carousel",
+  "style": null,
+  "pillar": "simple n8n automations that save hours every week",
+  "hook_type": null,
+  "hook": "Simple automations that *save* hours weekly",
+  "hour": "13:01",
+  "time": "2026-12-07T13:01+02:00",
+  "permalink": "https://www.instagram.com/p/DgpR9P_FwCS/"
  }
 }
