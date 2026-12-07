@@ -9221,5 +9221,44 @@
     "fb_id": "1890233085328179"
    }
   ]
+ },
+ {
+  "time": "2026-12-07T16:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-07T16:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/47836849018",
+  "topic": "simple n8n automations that save hours every week",
+  "pillar": "simple n8n automations that save hours every week",
+  "hook": "How much *time* do you waste on manual tasks?",
+  "caption": "Most business owners waste hours every week doing routine tasks that software can handle in seconds. Copying data between spreadsheets and updating records manually adds zero value to your growth.\n\nSmart automation simply connects the tools you already use, letting background workflows handle the heavy lifting while you focus on clients.\n\nHow many hours does your team spend on manual data entry every single week?\n\nComment DEMO and we'll send you a free demo in DM.\n\n#businessautomation #savetime #workflowautomation #smallbiz #productivty",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "How much *time* do you waste on manual tasks?",
+    "type": "question"
+   },
+   {
+    "text": "Stop doing *busywork* that software can handle.",
+    "type": "bold_claim"
+   },
+   {
+    "text": "3 hidden *hours* lost to repetitive tasks daily.",
+    "type": "number"
+   }
+  ],
+  "style": "liquid_glass",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "plan": {
+   "style": "liquid_glass",
+   "theme": "light",
+   "palette": "coral"
+  },
+  "ig_id": "18109211401997451",
+  "permalink": "https://www.instagram.com/reel/DgpmW-lJvTC/",
+  "fb_id": "1849043269738262",
+  "fb_link": "https://www.facebook.com/reel/1849043269738262",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
