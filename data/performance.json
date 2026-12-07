@@ -4009,5 +4009,26 @@
   "hour": "16:01",
   "time": "2026-12-07T16:01+02:00",
   "permalink": "https://www.instagram.com/reel/DgpmW-lJvTC/"
+ },
+ "18039904904909337": {
+  "fetched": "2026-12-07T17:31:10.474615+00:00",
+  "metrics": {
+   "views": 81,
+   "reach": 16,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 0
+  },
+  "score": 110.17,
+  "type": "carousel",
+  "style": null,
+  "pillar": "losing customers because nobody replies fast enough",
+  "hook_type": null,
+  "hook": "Stop making buyers *wait* for answers",
+  "hour": "19:01",
+  "time": "2026-12-07T19:01+02:00",
+  "permalink": "https://www.instagram.com/p/Dgp7Irvke5K/"
  }
 }
