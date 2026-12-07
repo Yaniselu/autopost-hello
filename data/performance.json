@@ -3925,5 +3925,26 @@
   "hour": "08:01",
   "time": "2026-12-07T08:01+02:00",
   "permalink": "https://www.instagram.com/reel/DgowTkihHtc/"
+ },
+ "18395533426229185": {
+  "fetched": "2026-12-07T08:32:06.571869+00:00",
+  "metrics": {
+   "views": 28,
+   "reach": 0,
+   "likes": 1,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 1
+  },
+  "score": 85.18,
+  "type": "reel",
+  "style": "cinematic",
+  "pillar": "an AI assistant answering website visitors 24/7 (before vs after)",
+  "hook_type": "number",
+  "hook": "3 midnight messages *costing you* deals.",
+  "hour": "10:01",
+  "time": "2026-12-07T10:01+02:00",
+  "permalink": "https://www.instagram.com/reel/Dgo_L30MDQE/"
  }
 }

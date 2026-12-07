@@ -9135,5 +9135,57 @@
   "fb_link": "https://www.facebook.com/reel/1601090148441893",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-07T10:32+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-07T10:30:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/47780997931",
+  "topic": "answering customers in any language automatically",
+  "pillar": "answering customers in any language automatically",
+  "hook": "Lost a sale because of language?",
+  "caption": "International visitors land on your website every single day. If they cannot read your answers in their native language, they leave instantly.\n\nVelosyntech builds AI assistants that answer customers in any language, 24/7, right on your website. Built on n8n automation, it turns foreign traffic into booked demos while you sleep.\n\nStop losing global sales to translation friction.\n\nComment DEMO and we'll send you a free demo in DM.\n\n#Velosyntech #AIchatbot #n8n #BusinessAutomation #LeadGeneration",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Lost a sale because of language?",
+    "type": "question"
+   },
+   {
+    "text": "International customers leave if you do not speak their language.",
+    "type": "pain"
+   },
+   {
+    "text": "Never miss another global buyer on your website.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "story",
+  "voice": "en-US-BrianMultilingualNeural",
+  "plan": {
+   "style": "story",
+   "theme": "light",
+   "palette": "emerald",
+   "business": "restaurant",
+   "story_type": "rivals",
+   "sets": [
+    "home",
+    "office",
+    "shop",
+    "stage",
+    "street"
+   ],
+   "names": [
+    "Sam",
+    "Zoe"
+   ]
+  },
+  "ig_id": "18096127976226585",
+  "permalink": "https://www.instagram.com/reel/DgpBInnB6Mp/",
+  "fb_id": "1614373404051752",
+  "fb_link": "https://www.facebook.com/reel/1614373404051752",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
