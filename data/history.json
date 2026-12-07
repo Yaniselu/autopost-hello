@@ -9070,5 +9070,22 @@
   "fb_link": "https://www.facebook.com/reel/1157883440164984",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-07T09:31+02:00",
+  "type": "story",
+  "mode": "scheduled",
+  "slot": "story@2026-12-07T09:30:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/47772359625",
+  "topic": "AI assistants can read live data",
+  "hook": "AI assistants can read live data",
+  "caption": "AI assistants can read live data — Connected through visual tools like n8n, website AI checks real inventory, pricing, and schedules without guessing or inventing facts.",
+  "status": "posted",
+  "stories": [
+   {
+    "ig_id": "18109905718996125",
+    "fb_id": "1156461456739982"
+   }
+  ]
  }
 ]
