@@ -9087,5 +9087,53 @@
     "fb_id": "1156461456739982"
    }
   ]
+ },
+ {
+  "time": "2026-12-07T10:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-07T10:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/47776513198",
+  "topic": "an AI assistant answering website visitors 24/7 (before vs after)",
+  "pillar": "an AI assistant answering website visitors 24/7 (before vs after)",
+  "hook": "3 midnight messages *costing you* deals.",
+  "caption": "3 midnight messages costing you deals.\n\nWhen someone lands on your site at night, they want answers right away. If your inbox sits quiet until morning, most of those high-intent visitors jump to a competitor who replies faster.\n\nWith an AI assistant built into your website, every inquiry gets answered instantly in any language. It qualifies leads, answers FAQs, and books meetings while you sleep.\n\nWant to see how this works on your own website?\n\nComment DEMO and we'll send you a free demo in DM.\n\n#leadgeneration #businessautomation #aiassistant #websiteconversion #n8n",
+  "hook_type": "number",
+  "hook_options": [
+   {
+    "text": "3 midnight messages *costing you* deals.",
+    "type": "number"
+   },
+   {
+    "text": "What happens on your site at *3 AM*?",
+    "type": "curiosity"
+   },
+   {
+    "text": "Your site is leaving *buyers hanging*.",
+    "type": "pain"
+   }
+  ],
+  "style": "cinematic",
+  "voice": "en-US-AvaMultilingualNeural",
+  "plan": {
+   "hook": "rise_turn",
+   "problem": "orbit_left",
+   "solution": "side_track",
+   "result": "phone_result",
+   "cta": "phone_spin",
+   "bg": "spot",
+   "type": "typewriter",
+   "transition": "flash",
+   "finish_phone": "black",
+   "finish_laptop": "silver",
+   "theme": "light",
+   "palette": "emerald"
+  },
+  "ig_id": "18395533426229185",
+  "permalink": "https://www.instagram.com/reel/Dgo_L30MDQE/",
+  "fb_id": "1601090148441893",
+  "fb_link": "https://www.facebook.com/reel/1601090148441893",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
