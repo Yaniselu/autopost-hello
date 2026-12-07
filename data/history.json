@@ -9294,5 +9294,57 @@
     "fb_id": "1721746246404511"
    }
   ]
+ },
+ {
+  "time": "2026-12-07T20:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-07T20:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/47885550500",
+  "topic": "answering customers in any language automatically",
+  "pillar": "answering customers in any language automatically",
+  "hook": "Lost a high paying client because of a language barrier?",
+  "caption": "International visitors land on your website every single day with real buying intent. But if they message you in their native language after hours, waiting until morning means losing the deal to a faster competitor.\n\nVelosyntech builds custom AI assistants powered by n8n that answer website traffic 24/7 in any language. They answer questions accurately, capture lead info, and book meetings directly into your calendar without extra staff.\n\nNo complex dev teams required. Turn foreign website traffic into qualified revenue automatically.\n\nAre language barriers quietly costing you international leads?\n\nComment DEMO and we'll send you a free demo in DM.\n\n#aiautomation #n8n #leadgeneration #b2bsales #customertech",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Lost a high-paying client because of a language barrier?",
+    "type": "question"
+   },
+   {
+    "text": "What happens when international buyers message your website after hours?",
+    "type": "question"
+   },
+   {
+    "text": "Your website is losing international sales while you sleep.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "story",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "plan": {
+   "style": "story",
+   "theme": "light",
+   "palette": "cobalt",
+   "business": "agency",
+   "story_type": "customer_pov",
+   "sets": [
+    "home",
+    "office",
+    "shop",
+    "stage"
+   ],
+   "names": [
+    "Marco",
+    "Lucas",
+    "Nora"
+   ]
+  },
+  "ig_id": "18150587317606035",
+  "permalink": "https://www.instagram.com/reel/DgqDOmEB1eU/",
+  "fb_id": "1470806155255060",
+  "fb_link": "https://www.facebook.com/reel/1470806155255060",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
