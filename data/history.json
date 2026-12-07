@@ -9018,5 +9018,57 @@
   "fb_link": "https://www.facebook.com/reel/1704976914704586",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-07T08:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-07T08:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/47760470912",
+  "topic": "Answering international website visitors in any language automatically",
+  "pillar": "answering customers in any language automatically",
+  "hook": "Think you need a full team to sell to global buyers?",
+  "caption": "You do not need to hire translation agencies or bilingual staff to sell to international website visitors.\n\nMost business owners assume non-English traffic requires manual translation work or slow email exchanges. By the time you copy-paste their message into a translator, that buyer has already bounced to a competitor.\n\nAn AI assistant on your website answers questions in over 100 languages instantly, captures contact details, and routes qualified leads directly to your system 24/7.\n\nAre foreign visitors leaving your site without buying?\n\nComment DEMO and we'll send you a free demo in DM.\n\n#businessautomation #aiassistant #n8n #websitesales #leadgeneration",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Think you need a full team to sell to global buyers?",
+    "type": "question"
+   },
+   {
+    "text": "You are losing global buyers if your site only speaks English.",
+    "type": "bold_claim"
+   },
+   {
+    "text": "The myth about selling to foreign website visitors.",
+    "type": "myth"
+   }
+  ],
+  "style": "story",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "plan": {
+   "style": "story",
+   "theme": "light",
+   "palette": "cobalt",
+   "business": "gym",
+   "story_type": "myth_bust",
+   "sets": [
+    "home",
+    "office",
+    "shop",
+    "stage"
+   ],
+   "names": [
+    "Leo",
+    "Maya",
+    "Ben"
+   ]
+  },
+  "ig_id": "17891965287485291",
+  "permalink": "https://www.instagram.com/reel/DgowTkihHtc/",
+  "fb_id": "1157883440164984",
+  "fb_link": "https://www.facebook.com/reel/1157883440164984",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
