@@ -9260,5 +9260,22 @@
   "fb_link": "https://www.facebook.com/reel/1849043269738262",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-07T19:01+02:00",
+  "type": "carousel",
+  "mode": "scheduled",
+  "slot": "carousel@2026-12-07T19:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/47873470926",
+  "topic": "losing customers because nobody replies fast enough",
+  "pillar": "losing customers because nobody replies fast enough",
+  "hook": "Stop making buyers *wait* for answers",
+  "caption": "Waiting hours to reply to a website inquiry is quietly draining your monthly revenue. While your team is busy or offline, interested buyers are clicking away to find someone who responds instantly.\n\nAdding an automated assistant to your website ensures every single visitor gets an immediate answer and a clear path to book a call, no matter what time it is.\n\nComment DEMO and we will send you a free demo in DM.\n\n#businessgrowth #leadgeneration #smallbiz #automation #salesstrategy",
+  "ig_id": "18039904904909337",
+  "permalink": "https://www.instagram.com/p/Dgp7Irvke5K/",
+  "fb_id": "1491182390739007_122115721917546258",
+  "fb_link": "https://www.facebook.com/1491182390739007_122115721917546258",
+  "status": "posted",
+  "repost": "ok"
  }
 ]

@@ -1,11 +1,11 @@
 {
- "time": "2026-12-04T14:01:47.400171+00:00",
+ "time": "2026-12-07T17:03:48.445637+00:00",
  "media_count": 30,
  "guide": {
-  "what_they_sell": "AI-powered website assistants built on n8n that respond to customers 24/7 in any language and automate routine admin tasks.",
-  "audience": "Small-to-medium business owners, entrepreneurs, and website administrators struggling with slow response times, repetitive customer inquiries, and manual admin work.",
+  "what_they_sell": "Custom n8n-powered AI website assistants that deliver 24/7 multilingual customer support and automated lead handling.",
+  "audience": "B2B business owners, service providers, dental practices, hospitality/bistro owners, and e-commerce stores looking to automate customer inquiries and boost speed-to-lead.",
   "language": "English",
-  "tone": "Direct, authoritative, practical, and problem-oriented",
+  "tone": "Direct, professional, problem-solution focused, authoritative, and friction-conscious.",
   "recurring_topics": [
    "Slow website response times losing leads",
    "The cost of manual data entry and busywork",
@@ -39,7 +39,11 @@
    "Speed to lead and losing customers to competitors due to slow reply times",
    "Automating repetitive admin work and data entry",
    "Breaking language barriers for global e-commerce without translation agencies",
-   "Affordable and fast setup of website AI assistants without dedicated developers"
+   "Affordable and fast setup of website AI assistants without dedicated developers",
+   "Multilingual website customer support without hiring bilingual staff",
+   "24/7 instant response and capturing midnight/after-hours leads",
+   "Eliminating repetitive admin tasks and manual data entry",
+   "Speed to lead as the primary conversion lever"
   ],
   "best_performing_patterns": [
    "Event coverage and community engagement (e.g., Craiova Hackathon posts)",
@@ -68,7 +72,10 @@
    "Short, hard-hitting first sentences that immediately point out a business pain point",
    "Focus heavily on the cost of inaction (losing leads to competitors, wasting hours on manual typing)",
    "Address common pain points directly in the first sentence",
-   "Keep captions punchy, professional, and tightly focused on efficiency and revenue growth"
+   "Keep captions punchy, professional, and tightly focused on efficiency and revenue growth",
+   "Focusing specifically on international customer pain points and language barriers",
+   "Highlighting the revenue loss from missed after-hours inquiries",
+   "Pairing problem-driven captions with 3D animated business dioramas"
   ],
   "hook_examples": [
    "Most website visitors leave if they do not get an immediate answer.",
@@ -96,10 +103,14 @@
    "Your website gets traffic, but how many visitors leave because nobody replies fast enough?",
    "When a potential client asks a question on your website, the clock starts immediately.",
    "Waiting hours to reply to website visitors means handing paying customers directly to your competitors.",
-   "Most business owners lose entire afternoons to invisible admin work."
+   "Most business owners lose entire afternoons to invisible admin work.",
+   "You do not need to hire translation agencies or bilingual staff to sell to international website visitors.",
+   "3 midnight messages costing you deals.",
+   "International customers browse your website every single week. But when they ask a question in German, French, or Spanish, manual translation slows everything down.",
+   "Most business owners waste hours every week doing routine tasks that software can handle in seconds."
   ],
-  "cta_style": "Implied value proposition or swipe prompt driving users to request a demo or visit velosyntech.com",
-  "visual_notes": "Clean corporate tech aesthetic featuring dark gradients, laptops, smartphones displaying interfaces, bold black sans-serif headers with peach/purple/blue highlight boxes, and clear minimal branding.",
+  "cta_style": "Direct, low-friction invitation to visit velosyntech.com or request a demo.",
+  "visual_notes": "Cute 3D claymation-style avatars and business storefront dioramas (bakeries, bistros, clinics) rendered against soft pastel blue/grey backgrounds, featuring a clean handle overlay (@velosyntechcom).",
   "do": [
    "Focus heavily on the pain of delayed responses and lost revenue",
    "Keep text overlays clear and easy to read on mobile",
@@ -125,7 +136,10 @@
    "Maintain a clean, high-tech aesthetic with subtle accent highlights",
    "Highlight immediate business losses caused by manual delays",
    "Emphasize 24/7 availability and instant multi-language translation",
-   "Keep paragraphs short and punchy for easy reading"
+   "Keep paragraphs short and punchy for easy reading",
+   "Lead with specific business consequences (e.g., losing midnight deals, bounce rates from language barriers)",
+   "Frame AI features around time saved and closed deals rather than purely technical specs",
+   "Use stylized 3D animation scenes of storefronts and characters for visual consistency"
   ],
   "dont": [
    "Use overly technical jargon without explaining the business benefit",
@@ -151,7 +165,10 @@
    "Ignore the core value propositions of speed and multi-language support",
    "Use overly casual slang or emojis in captions",
    "Promise unrealistic overnight business transformations without technical context",
-   "Overcomplicate the AI technology explanation"
+   "Overcomplicate the AI technology explanation",
+   "Do not use generic stock footage or dense technical code jargon",
+   "Do not focus solely on n8n mechanics without explaining the end outcome for the customer",
+   "Do not post static text graphics without a clear problem-first hook"
   ]
  }
 }
