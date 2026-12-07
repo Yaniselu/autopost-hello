@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-07T08:32+00:00",
- "posts_measured": 188,
+ "updated": "2026-12-07T11:01+00:00",
+ "posts_measured": 189,
  "basic_only": false,
  "by_type": {
   "reel": {
    "avg": 131.9,
-   "n": 136
+   "n": 137
   },
   "carousel": {
    "avg": 141.7,
@@ -23,7 +23,7 @@
   },
   "story": {
    "avg": 134.2,
-   "n": 78
+   "n": 79
   }
  },
  "by_pillar": {
@@ -40,8 +40,8 @@
    "n": 27
   },
   "answering customers in any language automatically": {
-   "avg": 137.5,
-   "n": 36
+   "avg": 137.3,
+   "n": 37
   },
   "simple n8n automations that save hours every week": {
    "avg": 134.3,
@@ -67,7 +67,7 @@
   },
   "question": {
    "avg": 132.1,
-   "n": 43
+   "n": 44
   },
   "bold_claim": {
    "avg": 131.3,
@@ -212,8 +212,8 @@
    "n": 1
   },
   "10:32": {
-   "avg": 131.7,
-   "n": 1
+   "avg": 131.5,
+   "n": 2
   },
   "13:02": {
    "avg": 138.2,

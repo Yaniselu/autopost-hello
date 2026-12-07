@@ -3946,5 +3946,26 @@
   "hour": "10:01",
   "time": "2026-12-07T10:01+02:00",
   "permalink": "https://www.instagram.com/reel/Dgo_L30MDQE/"
+ },
+ "18096127976226585": {
+  "fetched": "2026-12-07T11:01:35.580467+00:00",
+  "metrics": {
+   "views": 183,
+   "reach": 131,
+   "likes": 1,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 1
+  },
+  "score": 131.37,
+  "type": "reel",
+  "style": "story",
+  "pillar": "answering customers in any language automatically",
+  "hook_type": "question",
+  "hook": "Lost a sale because of language?",
+  "hour": "10:32",
+  "time": "2026-12-07T10:32+02:00",
+  "permalink": "https://www.instagram.com/reel/DgpBInnB6Mp/"
  }
 }
