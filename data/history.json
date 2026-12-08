@@ -9398,5 +9398,22 @@
   "fb_link": "https://www.facebook.com/reel/2224517185169352",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-08T09:31+02:00",
+  "type": "story",
+  "mode": "scheduled",
+  "slot": "story@2026-12-08T09:30:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/48011215771",
+  "topic": "Midnight traffic is real cash",
+  "hook": "Midnight traffic is real cash",
+  "caption": "Midnight traffic is real cash — People buy when you sleep. If nobody answers instantly, they leave for your competitor.",
+  "status": "posted",
+  "stories": [
+   {
+    "ig_id": "18117150524461704",
+    "fb_id": "1546377047328537"
+   }
+  ]
  }
 ]
