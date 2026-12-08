@@ -9463,5 +9463,55 @@
   "fb_link": "https://www.facebook.com/reel/1130731019963224",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-08T10:31+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-08T10:30:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/48020236108",
+  "topic": "customer support questions an AI can handle for you",
+  "pillar": "customer support questions an AI can handle for you",
+  "hook": "Stop answering the same website questions every single day.",
+  "caption": "Answering the exact same customer questions over and over drains your team's energy and steals time from real work. \n\nWhen your website handles routine inquiries automatically, your staff can finally focus on building your business instead of playing switchboard operator.\n\nLet Velosyntech power your site with an AI assistant that takes care of the repetitive chat.\n\nComment DEMO and we'll send you a free demo in DM.\n\n#BusinessAutomation #CustomerSupport #SmallBusiness #AIForBusiness #Velosyntech",
+  "hook_type": "pain",
+  "hook_options": [
+   {
+    "text": "Stop answering the same website questions every single day.",
+    "type": "pain"
+   },
+   {
+    "text": "How many hours do you waste on repetitive customer support?",
+    "type": "question"
+   },
+   {
+    "text": "Your team spends half their day answering basic FAQs.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "story",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "plan": {
+   "style": "story",
+   "theme": "light",
+   "palette": "tangerine",
+   "business": "bakery",
+   "story_type": "disaster",
+   "sets": [
+    "office",
+    "shop",
+    "stage"
+   ],
+   "names": [
+    "Oscar",
+    "Jules"
+   ]
+  },
+  "ig_id": "18238980448321354",
+  "permalink": "https://www.instagram.com/reel/DgrmauNC77a/",
+  "fb_id": "2384874018980737",
+  "fb_link": "https://www.facebook.com/reel/2384874018980737",
+  "status": "posted",
+  "repost": "ok"
  }
 ]

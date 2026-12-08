@@ -4072,5 +4072,26 @@
   "hour": "08:01",
   "time": "2026-12-08T08:01+02:00",
   "permalink": "https://www.instagram.com/reel/DgrVrjDJ0rd/"
+ },
+ "18123610921961524": {
+  "fetched": "2026-12-08T08:31:42.794745+00:00",
+  "metrics": {
+   "views": 34,
+   "reach": 0,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 0
+  },
+  "score": 88.88,
+  "type": "reel",
+  "style": "cinematic",
+  "pillar": "answering customers in any language automatically",
+  "hook_type": "number",
+  "hook": "Turn *95 languages* into daily revenue.",
+  "hour": "10:01",
+  "time": "2026-12-08T10:01+02:00",
+  "permalink": "https://www.instagram.com/reel/DgrjtMVRmd2/"
  }
 }
