@@ -9620,5 +9620,57 @@
     "fb_id": "1384135967004107"
    }
   ]
+ },
+ {
+  "time": "2026-12-08T20:04+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-08T20:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/48125073198",
+  "topic": "answering customers in any language automatically",
+  "pillar": "answering customers in any language automatically",
+  "hook": "Why are international visitors leaving your website without buying?",
+  "caption": "Most business owners believe expanding into international markets requires hiring expensive bilingual support agents or manually translating inquiry emails.\n\nWhen global visitors land on your site, waiting hours for a translated reply means they leave and buy from a faster competitor instead.\n\nAn n8n-powered AI website assistant eliminates language barriers entirely. It responds naturally in over 95 languages, answers complex questions instantly, and books meetings around the clock.\n\nHow do you currently handle non-English inquiries on your website?\n\nComment DEMO and we'll send you a free demo in DM.\n\n#aimarketing #b2bautomation #n8n #leadgeneration #customersupport",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Think you need a bilingual team for global customers?",
+    "type": "myth"
+   },
+   {
+    "text": "Why are international visitors leaving your website without buying?",
+    "type": "question"
+   },
+   {
+    "text": "Manual translation is quietly killing your international sales.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "story",
+  "voice": "en-US-BrianMultilingualNeural",
+  "plan": {
+   "style": "story",
+   "theme": "light",
+   "palette": "violet",
+   "business": "store",
+   "story_type": "myth_bust",
+   "sets": [
+    "home",
+    "office",
+    "shop",
+    "stage"
+   ],
+   "names": [
+    "Leo",
+    "Elena",
+    "Dan"
+   ]
+  },
+  "ig_id": "18034033694863522",
+  "permalink": "https://www.instagram.com/reel/DgsnvuzAl8r/",
+  "fb_id": "1834787634421991",
+  "fb_link": "https://www.facebook.com/reel/1834787634421991",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
