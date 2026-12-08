@@ -9346,5 +9346,57 @@
   "fb_link": "https://www.facebook.com/reel/1470806155255060",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-08T08:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-08T08:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/47998703883",
+  "topic": "answering customers in any language automatically",
+  "pillar": "answering customers in any language automatically",
+  "hook": "How did this salon start booking clients from all over the world daily?",
+  "caption": "If your website visitors speak different languages, waiting to manually translate and answer messages means losing deals to faster competitors.\n\nAn AI website assistant handles inquiries in any language instantly, answers questions 24/7, and books clients directly into your system.\n\nNo bilingual staff required. No missed leads.\n\nReady to turn foreign website traffic into booked customers?\n\nComment DEMO and we'll send you a free demo in DM.\n\n#websiteai #n8nautomation #leadgeneration #customerautomation #businessgrowth",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "How did this salon start booking clients from all over the world daily?",
+    "type": "question"
+   },
+   {
+    "text": "Language barriers on your website are costing you paying customers every week.",
+    "type": "bold_claim"
+   },
+   {
+    "text": "What happens when foreign buyers land on your website after hours?",
+    "type": "curiosity"
+   }
+  ],
+  "style": "story",
+  "voice": "en-US-BrianMultilingualNeural",
+  "plan": {
+   "style": "story",
+   "theme": "light",
+   "palette": "violet",
+   "business": "salon",
+   "story_type": "flash_forward",
+   "sets": [
+    "home",
+    "office",
+    "shop",
+    "stage"
+   ],
+   "names": [
+    "Chloe",
+    "Hugo",
+    "Kai"
+   ]
+  },
+  "ig_id": "17920190754548427",
+  "permalink": "https://www.instagram.com/reel/DgrVrjDJ0rd/",
+  "fb_id": "2224517185169352",
+  "fb_link": "https://www.facebook.com/reel/2224517185169352",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
