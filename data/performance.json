@@ -4114,5 +4114,26 @@
   "hour": "10:31",
   "time": "2026-12-08T10:31+02:00",
   "permalink": "https://www.instagram.com/reel/DgrmauNC77a/"
+ },
+ "18152874409559342": {
+  "fetched": "2026-12-08T13:31:43.717677+00:00",
+  "metrics": {
+   "views": 164,
+   "reach": 35,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 1
+  },
+  "score": 127.65,
+  "type": "carousel",
+  "style": null,
+  "pillar": "losing customers because nobody replies fast enough",
+  "hook_type": null,
+  "hook": "Are slow replies *killing* your sales?",
+  "hour": "13:01",
+  "time": "2026-12-08T13:01+02:00",
+  "permalink": "https://www.instagram.com/p/Dgr23q1ILBJ/"
  }
 }
