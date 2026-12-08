@@ -9547,5 +9547,44 @@
     "fb_id": "1849630156280218"
    }
   ]
+ },
+ {
+  "time": "2026-12-08T16:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-08T16:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/48076415341",
+  "topic": "losing customers because nobody replies fast enough",
+  "pillar": "losing customers because nobody replies fast enough",
+  "hook": "Slow *replies* cost you paying customers.",
+  "caption": "Your website gets traffic around the clock, but people hate waiting for answers. If your contact form sits unchecked for hours, those potential clients are already moving on to someone else.\n\nSpeed wins business. When you reply instantly, trust goes up and sales follow naturally without extra effort from your team.\n\nHow fast does your business currently reply to website inquiries?\n\n#businessgrowth #leadgeneration #automation #salestips #smallbusiness",
+  "hook_type": "bold_claim",
+  "hook_options": [
+   {
+    "text": "Why do *buyers* leave so fast?",
+    "type": "question"
+   },
+   {
+    "text": "Slow *replies* cost you paying customers.",
+    "type": "bold_claim"
+   },
+   {
+    "text": "Three *hours* waiting kills the deal.",
+    "type": "pain"
+   }
+  ],
+  "style": "liquid_glass",
+  "voice": "en-US-AvaMultilingualNeural",
+  "plan": {
+   "style": "liquid_glass",
+   "theme": "light",
+   "palette": "tangerine"
+  },
+  "ig_id": "18117576716579979",
+  "permalink": "https://www.instagram.com/reel/DgsLMstRt8g/",
+  "fb_id": "1465763872294883",
+  "fb_link": "https://www.facebook.com/reel/1465763872294883",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
