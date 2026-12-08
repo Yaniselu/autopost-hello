@@ -9513,5 +9513,22 @@
   "fb_link": "https://www.facebook.com/reel/2384874018980737",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-08T13:01+02:00",
+  "type": "carousel",
+  "mode": "scheduled",
+  "slot": "carousel@2026-12-08T13:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/48045462908",
+  "topic": "losing customers because nobody replies fast enough",
+  "pillar": "losing customers because nobody replies fast enough",
+  "hook": "Are slow replies *killing* your sales?",
+  "caption": "When a potential customer lands on your site, they want answers right now. Waiting hours or until the next morning almost guarantees they will move on to someone else.\n\nAn automated website assistant responds instantly, answers common questions, and books demos directly into your calendar 24/7.\n\nComment DEMO and we'll send you a free demo in DM. ⚡\n\nHow fast does your team currently respond to new website leads?\n\n#LeadGeneration #BusinessAutomation #CustomerSupport #AIAssistant #SmallBusinessGrowth",
+  "ig_id": "18152874409559342",
+  "permalink": "https://www.instagram.com/p/Dgr23q1ILBJ/",
+  "fb_id": "1491182390739007_122115961119546258",
+  "fb_link": "https://www.facebook.com/1491182390739007_122115961119546258",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
