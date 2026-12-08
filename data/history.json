@@ -9586,5 +9586,22 @@
   "fb_link": "https://www.facebook.com/reel/1465763872294883",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-08T19:01+02:00",
+  "type": "carousel",
+  "mode": "scheduled",
+  "slot": "carousel@2026-12-08T19:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/48113014100",
+  "topic": "answering customers in any language automatically",
+  "pillar": "answering customers in any language automatically",
+  "hook": "Speak *every* language without extra staff",
+  "caption": "International website visitors land on your site every day ready to buy. But if they cannot get immediate answers in their native language, they leave.\n\nWith an AI assistant built on n8n, your website responds instantly in over 95 languages, captures lead details, and books meetings 24/7.\n\nComment DEMO and we will send you a free demo link in your DM. 🤖\n\nHow many international inquiries does your website get every week?\n\n#aiassistant #automation #b2btech #n8n #leadgeneration",
+  "ig_id": "18146283937612500",
+  "permalink": "https://www.instagram.com/p/DgsfxIKl2za/",
+  "fb_id": "1491182390739007_122116092309546258",
+  "fb_link": "https://www.facebook.com/1491182390739007_122116092309546258",
+  "status": "posted",
+  "repost": "ok"
  }
 ]

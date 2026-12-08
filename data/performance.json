@@ -4135,5 +4135,26 @@
   "hour": "13:01",
   "time": "2026-12-08T13:01+02:00",
   "permalink": "https://www.instagram.com/p/Dgr23q1ILBJ/"
+ },
+ "18117576716579979": {
+  "fetched": "2026-12-08T17:01:26.897511+00:00",
+  "metrics": {
+   "views": 72,
+   "reach": 37,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 0
+  },
+  "score": 107.26,
+  "type": "reel",
+  "style": "liquid_glass",
+  "pillar": "losing customers because nobody replies fast enough",
+  "hook_type": "bold_claim",
+  "hook": "Slow *replies* cost you paying customers.",
+  "hour": "16:01",
+  "time": "2026-12-08T16:01+02:00",
+  "permalink": "https://www.instagram.com/reel/DgsLMstRt8g/"
  }
 }
