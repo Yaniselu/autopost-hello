@@ -9603,5 +9603,22 @@
   "fb_link": "https://www.facebook.com/1491182390739007_122116092309546258",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-08T19:34+02:00",
+  "type": "story",
+  "mode": "scheduled",
+  "slot": "story@2026-12-08T19:30:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/48119118030",
+  "topic": "Why make leads fill forms?",
+  "hook": "Why make leads fill forms?",
+  "caption": "Why make leads fill forms? — Static contact forms create drop-off. Let an AI qualify high-intent visitors and book demos directly onto your calendar.",
+  "status": "posted",
+  "stories": [
+   {
+    "ig_id": "18027370325949605",
+    "fb_id": "1384135967004107"
+   }
+  ]
  }
 ]

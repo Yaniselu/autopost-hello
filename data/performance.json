@@ -4156,5 +4156,26 @@
   "hour": "16:01",
   "time": "2026-12-08T16:01+02:00",
   "permalink": "https://www.instagram.com/reel/DgsLMstRt8g/"
+ },
+ "18146283937612500": {
+  "fetched": "2026-12-08T17:34:45.669047+00:00",
+  "metrics": {
+   "views": 68,
+   "reach": 13,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 1
+  },
+  "score": 105.85,
+  "type": "carousel",
+  "style": null,
+  "pillar": "answering customers in any language automatically",
+  "hook_type": null,
+  "hook": "Speak *every* language without extra staff",
+  "hour": "19:01",
+  "time": "2026-12-08T19:01+02:00",
+  "permalink": "https://www.instagram.com/p/DgsfxIKl2za/"
  }
 }
