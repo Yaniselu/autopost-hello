@@ -9415,5 +9415,53 @@
     "fb_id": "1546377047328537"
    }
   ]
+ },
+ {
+  "time": "2026-12-08T10:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-08T10:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/48015580868",
+  "topic": "answering customers in any language automatically",
+  "pillar": "answering customers in any language automatically",
+  "hook": "Turn *95 languages* into daily revenue.",
+  "caption": "Turn 95 languages into daily website sales without hiring bilingual staff.\n\nWhen international visitors land on your website, language friction instantly lowers conversions. If they have to copy-paste questions into translation tools or wait hours for an email reply, they leave and buy from a competitor.\n\nBy connecting an n8n-powered AI assistant to your website, every question gets answered instantly in the visitor's native language. The assistant reads your business data, provides exact pricing or service info, and books a call directly on your calendar.\n\nYou get a 24/7 global sales team running in the background while keeping your overhead low.\n\nComment DEMO and we'll send you a free demo in DM. 🤖\n\n#businessautomation #aiassistant #n8n #leadgeneration #growth",
+  "hook_type": "number",
+  "hook_options": [
+   {
+    "text": "Turn *95 languages* into daily revenue.",
+    "type": "number"
+   },
+   {
+    "text": "Are foreign *website visitors* leaving quietly?",
+    "type": "question"
+   },
+   {
+    "text": "Manual *translation apps* slow down sales.",
+    "type": "pain"
+   }
+  ],
+  "style": "cinematic",
+  "voice": "en-US-AvaMultilingualNeural",
+  "plan": {
+   "hook": "drop_spin",
+   "problem": "screen_push",
+   "solution": "phone_focus",
+   "result": "duo_front",
+   "cta": "phone_spin",
+   "bg": "spot",
+   "type": "kinetic",
+   "transition": "glitch",
+   "finish_phone": "black",
+   "finish_laptop": "spaceblack",
+   "theme": "light",
+   "palette": "tangerine"
+  },
+  "ig_id": "18123610921961524",
+  "permalink": "https://www.instagram.com/reel/DgrjtMVRmd2/",
+  "fb_id": "1130731019963224",
+  "fb_link": "https://www.facebook.com/reel/1130731019963224",
+  "status": "posted",
+  "repost": "ok"
  }
 ]

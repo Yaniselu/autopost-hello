@@ -1,38 +1,38 @@
 {
- "updated": "2026-12-08T07:31+00:00",
- "posts_measured": 192,
+ "updated": "2026-12-08T08:01+00:00",
+ "posts_measured": 194,
  "basic_only": false,
  "by_type": {
   "reel": {
-   "avg": 131.8,
-   "n": 138
+   "avg": 132.1,
+   "n": 140
   },
   "carousel": {
-   "avg": 141.0,
+   "avg": 141.7,
    "n": 54
   }
  },
  "by_style": {
   "cinematic": {
-   "avg": 126.8,
+   "avg": 128.1,
    "n": 31
   },
   "liquid_glass": {
-   "avg": 128.1,
+   "avg": 128.3,
    "n": 27
   },
   "story": {
    "avg": 134.2,
-   "n": 79
+   "n": 81
   }
  },
  "by_pillar": {
   "an AI assistant answering website visitors 24/7 (before vs after)": {
-   "avg": 131.7,
+   "avg": 134.0,
    "n": 17
   },
   "losing customers because nobody replies fast enough": {
-   "avg": 133.5,
+   "avg": 134.4,
    "n": 34
   },
   "turning website visitors into leads and booked demos": {
@@ -40,15 +40,15 @@
    "n": 27
   },
   "answering customers in any language automatically": {
-   "avg": 137.4,
-   "n": 37
+   "avg": 136.8,
+   "n": 39
   },
   "simple n8n automations that save hours every week": {
-   "avg": 133.7,
+   "avg": 134.4,
    "n": 28
   },
   "customer support questions an AI can handle for you": {
-   "avg": 134.6,
+   "avg": 134.7,
    "n": 36
   },
   "myths vs facts about AI chatbots for small businesses": {
@@ -62,12 +62,12 @@
  },
  "by_hook_type": {
   "pain": {
-   "avg": 131.7,
+   "avg": 132.0,
    "n": 59
   },
   "question": {
-   "avg": 131.8,
-   "n": 45
+   "avg": 131.6,
+   "n": 47
   },
   "bold_claim": {
    "avg": 131.3,
@@ -78,7 +78,7 @@
    "n": 3
   },
   "number": {
-   "avg": 129.2,
+   "avg": 132.4,
    "n": 12
   },
   "curiosity": {
@@ -108,15 +108,15 @@
    "n": 2
   },
   "20:01": {
-   "avg": 134.0,
-   "n": 22
-  },
-  "08:01": {
-   "avg": 135.0,
+   "avg": 133.4,
    "n": 23
   },
+  "08:01": {
+   "avg": 134.9,
+   "n": 24
+  },
   "10:01": {
-   "avg": 125.3,
+   "avg": 126.8,
    "n": 25
   },
   "10:31": {
@@ -124,7 +124,7 @@
    "n": 20
   },
   "13:01": {
-   "avg": 141.0,
+   "avg": 141.3,
    "n": 23
   },
   "18:54": {
@@ -140,11 +140,11 @@
    "n": 1
   },
   "16:01": {
-   "avg": 124.2,
+   "avg": 124.4,
    "n": 20
   },
   "19:01": {
-   "avg": 139.0,
+   "avg": 140.5,
    "n": 21
   },
   "20:54": {
@@ -212,11 +212,11 @@
    "n": 1
   },
   "10:32": {
-   "avg": 131.5,
+   "avg": 132.3,
    "n": 2
   },
   "13:02": {
-   "avg": 138.3,
+   "avg": 138.4,
    "n": 2
   },
   "16:04": {
@@ -232,7 +232,7 @@
    "n": 1
   },
   "20:12": {
-   "avg": 121.9,
+   "avg": 133.7,
    "n": 1
   }
  },
