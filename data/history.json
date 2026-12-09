@@ -9672,5 +9672,57 @@
   "fb_link": "https://www.facebook.com/reel/1834787634421991",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-09T08:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-09T08:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/48240351809",
+  "topic": "answering customers in any language automatically",
+  "pillar": "answering customers in any language automatically",
+  "hook": "Are you losing international website visitors before they even say hello?",
+  "caption": "International customers land on your website ready to book or buy, but language barriers kill the deal before it starts.\n\nMost businesses either rely on slow manual translation apps, let overnight inquiries go cold, or force visitors through rigid forms they cannot understand.\n\nAn AI assistant built on n8n responds instantly in over 95 languages, answers questions accurately, and captures the lead automatically.\n\nHow many international visitors left your site this week without a reply?\n\nComment DEMO and we'll send you a free demo in DM.\n\n#multilingualsupport #businessautomation #n8n #customerexperience #leadgeneration",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Are you losing international website visitors before they even say hello?",
+    "type": "question"
+   },
+   {
+    "text": "3 translation mistakes quietly killing your foreign website sales right now.",
+    "type": "pain"
+   },
+   {
+    "text": "You do not need bilingual staff to capture international website customers.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "story",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "plan": {
+   "style": "story",
+   "theme": "light",
+   "palette": "coral",
+   "business": "cafe",
+   "story_type": "countdown",
+   "sets": [
+    "home",
+    "office",
+    "shop",
+    "stage"
+   ],
+   "names": [
+    "Liam",
+    "Finn",
+    "Maya"
+   ]
+  },
+  "ig_id": "17959098987039813",
+  "permalink": "https://www.instagram.com/reel/Dgt6s-OBQ0E/",
+  "fb_id": "29343029758687736",
+  "fb_link": "https://www.facebook.com/reel/29343029758687736",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
