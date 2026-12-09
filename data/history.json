@@ -9914,5 +9914,22 @@
   "fb_link": "https://www.facebook.com/reel/1927241168445054",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-09T19:01+02:00",
+  "type": "carousel",
+  "mode": "scheduled",
+  "slot": "carousel@2026-12-09T19:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/48356254216",
+  "topic": "answering customers in any language automatically",
+  "pillar": "answering customers in any language automatically",
+  "hook": "*Global buyers* hate waiting for translations",
+  "caption": "International website traffic holds massive potential, but language gaps often stop sales before they even begin. If visitors cannot ask questions in their native language, they will find someone else who can.\n\nOur AI assistant talks to your global customers instantly, day and night, turning browser curiosity into booked meetings without adding headcount. \n\nHow many international leads did your website miss this week? Comment DEMO and we'll send you a free demo in DM.\n\n#BusinessGrowth #LeadGeneration #CustomerService #GlobalSales #Automation",
+  "ig_id": "18100639187665530",
+  "permalink": "https://www.instagram.com/p/DgvEr7KGJD1/",
+  "fb_id": "1491182390739007_122116478541546258",
+  "fb_link": "https://www.facebook.com/1491182390739007_122116478541546258",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
