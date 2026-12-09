@@ -9875,5 +9875,44 @@
     "fb_id": "1617549573475854"
    }
   ]
+ },
+ {
+  "time": "2026-12-09T16:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-09T16:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/48318729563",
+  "topic": "customer support questions an AI can handle for you",
+  "pillar": "customer support questions an AI can handle for you",
+  "hook": "Stop answering *these 3 questions* manually.",
+  "caption": "Most incoming customer questions do not need a human response.\n\nWhen someone asks about your pricing, opening hours, or booking policy, making them wait hours for an email reply kills their buying momentum. If the answer is instant, they take action immediately.\n\nA custom website AI assistant handles repetitive queries 24/7, checks real-time availability, and books qualified appointments straight into your calendar. Your team gets their time back to focus on high-value conversations.\n\nComment DEMO and we'll send you a free demo in DM. Which customer question does your team answer the most?\n\n#customerexperience #customersupport #businessautomation #leadgeneration #aiassistant",
+  "hook_type": "curiosity",
+  "hook_options": [
+   {
+    "text": "Stop answering *these 3 questions* manually.",
+    "type": "curiosity"
+   },
+   {
+    "text": "Tired of typing the *exact same* replies?",
+    "type": "pain"
+   },
+   {
+    "text": "An AI can resolve *80%* instantly.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "liquid_glass",
+  "voice": "en-US-AvaMultilingualNeural",
+  "plan": {
+   "style": "liquid_glass",
+   "theme": "light",
+   "palette": "emerald"
+  },
+  "ig_id": "17997742386111549",
+  "permalink": "https://www.instagram.com/reel/DguwEQCqGrn/",
+  "fb_id": "1927241168445054",
+  "fb_link": "https://www.facebook.com/reel/1927241168445054",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
