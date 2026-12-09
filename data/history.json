@@ -9741,5 +9741,53 @@
     "fb_id": "1183014937607939"
    }
   ]
+ },
+ {
+  "time": "2026-12-09T10:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-09T10:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/48256901036",
+  "topic": "simple n8n automations that save hours every week",
+  "pillar": "simple n8n automations that save hours every week",
+  "hook": "Stop *wasting* hours on manual tasks.",
+  "caption": "Administrative busywork is the silent killer of business productivity. When your team spends hours moving data between spreadsheets and emails, growth slows down.\n\nSmart businesses use automated workflows to handle repetitive tasks behind the scenes. This frees up hours every week for high-value work that actually generates revenue.\n\nHow many hours does your team waste on manual data entry every single day?\n\nComment DEMO and we'll send you a free demo in DM.\n\n#workflowautomation #businessgrowth #savetime #operations #efficiency",
+  "hook_type": "pain",
+  "hook_options": [
+   {
+    "text": "Stop *wasting* hours on manual tasks.",
+    "type": "pain"
+   },
+   {
+    "text": "Why do you still *copy* and paste data?",
+    "type": "question"
+   },
+   {
+    "text": "Three *hidden* hours lost to busywork.",
+    "type": "number"
+   }
+  ],
+  "style": "cinematic",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "plan": {
+   "hook": "rise_turn",
+   "problem": "orbit_left",
+   "solution": "side_track",
+   "result": "duo_front",
+   "cta": "phone_spin",
+   "bg": "grid",
+   "type": "kinetic",
+   "transition": "zoom",
+   "finish_phone": "black",
+   "finish_laptop": "spaceblack",
+   "theme": "light",
+   "palette": "emerald"
+  },
+  "ig_id": "17900806494420970",
+  "permalink": "https://www.instagram.com/reel/DguIjOhJWAK/",
+  "fb_id": "1175352821519464",
+  "fb_link": "https://www.facebook.com/reel/1175352821519464",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
