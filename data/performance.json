@@ -4261,5 +4261,26 @@
   "hour": "10:31",
   "time": "2026-12-09T10:31+02:00",
   "permalink": "https://www.instagram.com/reel/DguK93fObez/"
+ },
+ "18141481562506929": {
+  "fetched": "2026-12-09T13:31:17.907983+00:00",
+  "metrics": {
+   "views": 174,
+   "reach": 40,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 0
+  },
+  "score": 129.12,
+  "type": "carousel",
+  "style": null,
+  "pillar": "answering customers in any language automatically",
+  "hook_type": null,
+  "hook": "Never lose a *foreign buyer* again.",
+  "hour": "13:01",
+  "time": "2026-12-09T13:01+02:00",
+  "permalink": "https://www.instagram.com/p/DgubeGgj563/"
  }
 }

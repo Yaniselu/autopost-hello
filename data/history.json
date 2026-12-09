@@ -9858,5 +9858,22 @@
   "fb_link": "https://www.facebook.com/1491182390739007_122116318293546258",
   "status": "posted",
   "repost_error": "InstagramError: HTTP 400: {'message': 'The requested resource does not exist', 'code': 24, 'type': 'OAuthException', 'error_subcode': 2207006, 'is_transient': False, 'error_user_msg': 'The media with ID 18,103,484,627,442,245 cannot be found.', 'error_user_title': 'Media not found', 'fbtrace_id': 'A"
+ },
+ {
+  "time": "2026-12-09T15:31+02:00",
+  "type": "story",
+  "mode": "scheduled",
+  "slot": "story@2026-12-09T15:30:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/48313061181",
+  "topic": "Most website leads vanish instantly.",
+  "hook": "Most website leads vanish instantly.",
+  "caption": "Most website leads vanish instantly. — If you take hours to reply, they buy from your competitor instead. Speed wins.",
+  "status": "posted",
+  "stories": [
+   {
+    "ig_id": "17947621062395547",
+    "fb_id": "1617549573475854"
+   }
+  ]
  }
 ]
