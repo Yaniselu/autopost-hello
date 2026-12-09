@@ -9948,5 +9948,56 @@
     "fb_id": "2680299879080561"
    }
   ]
+ },
+ {
+  "time": "2026-12-09T20:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-09T20:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/48368612284",
+  "topic": "simple n8n automations that save hours every week",
+  "pillar": "simple n8n automations that save hours every week",
+  "hook": "Two clinics on one street, but one saves twenty hours weekly.",
+  "caption": "Manual admin is a quiet drain on your business.\n\nWhen your team spends hours copying form responses into spreadsheets, sending manual booking confirmations, and chasing cancelled slots, high-value work stops.\n\nWith simple n8n automations, incoming inquiries instantly update your calendar, sync to your database, and trigger automated reminders in seconds. No complex tech team required.\n\nComment DEMO and we'll send you a free demo in DM.\n\nHow many hours does your team spend on manual data entry each week?\n\n#businessautomation #n8n #workflowautomation #smallbizowner #productivityhacks",
+  "hook_type": "pain",
+  "hook_options": [
+   {
+    "text": "Two clinics on one street, but one saves twenty hours weekly.",
+    "type": "pain"
+   },
+   {
+    "text": "Are you still manually copying customer details into spreadsheets every night?",
+    "type": "question"
+   },
+   {
+    "text": "Three simple n8n automations that replace hours of manual clinic admin.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "story",
+  "voice": "en-US-BrianMultilingualNeural",
+  "plan": {
+   "style": "story",
+   "theme": "light",
+   "palette": "emerald",
+   "business": "clinic",
+   "story_type": "rivals",
+   "sets": [
+    "home",
+    "office",
+    "shop",
+    "street"
+   ],
+   "names": [
+    "Dr. Mark",
+    "Dr. Nora"
+   ]
+  },
+  "ig_id": "17900658057419180",
+  "permalink": "https://www.instagram.com/reel/DgvM1xsh5mX/",
+  "fb_id": "1674273651039647",
+  "fb_link": "https://www.facebook.com/reel/1674273651039647",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
