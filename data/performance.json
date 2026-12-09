@@ -4240,5 +4240,26 @@
   "hour": "10:01",
   "time": "2026-12-09T10:01+02:00",
   "permalink": "https://www.instagram.com/reel/DguIjOhJWAK/"
+ },
+ "18090151868708741": {
+  "fetched": "2026-12-09T11:01:55.983124+00:00",
+  "metrics": {
+   "views": 66,
+   "reach": 36,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 0
+  },
+  "score": 105.12,
+  "type": "reel",
+  "style": "story",
+  "pillar": "answering customers in any language automatically",
+  "hook_type": "question",
+  "hook": "Ever lost a high-value international client simply due to a language wall?",
+  "hour": "10:31",
+  "time": "2026-12-09T10:31+02:00",
+  "permalink": "https://www.instagram.com/reel/DguK93fObez/"
  }
 }

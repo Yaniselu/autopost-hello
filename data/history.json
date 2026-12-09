@@ -9841,5 +9841,22 @@
   "fb_link": "https://www.facebook.com/reel/1010858491580778",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-09T13:01+02:00",
+  "type": "carousel",
+  "mode": "scheduled",
+  "slot": "carousel@2026-12-09T13:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/48286981240",
+  "topic": "answering customers in any language automatically",
+  "pillar": "answering customers in any language automatically",
+  "hook": "Never lose a *foreign buyer* again.",
+  "caption": "When international visitors land on your website, language friction kills the sale before it starts. If they cannot get immediate answers in their native tongue, they leave for a local competitor.\n\nA smart website assistant solves this on the spot. It greets visitors in their own language, answers nuanced questions instantly, and captures qualified leads 24/7 while your team sleeps.\n\nComment DEMO and we'll send you a free demo in DM. How many international buyers did your site turn away this week?\n\n#leadgeneration #customerservice #businessautomation #n8n #smallbusinessowner",
+  "ig_id": "18141481562506929",
+  "permalink": "https://www.instagram.com/p/DgubeGgj563/",
+  "fb_id": "1491182390739007_122116318293546258",
+  "fb_link": "https://www.facebook.com/1491182390739007_122116318293546258",
+  "status": "posted",
+  "repost_error": "InstagramError: HTTP 400: {'message': 'The requested resource does not exist', 'code': 24, 'type': 'OAuthException', 'error_subcode': 2207006, 'is_transient': False, 'error_user_msg': 'The media with ID 18,103,484,627,442,245 cannot be found.', 'error_user_title': 'Media not found', 'fbtrace_id': 'A"
  }
 ]
