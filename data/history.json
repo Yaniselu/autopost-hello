@@ -9789,5 +9789,57 @@
   "fb_link": "https://www.facebook.com/reel/1175352821519464",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-09T10:31+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-09T10:30:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/48261495222",
+  "topic": "answering customers in any language automatically",
+  "pillar": "answering customers in any language automatically",
+  "hook": "Ever lost a high-value international client simply due to a language wall?",
+  "caption": "International website traffic holds massive potential, but language gaps often stop sales in their tracks. Waiting hours for manual translation means losing eager buyers to faster competitors.\n\nVelosyntech embeds smart AI website assistants built on n8n that understand and reply in any language instantly. They handle FAQs, qualify leads, and book meetings 24/7.\n\nTurn global visitors into loyal paying customers without hiring bilingual staff.\n\nComment DEMO and we'll send you a free demo in DM.\n\n#AICustomerService #BusinessAutomation #WebDesignAgency #LeadGeneration #Velosyntech",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Ever lost a high-value international client simply due to a language wall?",
+    "type": "question"
+   },
+   {
+    "text": "Language barriers are quietly draining your website's true conversion potential.",
+    "type": "pain"
+   },
+   {
+    "text": "Most websites ignore international buyers because replies take too long.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "story",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "plan": {
+   "style": "story",
+   "theme": "light",
+   "palette": "cobalt",
+   "business": "agency",
+   "story_type": "customer_pov",
+   "sets": [
+    "home",
+    "office",
+    "shop",
+    "stage",
+    "street"
+   ],
+   "names": [
+    "Zoe",
+    "Sam"
+   ]
+  },
+  "ig_id": "18090151868708741",
+  "permalink": "https://www.instagram.com/reel/DguK93fObez/",
+  "fb_id": "1010858491580778",
+  "fb_link": "https://www.facebook.com/reel/1010858491580778",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
