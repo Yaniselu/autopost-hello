@@ -9931,5 +9931,22 @@
   "fb_link": "https://www.facebook.com/1491182390739007_122116478541546258",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-09T19:31+02:00",
+  "type": "story",
+  "mode": "scheduled",
+  "slot": "story@2026-12-09T19:30:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/48362487063",
+  "topic": "Midnight buyers expect instant answers",
+  "hook": "Midnight buyers expect instant answers",
+  "caption": "Midnight buyers expect instant answers — Your website visitors expect instant replies at 2 AM. If you are sleeping, your competitors are winning them.",
+  "status": "posted",
+  "stories": [
+   {
+    "ig_id": "18118223324178430",
+    "fb_id": "2680299879080561"
+   }
+  ]
  }
 ]
