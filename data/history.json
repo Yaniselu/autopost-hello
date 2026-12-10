@@ -10052,5 +10052,22 @@
   "fb_link": "https://www.facebook.com/reel/1810639829992331",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-10T09:31+02:00",
+  "type": "story",
+  "mode": "scheduled",
+  "slot": "story@2026-12-10T09:30:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/48496236275",
+  "topic": "Unread messages lose money",
+  "hook": "Unread messages lose money",
+  "caption": "Unread messages lose money — Most website visitors leave forever if they wait over five minutes for a reply.",
+  "status": "posted",
+  "stories": [
+   {
+    "ig_id": "18089739326710098",
+    "fb_id": "1033840903103591"
+   }
+  ]
  }
 ]
