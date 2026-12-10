@@ -10202,5 +10202,44 @@
     "fb_id": "1767594454345278"
    }
   ]
+ },
+ {
+  "time": "2026-12-10T16:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-10T16:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/48562714792",
+  "topic": "Myths vs facts about AI chatbots for small businesses",
+  "pillar": "myths vs facts about AI chatbots for small businesses",
+  "hook": "Is AI *too complex* for your business?",
+  "caption": "Most small business owners think AI website assistants are only built for big tech enterprises with massive budgets.\n\nMyth #1: AI costs thousands to set up. Fact: Modern automation tools let you deploy custom website assistants quickly without hiring expensive dev teams.\n\nMyth #2: Chatbots sound robotic and annoy customers. Fact: Advanced AI answers naturally, in any language, using your actual business knowledge base.\n\nStop wasting hours answering the exact same pricing and booking questions manually every day. Let an automated assistant handle routine inquiries so your business captures leads around the clock.\n\nComment DEMO and we'll send you a free demo in DM.\n\n#businessautomation #aitools #leadgeneration #smallbusinesstips #n8n",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Is AI *too complex* for your business?",
+    "type": "question"
+   },
+   {
+    "text": "Think AI assistants cost a *fortune*?",
+    "type": "myth"
+   },
+   {
+    "text": "You do *not* need developers for AI.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "liquid_glass",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "plan": {
+   "style": "liquid_glass",
+   "theme": "light",
+   "palette": "coral"
+  },
+  "ig_id": "17983029129137270",
+  "permalink": "https://www.instagram.com/reel/DgxU2WzxFZ6/",
+  "fb_id": "1191408170101266",
+  "fb_link": "https://www.facebook.com/reel/1191408170101266",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
