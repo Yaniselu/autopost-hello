@@ -4429,5 +4429,26 @@
   "hour": "13:01",
   "time": "2026-12-10T13:01+02:00",
   "permalink": "https://www.instagram.com/p/DgxAGR5DYTV/"
+ },
+ "17983029129137270": {
+  "fetched": "2026-12-10T17:01:49.319011+00:00",
+  "metrics": {
+   "views": 64,
+   "reach": 34,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 0
+  },
+  "score": 104.36,
+  "type": "reel",
+  "style": "liquid_glass",
+  "pillar": "myths vs facts about AI chatbots for small businesses",
+  "hook_type": "question",
+  "hook": "Is AI *too complex* for your business?",
+  "hour": "16:01",
+  "time": "2026-12-10T16:01+02:00",
+  "permalink": "https://www.instagram.com/reel/DgxU2WzxFZ6/"
  }
 }
