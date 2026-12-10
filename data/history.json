@@ -10168,5 +10168,22 @@
   "fb_link": "https://www.facebook.com/reel/1531980862103599",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-10T13:01+02:00",
+  "type": "carousel",
+  "mode": "scheduled",
+  "slot": "carousel@2026-12-10T13:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/48530952131",
+  "topic": "customer support questions an AI can handle for you",
+  "pillar": "customer support questions an AI can handle for you",
+  "hook": "Stop answering the *same* questions daily.",
+  "caption": "Most messages hitting your inbox are the exact same questions repeated over and over. Answering them manually eats up hours that should go toward growing your business.\n\nHanding those predictable questions to an AI assistant keeps your website active 24/7. It replies instantly, keeps visitors engaged, and passes ready buyers straight to your calendar.\n\nWhat is the most repetitive question your team answers every single day? 🤖\n\nComment DEMO and we will send you a free demo in DM.\n\n#BusinessAutomation #CustomerSupport #SmallBusiness #Productivity #AIAssistant",
+  "ig_id": "18222942280349218",
+  "permalink": "https://www.instagram.com/p/DgxAGR5DYTV/",
+  "fb_id": "1491182390739007_122116736127546258",
+  "fb_link": "https://www.facebook.com/1491182390739007_122116736127546258",
+  "status": "posted",
+  "repost": "ok"
  }
 ]

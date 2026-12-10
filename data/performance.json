@@ -4387,5 +4387,26 @@
   "hour": "10:01",
   "time": "2026-12-10T10:01+02:00",
   "permalink": "https://www.instagram.com/reel/DgwtJHqhqy-/"
+ },
+ "18122335580082972": {
+  "fetched": "2026-12-10T11:01:47.348912+00:00",
+  "metrics": {
+   "views": 142,
+   "reach": 103,
+   "likes": 1,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 1
+  },
+  "score": 125.07,
+  "type": "reel",
+  "style": "story",
+  "pillar": "answering customers in any language automatically",
+  "hook_type": "question",
+  "hook": "What happens when foreign tourists can't book on your site?",
+  "hour": "10:31",
+  "time": "2026-12-10T10:31+02:00",
+  "permalink": "https://www.instagram.com/reel/DgwvjvOhQJQ/"
  }
 }
