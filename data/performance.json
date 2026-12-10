@@ -4450,5 +4450,26 @@
   "hour": "16:01",
   "time": "2026-12-10T16:01+02:00",
   "permalink": "https://www.instagram.com/reel/DgxU2WzxFZ6/"
+ },
+ "18133797721845695": {
+  "fetched": "2026-12-10T17:36:57.710147+00:00",
+  "metrics": {
+   "views": 59,
+   "reach": 13,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 0
+  },
+  "score": 102.36,
+  "type": "carousel",
+  "style": null,
+  "pillar": "myths vs facts about AI chatbots for small businesses",
+  "hook_type": null,
+  "hook": "The biggest *AI myths* costing sales",
+  "hour": "19:01",
+  "time": "2026-12-10T19:01+02:00",
+  "permalink": "https://www.instagram.com/p/Dgxpayuodu8/"
  }
 }

@@ -10258,5 +10258,22 @@
   "fb_link": "https://www.facebook.com/1491182390739007_122116856379546258",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-10T19:32+02:00",
+  "type": "story",
+  "mode": "scheduled",
+  "slot": "story@2026-12-10T19:30:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/48605012184",
+  "topic": "Most website leads vanish instantly.",
+  "hook": "Most website leads vanish instantly.",
+  "caption": "Most website leads vanish instantly. — Studies show buyers leave if they wait more than five minutes for a reply.",
+  "status": "posted",
+  "stories": [
+   {
+    "ig_id": "17987719040900059",
+    "fb_id": "1483104350657544"
+   }
+  ]
  }
 ]

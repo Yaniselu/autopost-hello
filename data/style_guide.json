@@ -1,11 +1,11 @@
 {
- "time": "2026-12-07T17:03:48.445637+00:00",
+ "time": "2026-12-10T17:36:57.040561+00:00",
  "media_count": 30,
  "guide": {
-  "what_they_sell": "Custom n8n-powered AI website assistants that deliver 24/7 multilingual customer support and automated lead handling.",
-  "audience": "B2B business owners, service providers, dental practices, hospitality/bistro owners, and e-commerce stores looking to automate customer inquiries and boost speed-to-lead.",
+  "what_they_sell": "AI assistants built on n8n that respond to website customers 24/7 in any language.",
+  "audience": "Small and medium business owners losing leads and sales to slow response times and language barriers.",
   "language": "English",
-  "tone": "Direct, professional, problem-solution focused, authoritative, and friction-conscious.",
+  "tone": "Direct, authoritative, urgent, professional, and pragmatic.",
   "recurring_topics": [
    "Slow website response times losing leads",
    "The cost of manual data entry and busywork",
@@ -43,7 +43,10 @@
    "Multilingual website customer support without hiring bilingual staff",
    "24/7 instant response and capturing midnight/after-hours leads",
    "Eliminating repetitive admin tasks and manual data entry",
-   "Speed to lead as the primary conversion lever"
+   "Speed to lead as the primary conversion lever",
+   "Global/international customer sales lost to language barriers",
+   "The cost of slow response times on websites",
+   "Eliminating manual admin and data entry"
   ],
   "best_performing_patterns": [
    "Event coverage and community engagement (e.g., Craiova Hackathon posts)",
@@ -75,7 +78,10 @@
    "Keep captions punchy, professional, and tightly focused on efficiency and revenue growth",
    "Focusing specifically on international customer pain points and language barriers",
    "Highlighting the revenue loss from missed after-hours inquiries",
-   "Pairing problem-driven captions with 3D animated business dioramas"
+   "Pairing problem-driven captions with 3D animated business dioramas",
+   "Addressing international buyers and language barriers directly",
+   "Highlighting the hidden revenue drain of slow response times",
+   "Challenging the myth that AI implementation is expensive or complex"
   ],
   "hook_examples": [
    "Most website visitors leave if they do not get an immediate answer.",
@@ -107,10 +113,13 @@
    "You do not need to hire translation agencies or bilingual staff to sell to international website visitors.",
    "3 midnight messages costing you deals.",
    "International customers browse your website every single week. But when they ask a question in German, French, or Spanish, manual translation slows everything down.",
-   "Most business owners waste hours every week doing routine tasks that software can handle in seconds."
+   "Most business owners waste hours every week doing routine tasks that software can handle in seconds.",
+   "Most business owners think adding an AI assistant to their website requires massive budgets, complex coding, or replacing human staff.",
+   "International visitors land on your website every single day. If they cannot read your answers in their native language, they leave instantly.",
+   "Waiting hours to reply to a website inquiry is quietly draining your monthly revenue."
   ],
-  "cta_style": "Direct, low-friction invitation to visit velosyntech.com or request a demo.",
-  "visual_notes": "Cute 3D claymation-style avatars and business storefront dioramas (bakeries, bistros, clinics) rendered against soft pastel blue/grey backgrounds, featuring a clean handle overlay (@velosyntechcom).",
+  "cta_style": "Implied or direct prompt to learn more or request a demo via website/link in bio.",
+  "visual_notes": "Clean corporate aesthetic with soft pastel/beige background, dark navy branding elements, bold sans-serif typography with pink/coral highlight blocks, and product mockups showing dashboards and mobile interfaces.",
   "do": [
    "Focus heavily on the pain of delayed responses and lost revenue",
    "Keep text overlays clear and easy to read on mobile",
@@ -139,7 +148,10 @@
    "Keep paragraphs short and punchy for easy reading",
    "Lead with specific business consequences (e.g., losing midnight deals, bounce rates from language barriers)",
    "Frame AI features around time saved and closed deals rather than purely technical specs",
-   "Use stylized 3D animation scenes of storefronts and characters for visual consistency"
+   "Use stylized 3D animation scenes of storefronts and characters for visual consistency",
+   "Focus heavily on lost revenue and speed-to-lead",
+   "Emphasize multilingual support without hiring staff",
+   "Keep sentences punchy and scannable"
   ],
   "dont": [
    "Use overly technical jargon without explaining the business benefit",
@@ -168,7 +180,9 @@
    "Overcomplicate the AI technology explanation",
    "Do not use generic stock footage or dense technical code jargon",
    "Do not focus solely on n8n mechanics without explaining the end outcome for the customer",
-   "Do not post static text graphics without a clear problem-first hook"
+   "Do not post static text graphics without a clear problem-first hook",
+   "Make vague or unsubstantiated claims about AI",
+   "Use overly casual or informal slang"
   ]
  }
 }
