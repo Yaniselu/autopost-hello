@@ -4366,5 +4366,26 @@
   "hour": "08:01",
   "time": "2026-12-10T08:01+02:00",
   "permalink": "https://www.instagram.com/reel/DgwepiQS4jJ/"
+ },
+ "18417595984094952": {
+  "fetched": "2026-12-10T08:31:08.529035+00:00",
+  "metrics": {
+   "views": 22,
+   "reach": 9,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 0
+  },
+  "score": 78.39,
+  "type": "reel",
+  "style": "cinematic",
+  "pillar": "answering customers in any language automatically",
+  "hook_type": "number",
+  "hook": "3 *languages* you are losing sales in",
+  "hour": "10:01",
+  "time": "2026-12-10T10:01+02:00",
+  "permalink": "https://www.instagram.com/reel/DgwtJHqhqy-/"
  }
 }

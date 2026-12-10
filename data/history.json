@@ -10117,5 +10117,56 @@
   "fb_link": "https://www.facebook.com/reel/1145727875014731",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-10T10:31+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-10T10:30:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/48505262610",
+  "topic": "answering customers in any language automatically",
+  "pillar": "answering customers in any language automatically",
+  "hook": "What happens when foreign tourists can't book on your site?",
+  "caption": "International customers visit your website ready to book, buy, or ask simple questions. But when they hit an English-only form or an unanswered message, they leave for a competitor who answers right away.\n\nYou do not need to hire multilingual staff or spend hours pasting messages into translation tools. \n\nVelosyntech builds smart website AI assistants powered by n8n. They chat in real time, speak over 90 languages fluently, answer menu and pricing details, and secure bookings on autopilot.\n\nHow many international visitors browse your site every week without taking action?\n\nComment DEMO and we'll send you a free demo in DM.\n\n#hospitalitytech #businessautomation #customerserviceai #n8n #restaurantsuccess",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "What happens when foreign tourists can't book on your site?",
+    "type": "question"
+   },
+   {
+    "text": "Language barriers are quietly costing your restaurant foreign bookings.",
+    "type": "pain"
+   },
+   {
+    "text": "Your website can speak ninety-five languages without bilingual staff.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "story",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "plan": {
+   "style": "story",
+   "theme": "light",
+   "palette": "tangerine",
+   "business": "restaurant",
+   "story_type": "day_in_life",
+   "sets": [
+    "home",
+    "park",
+    "shop",
+    "street"
+   ],
+   "names": [
+    "Vito",
+    "Kenji"
+   ]
+  },
+  "ig_id": "18122335580082972",
+  "permalink": "https://www.instagram.com/reel/DgwvjvOhQJQ/",
+  "fb_id": "1531980862103599",
+  "fb_link": "https://www.facebook.com/reel/1531980862103599",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
