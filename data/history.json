@@ -10069,5 +10069,53 @@
     "fb_id": "1033840903103591"
    }
   ]
+ },
+ {
+  "time": "2026-12-10T10:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-10T10:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/48500626169",
+  "topic": "answering customers in any language automatically",
+  "pillar": "answering customers in any language automatically",
+  "hook": "3 *languages* you are losing sales in",
+  "caption": "International visitors land on your website every day, but if they cannot get immediate answers in their native language, they leave for a competitor.\n\nHiring bilingual staff or manually copying messages into translation tools is slow and expensive. By the time you reply, the potential customer is gone.\n\nAn automated AI assistant built on n8n connects directly to your site. It detects any language instantly, answers customer questions 24/7, and captures high-intent leads effortlessly. 💬\n\nComment DEMO and we'll send you a free demo in DM.\n\n#smallbusinessautomation #n8n #leadgeneration #customerautomation #aiassistant",
+  "hook_type": "number",
+  "hook_options": [
+   {
+    "text": "3 *languages* you are losing sales in",
+    "type": "number"
+   },
+   {
+    "text": "Stop *translating* website messages manually",
+    "type": "bold_claim"
+   },
+   {
+    "text": "Can your website speak *95* languages?",
+    "type": "question"
+   }
+  ],
+  "style": "cinematic",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "plan": {
+   "hook": "macro_pull",
+   "problem": "screen_push",
+   "solution": "orbit_right",
+   "result": "low_hero",
+   "cta": "duo_cta",
+   "bg": "bokeh",
+   "type": "kinetic",
+   "transition": "flash",
+   "finish_phone": "blue",
+   "finish_laptop": "silver",
+   "theme": "light",
+   "palette": "tangerine"
+  },
+  "ig_id": "18417595984094952",
+  "permalink": "https://www.instagram.com/reel/DgwtJHqhqy-/",
+  "fb_id": "1145727875014731",
+  "fb_link": "https://www.facebook.com/reel/1145727875014731",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
