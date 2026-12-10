@@ -10275,5 +10275,58 @@
     "fb_id": "1483104350657544"
    }
   ]
+ },
+ {
+  "time": "2026-12-10T20:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-10T20:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/48611049699",
+  "topic": "what happens after hours when your website gets a question",
+  "pillar": "what happens after hours when your website gets a question",
+  "hook": "What happens when someone messages your website at midnight?",
+  "caption": "Nighttime website visitors are your highest-intent buyers. When they ask about prices or availability at 11 PM, a static contact form or waiting until 9 AM simply drives them to competitors.\n\nAutomating your website support with an AI assistant built on n8n ensures every question gets answered instantly, in any language, 24/7.\n\nYou capture high-value leads and book appointments automatically while you rest.\n\nReady to automate your website responses? Comment DEMO and we'll send you a free demo in DM.\n\n#AIAssistant #BusinessAutomation #n8n #LeadGeneration #CustomerSupport",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "What happens when someone messages your website at midnight?",
+    "type": "question"
+   },
+   {
+    "text": "Three after-hours mistakes costing your business money right now.",
+    "type": "pain"
+   },
+   {
+    "text": "Your website is losing sales while you sleep.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "story",
+  "voice": "en-US-AvaMultilingualNeural",
+  "plan": {
+   "style": "story",
+   "theme": "light",
+   "palette": "violet",
+   "business": "salon",
+   "story_type": "countdown",
+   "sets": [
+    "home",
+    "office",
+    "shop",
+    "stage",
+    "street"
+   ],
+   "names": [
+    "Hugo",
+    "Elena",
+    "Oscar"
+   ]
+  },
+  "ig_id": "18084524156385116",
+  "permalink": "https://www.instagram.com/reel/DgxxTGYtiOS/",
+  "fb_id": "1631970538159729",
+  "fb_link": "https://www.facebook.com/reel/1631970538159729",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
