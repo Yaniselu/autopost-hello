@@ -10449,5 +10449,53 @@
     "fb_id": "1388021336624335"
    }
   ]
+ },
+ {
+  "time": "2026-12-11T10:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-11T10:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/48741043278",
+  "topic": "simple n8n automations that save hours every week",
+  "pillar": "simple n8n automations that save hours every week",
+  "hook": "Still copying *leads* between tabs manually?",
+  "caption": "Still spending hours every week doing repetitive data entry for your website leads?\n\nWhen a potential client asks a question or fills out a form, every minute matters. Moving contact details to a spreadsheet, typing the same replies, and chasing calendar bookings steals valuable hours away from real work.\n\nWith simple n8n automations, that entire chain happens instantly. Inquiries get logged, questions get answered around the clock, and qualified meetings appear directly on your calendar without touching a keyboard.\n\nComment DEMO and we'll send you a free demo in DM. Which admin task drains most of your time each week?\n\n#businessautomation #n8n #smallbusinessowner #workflowautomation #leadgeneration",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Still copying *leads* between tabs manually?",
+    "type": "question"
+   },
+   {
+    "text": "Cut ten hours of *busywork* instantly.",
+    "type": "bold_claim"
+   },
+   {
+    "text": "Manual admin is *stealing* your time.",
+    "type": "pain"
+   }
+  ],
+  "style": "cinematic",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "plan": {
+   "hook": "drop_spin",
+   "problem": "orbit_left",
+   "solution": "phone_focus",
+   "result": "duo_front",
+   "cta": "duo_cta",
+   "bg": "bokeh",
+   "type": "typewriter",
+   "transition": "glitch",
+   "finish_phone": "black",
+   "finish_laptop": "silver",
+   "theme": "light",
+   "palette": "coral"
+  },
+  "ig_id": "18440166112198826",
+  "permalink": "https://www.instagram.com/reel/DgzST3ohc51/",
+  "fb_id": "1686007892995192",
+  "fb_link": "https://www.facebook.com/reel/1686007892995192",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
