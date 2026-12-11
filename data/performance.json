@@ -4576,5 +4576,26 @@
   "hour": "10:31",
   "time": "2026-12-11T10:31+02:00",
   "permalink": "https://www.instagram.com/reel/DgzUwiEo0ly/"
+ },
+ "17923543560536126": {
+  "fetched": "2026-12-11T13:32:34.582446+00:00",
+  "metrics": {
+   "views": 185,
+   "reach": 40,
+   "likes": 1,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 2
+  },
+  "score": 131.64,
+  "type": "carousel",
+  "style": null,
+  "pillar": "losing customers because nobody replies fast enough",
+  "hook_type": null,
+  "hook": "You lose buyers to *slow replies*",
+  "hour": "13:01",
+  "time": "2026-12-11T13:01+02:00",
+  "permalink": "https://www.instagram.com/p/Dgzk_u4DdrF/"
  }
 }
