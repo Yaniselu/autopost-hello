@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T06:02+00:00",
+ "updated": "2026-12-11T06:10+00:00",
  "posts_measured": 213,
  "basic_only": false,
  "by_type": {
@@ -8,7 +8,7 @@
    "n": 153
   },
   "carousel": {
-   "avg": 140.7,
+   "avg": 140.6,
    "n": 60
   }
  },
@@ -48,11 +48,11 @@
    "n": 30
   },
   "customer support questions an AI can handle for you": {
-   "avg": 133.1,
+   "avg": 133.0,
    "n": 40
   },
   "myths vs facts about AI chatbots for small businesses": {
-   "avg": 128.1,
+   "avg": 128.0,
    "n": 10
   },
   "what happens after hours when your website gets a question": {

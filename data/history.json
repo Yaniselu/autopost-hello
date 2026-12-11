@@ -10380,5 +10380,57 @@
   "fb_link": "https://www.facebook.com/reel/1852010592753460",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-11T08:09+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-11T08:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/48726040512",
+  "topic": "answering customers in any language automatically",
+  "pillar": "answering customers in any language automatically",
+  "hook": "Lost a sale because your language barrier stopped the customer?",
+  "caption": "International customers land on your website every day ready to buy, but language barriers kill the sale instantly if you rely on manual replies.\n\nVelosyntech builds AI assistants on n8n that talk to your website visitors in their native tongue, answering questions and booking clients around the clock.\n\nStop letting translation gaps cost you revenue.\n\nComment DEMO and we'll send you a free demo in DM.\n\n#velosyntech #n8n #businessai #leadgeneration #automation",
+  "hook_type": "pain",
+  "hook_options": [
+   {
+    "text": "Lost a sale because your language barrier stopped the customer?",
+    "type": "pain"
+   },
+   {
+    "text": "Why ignore half the world visiting your website?",
+    "type": "question"
+   },
+   {
+    "text": "Slow replies to international buyers lose thousands.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "story",
+  "voice": "en-US-BrianMultilingualNeural",
+  "plan": {
+   "style": "story",
+   "theme": "light",
+   "palette": "violet",
+   "business": "gym",
+   "story_type": "customer_pov",
+   "sets": [
+    "home",
+    "park",
+    "shop",
+    "stage",
+    "street"
+   ],
+   "names": [
+    "Maya",
+    "Leo"
+   ]
+  },
+  "ig_id": "17988798651104893",
+  "permalink": "https://www.instagram.com/reel/DgzEWvEpluM/",
+  "fb_id": "4027884874019611",
+  "fb_link": "https://www.facebook.com/reel/4027884874019611",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
