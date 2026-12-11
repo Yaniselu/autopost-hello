@@ -10432,5 +10432,22 @@
   "fb_link": "https://www.facebook.com/reel/4027884874019611",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-11T09:31+02:00",
+  "type": "story",
+  "mode": "scheduled",
+  "slot": "story@2026-12-11T09:30:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/48736892637",
+  "topic": "Your calendar fills up sleeping",
+  "hook": "Your calendar fills up sleeping",
+  "caption": "Your calendar fills up sleeping — Book demos while you are offline. Request a demo today.",
+  "status": "posted",
+  "stories": [
+   {
+    "ig_id": "17963511138263172",
+    "fb_id": "1388021336624335"
+   }
+  ]
  }
 ]

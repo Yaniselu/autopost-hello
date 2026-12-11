@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T06:10+00:00",
+ "updated": "2026-12-11T07:31+00:00",
  "posts_measured": 213,
  "basic_only": false,
  "by_type": {
@@ -8,7 +8,7 @@
    "n": 153
   },
   "carousel": {
-   "avg": 140.6,
+   "avg": 140.7,
    "n": 60
   }
  },
@@ -18,11 +18,11 @@
    "n": 34
   },
   "liquid_glass": {
-   "avg": 126.4,
+   "avg": 126.5,
    "n": 30
   },
   "story": {
-   "avg": 133.4,
+   "avg": 133.5,
    "n": 88
   }
  },
@@ -32,7 +32,7 @@
    "n": 17
   },
   "losing customers because nobody replies fast enough": {
-   "avg": 133.9,
+   "avg": 134.0,
    "n": 36
   },
   "turning website visitors into leads and booked demos": {
@@ -44,15 +44,15 @@
    "n": 48
   },
   "simple n8n automations that save hours every week": {
-   "avg": 133.7,
+   "avg": 133.8,
    "n": 30
   },
   "customer support questions an AI can handle for you": {
-   "avg": 133.0,
+   "avg": 133.1,
    "n": 40
   },
   "myths vs facts about AI chatbots for small businesses": {
-   "avg": 128.0,
+   "avg": 128.1,
    "n": 10
   },
   "what happens after hours when your website gets a question": {
@@ -62,7 +62,7 @@
  },
  "by_hook_type": {
   "pain": {
-   "avg": 131.1,
+   "avg": 131.2,
    "n": 63
   },
   "question": {
@@ -120,7 +120,7 @@
    "n": 28
   },
   "10:31": {
-   "avg": 133.9,
+   "avg": 134.0,
    "n": 23
   },
   "13:01": {
@@ -140,7 +140,7 @@
    "n": 1
   },
   "16:01": {
-   "avg": 122.4,
+   "avg": 122.5,
    "n": 23
   },
   "19:01": {
@@ -228,7 +228,7 @@
    "n": 1
   },
   "10:12": {
-   "avg": 123.0,
+   "avg": 123.2,
    "n": 1
   },
   "20:12": {
