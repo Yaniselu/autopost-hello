@@ -4555,5 +4555,26 @@
   "hour": "10:01",
   "time": "2026-12-11T10:01+02:00",
   "permalink": "https://www.instagram.com/reel/DgzST3ohc51/"
+ },
+ "18082506110764293": {
+  "fetched": "2026-12-11T11:01:35.431815+00:00",
+  "metrics": {
+   "views": 67,
+   "reach": 28,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 0
+  },
+  "score": 105.49,
+  "type": "reel",
+  "style": "story",
+  "pillar": "answering customers in any language automatically",
+  "hook_type": "pain",
+  "hook": "Language friction quietly costs local businesses high-value international sales.",
+  "hour": "10:31",
+  "time": "2026-12-11T10:31+02:00",
+  "permalink": "https://www.instagram.com/reel/DgzUwiEo0ly/"
  }
 }

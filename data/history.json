@@ -10548,5 +10548,22 @@
   "fb_link": "https://www.facebook.com/reel/1212780691428493",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-11T13:01+02:00",
+  "type": "carousel",
+  "mode": "scheduled",
+  "slot": "carousel@2026-12-11T13:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/48769004705",
+  "topic": "losing customers because nobody replies fast enough",
+  "pillar": "losing customers because nobody replies fast enough",
+  "hook": "You lose buyers to *slow replies*",
+  "caption": "When a potential customer reaches out on your website, they want an answer right now. If your team is busy or offline, that lead quietly exits and purchases from a competitor who responded first.\n\nAn automated AI assistant running on n8n greets every visitor instantly, answers common questions, and books qualified demos directly onto your calendar 24/7. ⚡\n\nComment DEMO and we'll send you a free demo in DM.\n\nHow many website inquiries did your business miss this week?\n\n#leadgeneration #businessautomation #smallbusiness #aiassistant #salesgrowth",
+  "ig_id": "17923543560536126",
+  "permalink": "https://www.instagram.com/p/Dgzk_u4DdrF/",
+  "fb_id": "1491182390739007_122117126319546258",
+  "fb_link": "https://www.facebook.com/1491182390739007_122117126319546258",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
