@@ -10655,5 +10655,58 @@
     "fb_id": "1144817551799841"
    }
   ]
+ },
+ {
+  "time": "2026-12-11T20:04+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-11T20:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/48842553880",
+  "topic": "what happens after hours when your website gets a question",
+  "pillar": "what happens after hours when your website gets a question",
+  "hook": "At 7 AM, Liam wakes up to 14 missed website questions.",
+  "caption": "Your website never sleeps, but your team does. When high-intent buyers visit after hours with a question, waiting eight hours for an email reply usually means they move on to a competitor.\n\nVelosyntech connects directly to your website to answer visitor inquiries instantly, qualify interest, and book consultations straight onto your calendar 24/7.\n\nNo manual data entry. No delayed responses. Just qualified appointments waiting for you when you open in the morning.\n\nHow many inquiries slipped through your inbox last night?\n\nComment DEMO and we'll send you a free demo in DM.\n\n#leadcapture #businessautomation #customerexperience #n8n #smallbizowner",
+  "hook_type": "number",
+  "hook_options": [
+   {
+    "text": "At 7 AM, Liam wakes up to 14 missed website questions.",
+    "type": "number"
+   },
+   {
+    "text": "What happens after hours when your website gets a customer inquiry?",
+    "type": "question"
+   },
+   {
+    "text": "Unanswered midnight messages quietly hand your best customers to your competitors.",
+    "type": "pain"
+   }
+  ],
+  "style": "story",
+  "voice": "en-US-AvaMultilingualNeural",
+  "plan": {
+   "style": "story",
+   "theme": "light",
+   "palette": "violet",
+   "business": "clinic",
+   "story_type": "day_in_life",
+   "sets": [
+    "home",
+    "park",
+    "shop",
+    "stage",
+    "street"
+   ],
+   "names": [
+    "Liam",
+    "Clara",
+    "Sam"
+   ]
+  },
+  "ig_id": "18094412906254786",
+  "permalink": "https://www.instagram.com/reel/Dg0Wc7HvDZM/",
+  "fb_id": "2340169043443109",
+  "fb_link": "https://www.facebook.com/reel/2340169043443109",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
