@@ -4534,5 +4534,26 @@
   "hour": "08:09",
   "time": "2026-12-11T08:09+02:00",
   "permalink": "https://www.instagram.com/reel/DgzEWvEpluM/"
+ },
+ "18440166112198826": {
+  "fetched": "2026-12-11T08:31:27.275148+00:00",
+  "metrics": {
+   "views": 20,
+   "reach": 0,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 0
+  },
+  "score": 76.11,
+  "type": "reel",
+  "style": "cinematic",
+  "pillar": "simple n8n automations that save hours every week",
+  "hook_type": "question",
+  "hook": "Still copying *leads* between tabs manually?",
+  "hour": "10:01",
+  "time": "2026-12-11T10:01+02:00",
+  "permalink": "https://www.instagram.com/reel/DgzST3ohc51/"
  }
 }

@@ -10497,5 +10497,56 @@
   "fb_link": "https://www.facebook.com/reel/1686007892995192",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-11T10:31+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-11T10:30:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/48745449992",
+  "topic": "answering customers in any language automatically",
+  "pillar": "answering customers in any language automatically",
+  "hook": "Language friction quietly costs local businesses high-value international sales.",
+  "caption": "When international customers visit your website, language friction kills the deal before it starts. If they cannot get immediate answers in their own language, they leave and find someone else.\n\nYou do not need bilingual support teams or expensive translation agencies. An AI assistant embedded on your website detects the customer's language instantly, answers inquiries accurately, and captures the order.\n\nBuilt on n8n automation, Velosyntech connects directly to your existing systems so inquiries turn into booked revenue automatically.\n\nHow many international visitors are leaving your site without an answer?\n\nComment DEMO and we'll send you a free demo in DM.\n\n#multilingualsupport #businessautomation #customerexperience #n8n #leadcapture",
+  "hook_type": "pain",
+  "hook_options": [
+   {
+    "text": "Why is Mira's cafe *always packed* with international visitors?",
+    "type": "curiosity"
+   },
+   {
+    "text": "How does one small cafe answer visitors in dozens of languages?",
+    "type": "question"
+   },
+   {
+    "text": "Language friction quietly costs local businesses high-value international sales.",
+    "type": "pain"
+   }
+  ],
+  "style": "story",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "plan": {
+   "style": "story",
+   "theme": "light",
+   "palette": "coral",
+   "business": "cafe",
+   "story_type": "secret",
+   "sets": [
+    "office",
+    "shop",
+    "stage",
+    "street"
+   ],
+   "names": [
+    "Toby",
+    "Mira"
+   ]
+  },
+  "ig_id": "18082506110764293",
+  "permalink": "https://www.instagram.com/reel/DgzUwiEo0ly/",
+  "fb_id": "1212780691428493",
+  "fb_link": "https://www.facebook.com/reel/1212780691428493",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
