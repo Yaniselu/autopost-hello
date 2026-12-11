@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-10T18:02+00:00",
+ "updated": "2026-12-11T06:02+00:00",
  "posts_measured": 213,
  "basic_only": false,
  "by_type": {
   "reel": {
-   "avg": 130.7,
+   "avg": 130.8,
    "n": 153
   },
   "carousel": {
-   "avg": 140.6,
+   "avg": 140.7,
    "n": 60
   }
  },
@@ -40,7 +40,7 @@
    "n": 27
   },
   "answering customers in any language automatically": {
-   "avg": 134.2,
+   "avg": 134.3,
    "n": 48
   },
   "simple n8n automations that save hours every week": {
@@ -48,11 +48,11 @@
    "n": 30
   },
   "customer support questions an AI can handle for you": {
-   "avg": 133.0,
+   "avg": 133.1,
    "n": 40
   },
   "myths vs facts about AI chatbots for small businesses": {
-   "avg": 128.0,
+   "avg": 128.1,
    "n": 10
   },
   "what happens after hours when your website gets a question": {
@@ -144,7 +144,7 @@
    "n": 23
   },
   "19:01": {
-   "avg": 138.7,
+   "avg": 138.8,
    "n": 24
   },
   "20:54": {

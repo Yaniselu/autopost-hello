@@ -10328,5 +10328,57 @@
   "fb_link": "https://www.facebook.com/reel/1631970538159729",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-11T08:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-11T08:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/48724951771",
+  "topic": "an AI assistant answering website visitors 24/7 (before vs after)",
+  "pillar": "an AI assistant answering website visitors 24/7 (before vs after)",
+  "hook": "Your website gets questions while you sleep. Who answers them?",
+  "caption": "Thirty years ago, customer inquiries stopped the moment you locked the front door. If someone wanted a price or had a question after five, they waited hours or went elsewhere.\n\nToday, your website is open 24 hours a day, every day of the week. Visitors browse, ask about services, and look for immediate pricing at midnight. Making them wait until morning means losing high-intent buyers to competitors who reply instantly.\n\nWith an AI assistant built on n8n, your website answers questions, gives pricing details, and captures booked demos around the clock without manual effort.\n\nComment DEMO and we'll send you a free demo in DM.\n\n#businessautomation #leadcapture #customerexperience #aitools #smallbizowner",
+  "hook_type": "pain",
+  "hook_options": [
+   {
+    "text": "How did businesses survive answering customer questions before AI assistants existed?",
+    "type": "curiosity"
+   },
+   {
+    "text": "In 1995, after-hours leads vanished forever. Today, AI captures every single one.",
+    "type": "bold_claim"
+   },
+   {
+    "text": "Your website gets questions while you sleep. Who answers them?",
+    "type": "pain"
+   }
+  ],
+  "style": "story",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "plan": {
+   "style": "story",
+   "theme": "light",
+   "palette": "violet",
+   "business": "store",
+   "story_type": "time_travel",
+   "sets": [
+    "home",
+    "office",
+    "shop",
+    "stage"
+   ],
+   "names": [
+    "Leo",
+    "Maya",
+    "Dan"
+   ]
+  },
+  "ig_id": "18183967504445273",
+  "permalink": "https://www.instagram.com/reel/DgzDtHrop3o/",
+  "fb_id": "1852010592753460",
+  "fb_link": "https://www.facebook.com/reel/1852010592753460",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
