@@ -10582,5 +10582,44 @@
     "fb_id": "1878946736574431"
    }
   ]
+ },
+ {
+  "time": "2026-12-11T16:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-11T16:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/48797776152",
+  "topic": "answering customers in any language automatically",
+  "pillar": "answering customers in any language automatically",
+  "hook": "Language barriers are *stealing* your sales.",
+  "caption": "International visitors land on your website ready to buy, but language friction quietly kills the sale before it even starts.\n\nHiring dedicated multilingual staff across every timezone is impossible for most growing companies. Forcing buyers to use clumsy browser translation tools or fill out static contact forms simply pushes them to local competitors.\n\nAn AI assistant built on n8n detects incoming languages instantly. It explains your services, handles technical questions, and books qualified calls in native Spanish, French, German, or Japanese without missing a beat.\n\nWhich international markets are landing on your website most often? Comment DEMO and we'll send you a free demo in DM.\n\n#businessautomation #leadgeneration #smallbizgrowth #n8n #customersupport",
+  "hook_type": "pain",
+  "hook_options": [
+   {
+    "text": "Language barriers are *stealing* your sales.",
+    "type": "pain"
+   },
+   {
+    "text": "Your website can speak *95 languages* instantly.",
+    "type": "bold_claim"
+   },
+   {
+    "text": "Losing deals to *untranslated* questions?",
+    "type": "question"
+   }
+  ],
+  "style": "liquid_glass",
+  "voice": "en-US-BrianMultilingualNeural",
+  "plan": {
+   "style": "liquid_glass",
+   "theme": "light",
+   "palette": "cobalt"
+  },
+  "ig_id": "18006647888808386",
+  "permalink": "https://www.instagram.com/reel/Dgz5rhWBrvC/",
+  "fb_id": "1044514298694393",
+  "fb_link": "https://www.facebook.com/reel/1044514298694393",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
