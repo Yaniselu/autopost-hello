@@ -10776,5 +10776,53 @@
     "fb_id": "2702758070214927"
    }
   ]
+ },
+ {
+  "time": "2026-12-12T10:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-12T10:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/48949945121",
+  "topic": "answering customers in any language automatically",
+  "pillar": "answering customers in any language automatically",
+  "hook": "Lost a sale because of *language*?",
+  "caption": "Global buyers will not wait around for you to figure out translation tools. If your website only speaks one language, you are handing paying customers directly to competitors.\n\nAdding instant multilingual support does not require hiring international staff or setting up complicated translation agencies. It just takes the right automated system working behind the scenes.\n\nComment DEMO and we'll send you a free demo in DM.\n\n#businessgrowth #automation #leadgeneration #smallbusiness #aiassistant",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Lost a sale because of *language*?",
+    "type": "question"
+   },
+   {
+    "text": "Your website turns away *foreign* buyers.",
+    "type": "bold_claim"
+   },
+   {
+    "text": "Three languages spoken *instantly*.",
+    "type": "number"
+   }
+  ],
+  "style": "cinematic",
+  "voice": "en-US-AvaMultilingualNeural",
+  "plan": {
+   "hook": "macro_pull",
+   "problem": "high_angle",
+   "solution": "orbit_right",
+   "result": "duo_front",
+   "cta": "phone_spin",
+   "bg": "spot",
+   "type": "caption",
+   "transition": "whip",
+   "finish_phone": "black",
+   "finish_laptop": "spaceblack",
+   "theme": "light",
+   "palette": "emerald"
+  },
+  "ig_id": "18353405092267673",
+  "permalink": "https://www.instagram.com/reel/Dg12XYNPTVs/",
+  "fb_id": "1030626886755243",
+  "fb_link": "https://www.facebook.com/reel/1030626886755243",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
