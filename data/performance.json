@@ -4723,5 +4723,26 @@
   "hour": "10:31",
   "time": "2026-12-12T10:31+02:00",
   "permalink": "https://www.instagram.com/reel/Dg15-1RQs0C/"
+ },
+ "18509377093097698": {
+  "fetched": "2026-12-12T13:31:21.781148+00:00",
+  "metrics": {
+   "views": 162,
+   "reach": 41,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 0
+  },
+  "score": 127.34,
+  "type": "carousel",
+  "style": null,
+  "pillar": "an AI assistant answering website visitors 24/7 (before vs after)",
+  "hook_type": null,
+  "hook": "Your website works *while* you sleep",
+  "hour": "13:02",
+  "time": "2026-12-12T13:02+02:00",
+  "permalink": "https://www.instagram.com/p/Dg2Jt6mjmWA/"
  }
 }
