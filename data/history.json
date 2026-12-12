@@ -10824,5 +10824,55 @@
   "fb_link": "https://www.facebook.com/reel/1030626886755243",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-12T10:31+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-12T10:30:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/48952599241",
+  "topic": "Turning website visitors into leads and booked demos",
+  "pillar": "turning website visitors into leads and booked demos",
+  "hook": "Your website gets visitors, but almost nobody books a demo.",
+  "caption": "Thirty years ago, getting a quote meant faxes, paper slips, and waiting days for a phone call back. Today, website visitors expect answers and bookings in thirty seconds.\n\nWhen high-intent prospects land on your site, sending them to a generic contact form creates friction. Most visitors leave without booking, and your sales pipeline stays empty.\n\nVelosyntech installs an n8n-powered AI assistant directly on your website. It answers buyer inquiries 24/7, qualifies their exact needs, and books demos straight into your calendar while you focus on delivering your service.\n\nComment DEMO and we'll send you a free demo in DM.\n\n#leadgeneration #automation #businessgrowth #salesfunnel #n8n",
+  "hook_type": "pain",
+  "hook_options": [
+   {
+    "text": "Your website gets visitors, but almost nobody books a demo.",
+    "type": "pain"
+   },
+   {
+    "text": "Static contact forms belong in 1995, not on your website.",
+    "type": "bold_claim"
+   },
+   {
+    "text": "How many qualified leads leave your website without booking anything?",
+    "type": "question"
+   }
+  ],
+  "style": "story",
+  "voice": "en-US-BrianMultilingualNeural",
+  "plan": {
+   "style": "story",
+   "theme": "light",
+   "palette": "violet",
+   "business": "bakery",
+   "story_type": "time_travel",
+   "sets": [
+    "home",
+    "office",
+    "shop"
+   ],
+   "names": [
+    "Felix",
+    "Elena"
+   ]
+  },
+  "ig_id": "18241303759321149",
+  "permalink": "https://www.instagram.com/reel/Dg15-1RQs0C/",
+  "fb_id": "1505561434855903",
+  "fb_link": "https://www.facebook.com/reel/1505561434855903",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
