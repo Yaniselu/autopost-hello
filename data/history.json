@@ -10908,5 +10908,44 @@
     "fb_id": "1404749721567767"
    }
   ]
+ },
+ {
+  "time": "2026-12-12T16:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-12T16:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/48982881303",
+  "topic": "Turning website visitors into leads and booked demos",
+  "pillar": "turning website visitors into leads and booked demos",
+  "hook": "Visitors leave before *booking a call*.",
+  "caption": "Most website visitors leave forever simply because booking a call takes too much friction.\n\nWhen high-intent prospects must fill out static contact forms and wait hours for an email response, the buying window closes. They move on to a competitor who gave them an immediate answer.\n\nAn automated website assistant changes the dynamic completely: it greets visitors in real time, answers their immediate questions, checks qualification criteria, and secures a spot directly on your calendar.\n\nComment DEMO and we'll send you a free demo in DM.\n\nHow many warm leads slipped through your website forms this week?\n\n#leadgeneration #automation #b2bmarketing #salespipeline #smallbusinessgrowth",
+  "hook_type": "pain",
+  "hook_options": [
+   {
+    "text": "Visitors leave before *booking a call*.",
+    "type": "pain"
+   },
+   {
+    "text": "Turn silent traffic into *booked demos*.",
+    "type": "bold_claim"
+   },
+   {
+    "text": "Why 98% of visitors *never convert*.",
+    "type": "curiosity"
+   }
+  ],
+  "style": "liquid_glass",
+  "voice": "en-US-AvaMultilingualNeural",
+  "plan": {
+   "style": "liquid_glass",
+   "theme": "light",
+   "palette": "violet"
+  },
+  "ig_id": "17913089931571295",
+  "permalink": "https://www.instagram.com/reel/Dg2ekG0pK5q/",
+  "fb_id": "1208089018449832",
+  "fb_link": "https://www.facebook.com/reel/1208089018449832",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
