@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-12T06:01+00:00",
+ "updated": "2026-12-12T07:31+00:00",
  "posts_measured": 221,
  "basic_only": false,
  "by_type": {
   "reel": {
-   "avg": 130.3,
+   "avg": 130.4,
    "n": 159
   },
   "carousel": {
-   "avg": 140.6,
+   "avg": 140.7,
    "n": 62
   }
  },
@@ -18,7 +18,7 @@
    "n": 35
   },
   "liquid_glass": {
-   "avg": 126.2,
+   "avg": 126.3,
    "n": 31
   },
   "story": {
@@ -44,19 +44,19 @@
    "n": 51
   },
   "simple n8n automations that save hours every week": {
-   "avg": 132.2,
+   "avg": 132.3,
    "n": 31
   },
   "customer support questions an AI can handle for you": {
-   "avg": 132.9,
+   "avg": 133.0,
    "n": 41
   },
   "myths vs facts about AI chatbots for small businesses": {
-   "avg": 131.5,
+   "avg": 131.6,
    "n": 10
   },
   "what happens after hours when your website gets a question": {
-   "avg": 133.6,
+   "avg": 133.7,
    "n": 6
   }
  },
@@ -108,7 +108,7 @@
    "n": 2
   },
   "20:01": {
-   "avg": 133.4,
+   "avg": 133.5,
    "n": 25
   },
   "08:01": {
@@ -140,11 +140,11 @@
    "n": 1
   },
   "16:01": {
-   "avg": 122.3,
+   "avg": 122.4,
    "n": 24
   },
   "19:01": {
-   "avg": 138.8,
+   "avg": 138.9,
    "n": 25
   },
   "20:54": {
@@ -156,7 +156,7 @@
    "n": 3
   },
   "08:04": {
-   "avg": 124.1,
+   "avg": 124.2,
    "n": 2
   },
   "20:04": {
@@ -212,7 +212,7 @@
    "n": 1
   },
   "10:32": {
-   "avg": 133.4,
+   "avg": 133.7,
    "n": 2
   },
   "13:02": {
@@ -232,7 +232,7 @@
    "n": 1
   },
   "20:12": {
-   "avg": 135.0,
+   "avg": 135.7,
    "n": 1
   },
   "08:09": {
