@@ -10708,5 +10708,56 @@
   "fb_link": "https://www.facebook.com/reel/2340169043443109",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-12T08:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-12T08:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/48939240424",
+  "topic": "what happens after hours when your website gets a question",
+  "pillar": "what happens after hours when your website gets a question",
+  "hook": "At 11 PM, two agency websites receive the exact same inquiry.",
+  "caption": "Nighttime visitors are often your highest-intent prospects. When someone reaches out at 11 PM with a project inquiry, they want immediate answers—not a silent contact form that responds late tomorrow afternoon.\n\nIf your website shuts down when your staff clocks out, ready-to-buy clients simply open the next tab and hire a competitor who answers right away. That slow response time silently bleeds qualified revenue every night.\n\nVelosyntech builds smart AI assistants powered by n8n that engage website traffic 24/7, answer technical questions accurately, and book demos directly onto your team calendar.\n\nComment DEMO and we'll send you a free demo in DM. 🌙\n\nHow many high-value leads is your website missing after hours? 🚀\n\n#speedtolead #leadgeneration #businessgrowth #automationtools #customersupport",
+  "hook_type": "number",
+  "hook_options": [
+   {
+    "text": "At 11 PM, two agency websites receive the exact same inquiry.",
+    "type": "number"
+   },
+   {
+    "text": "What happens when high intent buyers message your website at midnight?",
+    "type": "question"
+   },
+   {
+    "text": "Why one agency books clients overnight while their rival loses them.",
+    "type": "curiosity"
+   }
+  ],
+  "style": "story",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "plan": {
+   "style": "story",
+   "theme": "light",
+   "palette": "coral",
+   "business": "agency",
+   "story_type": "rivals",
+   "sets": [
+    "home",
+    "office",
+    "shop",
+    "street"
+   ],
+   "names": [
+    "Victor",
+    "Chloe"
+   ]
+  },
+  "ig_id": "18229462339338071",
+  "permalink": "https://www.instagram.com/reel/Dg1oC_6TGP5/",
+  "fb_id": "1299352462397633",
+  "fb_link": "https://www.facebook.com/reel/1299352462397633",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
