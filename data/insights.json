@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-12T14:01+00:00",
- "posts_measured": 226,
+ "updated": "2026-12-12T17:01+00:00",
+ "posts_measured": 227,
  "basic_only": false,
  "by_type": {
   "reel": {
-   "avg": 130.4,
-   "n": 163
+   "avg": 130.3,
+   "n": 164
   },
   "carousel": {
    "avg": 141.2,
@@ -18,8 +18,8 @@
    "n": 36
   },
   "liquid_glass": {
-   "avg": 126.5,
-   "n": 31
+   "avg": 126.2,
+   "n": 32
   },
   "story": {
    "avg": 133.0,
@@ -36,8 +36,8 @@
    "n": 37
   },
   "turning website visitors into leads and booked demos": {
-   "avg": 133.5,
-   "n": 28
+   "avg": 133.0,
+   "n": 29
   },
   "answering customers in any language automatically": {
    "avg": 132.7,
@@ -62,8 +62,8 @@
  },
  "by_hook_type": {
   "pain": {
-   "avg": 130.7,
-   "n": 68
+   "avg": 130.5,
+   "n": 69
   },
   "question": {
    "avg": 129.6,
@@ -140,8 +140,8 @@
    "n": 1
   },
   "16:01": {
-   "avg": 122.7,
-   "n": 24
+   "avg": 122.5,
+   "n": 25
   },
   "19:01": {
    "avg": 140.3,
