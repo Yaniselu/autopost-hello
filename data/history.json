@@ -11085,5 +11085,22 @@
   "fb_link": "https://www.facebook.com/reel/29766161596348603",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-13T09:31+02:00",
+  "type": "story",
+  "mode": "scheduled",
+  "slot": "story@2026-12-13T09:30:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/49082147092",
+  "topic": "Stop qualifying leads on calls.",
+  "hook": "Stop qualifying leads on calls.",
+  "caption": "Stop qualifying leads on calls. — Let a website AI pre-screen budget and needs instantly, so you only take meetings with ready buyers.",
+  "status": "posted",
+  "stories": [
+   {
+    "ig_id": "18133004590869242",
+    "fb_id": "1704932078088849"
+   }
+  ]
  }
 ]

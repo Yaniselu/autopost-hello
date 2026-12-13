@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-13T06:01+00:00",
+ "updated": "2026-12-13T07:31+00:00",
  "posts_measured": 228,
  "basic_only": false,
  "by_type": {
   "reel": {
-   "avg": 130.3,
+   "avg": 130.4,
    "n": 164
   },
   "carousel": {
-   "avg": 140.7,
+   "avg": 140.9,
    "n": 64
   }
  },
@@ -22,7 +22,7 @@
    "n": 32
   },
   "story": {
-   "avg": 133.0,
+   "avg": 133.1,
    "n": 95
   }
  },
@@ -32,7 +32,7 @@
    "n": 19
   },
   "losing customers because nobody replies fast enough": {
-   "avg": 134.2,
+   "avg": 134.4,
    "n": 37
   },
   "turning website visitors into leads and booked demos": {
@@ -40,7 +40,7 @@
    "n": 29
   },
   "answering customers in any language automatically": {
-   "avg": 132.2,
+   "avg": 132.3,
    "n": 53
   },
   "simple n8n automations that save hours every week": {
@@ -66,11 +66,11 @@
    "n": 69
   },
   "question": {
-   "avg": 129.6,
+   "avg": 129.7,
    "n": 55
   },
   "bold_claim": {
-   "avg": 128.3,
+   "avg": 128.4,
    "n": 6
   },
   "myth": {
@@ -78,7 +78,7 @@
    "n": 3
   },
   "number": {
-   "avg": 129.8,
+   "avg": 129.9,
    "n": 16
   },
   "curiosity": {
@@ -112,7 +112,7 @@
    "n": 25
   },
   "08:01": {
-   "avg": 133.7,
+   "avg": 133.8,
    "n": 28
   },
   "10:01": {
@@ -124,7 +124,7 @@
    "n": 25
   },
   "13:01": {
-   "avg": 141.1,
+   "avg": 141.2,
    "n": 27
   },
   "18:54": {
@@ -140,11 +140,11 @@
    "n": 1
   },
   "16:01": {
-   "avg": 122.5,
+   "avg": 122.6,
    "n": 25
   },
   "19:01": {
-   "avg": 139.0,
+   "avg": 139.2,
    "n": 26
   },
   "20:54": {
@@ -156,11 +156,11 @@
    "n": 3
   },
   "08:04": {
-   "avg": 124.2,
+   "avg": 124.3,
    "n": 2
   },
   "20:04": {
-   "avg": 135.1,
+   "avg": 135.4,
    "n": 3
   },
   "10:04": {
@@ -212,11 +212,11 @@
    "n": 1
   },
   "10:32": {
-   "avg": 133.7,
+   "avg": 133.9,
    "n": 2
   },
   "13:02": {
-   "avg": 135.1,
+   "avg": 135.6,
    "n": 3
   },
   "16:04": {
