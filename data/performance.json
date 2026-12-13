@@ -4828,5 +4828,26 @@
   "hour": "08:01",
   "time": "2026-12-13T08:01+02:00",
   "permalink": "https://www.instagram.com/reel/Dg4NJy7BymO/"
+ },
+ "18138092599895054": {
+  "fetched": "2026-12-13T08:31:28.253372+00:00",
+  "metrics": {
+   "views": 18,
+   "reach": 0,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 0
+  },
+  "score": 73.61,
+  "type": "reel",
+  "style": "cinematic",
+  "pillar": "losing customers because nobody replies fast enough",
+  "hook_type": "number",
+  "hook": "A *5-minute* delay loses 80% of buyers.",
+  "hour": "10:01",
+  "time": "2026-12-13T10:01+02:00",
+  "permalink": "https://www.instagram.com/reel/Dg4bGJERyrX/"
  }
 }
