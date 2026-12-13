@@ -1,11 +1,11 @@
 {
- "time": "2026-12-10T17:36:57.040561+00:00",
+ "time": "2026-12-13T18:02:21.644371+00:00",
  "media_count": 30,
  "guide": {
-  "what_they_sell": "AI assistants built on n8n that respond to website customers 24/7 in any language.",
-  "audience": "Small and medium business owners losing leads and sales to slow response times and language barriers.",
+  "what_they_sell": "Custom 24/7 multilingual AI website chatbots and lead-qualification workflows built on n8n.",
+  "audience": "Small-to-medium business owners, e-commerce brands, service providers, and digital agency founders losing leads after hours or in international markets.",
   "language": "English",
-  "tone": "Direct, authoritative, urgent, professional, and pragmatic.",
+  "tone": "Direct, professional, conversion-focused, empathetic to operational bottlenecks, and authoritative without hype.",
   "recurring_topics": [
    "Slow website response times losing leads",
    "The cost of manual data entry and busywork",
@@ -46,7 +46,12 @@
    "Speed to lead as the primary conversion lever",
    "Global/international customer sales lost to language barriers",
    "The cost of slow response times on websites",
-   "Eliminating manual admin and data entry"
+   "Eliminating manual admin and data entry",
+   "Losing after-hours/nighttime leads to competitors",
+   "Multilingual website conversion and breaking language barriers",
+   "Speed-to-lead and replacing slow contact forms",
+   "Automating repetitive inbox FAQ tasks",
+   "B2B workflow efficiency with n8n"
   ],
   "best_performing_patterns": [
    "Event coverage and community engagement (e.g., Craiova Hackathon posts)",
@@ -81,7 +86,11 @@
    "Pairing problem-driven captions with 3D animated business dioramas",
    "Addressing international buyers and language barriers directly",
    "Highlighting the hidden revenue drain of slow response times",
-   "Challenging the myth that AI implementation is expensive or complex"
+   "Challenging the myth that AI implementation is expensive or complex",
+   "Gamified/animated micro-storytelling (retro 2D/3D cartoon office scenes contrasting bad manual handling vs. automated systems)",
+   "Clean SaaS product mockups highlighting high-contrast headlines with orange/coral accent pills ('SWIPE ->', highlighted text)",
+   "Immediate problem statement in the first 5 words highlighting lost money or lost buyers",
+   "Before vs. After narrative structures showcasing the pain of delayed email replies"
   ],
   "hook_examples": [
    "Most website visitors leave if they do not get an immediate answer.",
@@ -116,10 +125,14 @@
    "Most business owners waste hours every week doing routine tasks that software can handle in seconds.",
    "Most business owners think adding an AI assistant to their website requires massive budgets, complex coding, or replacing human staff.",
    "International visitors land on your website every single day. If they cannot read your answers in their native language, they leave instantly.",
-   "Waiting hours to reply to a website inquiry is quietly draining your monthly revenue."
+   "Waiting hours to reply to a website inquiry is quietly draining your monthly revenue.",
+   "Nighttime visitors are often your highest-intent prospects.",
+   "International buyers land on your website ready to spend money, but language friction quietly kills the sale.",
+   "A 5-minute delay can lose an interested buyer forever.",
+   "Thirty years ago, customer inquiries stopped when you locked the front door."
   ],
-  "cta_style": "Implied or direct prompt to learn more or request a demo via website/link in bio.",
-  "visual_notes": "Clean corporate aesthetic with soft pastel/beige background, dark navy branding elements, bold sans-serif typography with pink/coral highlight blocks, and product mockups showing dashboards and mobile interfaces.",
+  "cta_style": "Soft, direct conversion push inviting prospects to experience automated demos or request an n8n setup ('Request a demo', 'Link in bio', or visual 'SWIPE ->' badge).",
+  "visual_notes": "Blend of minimalist pastel/off-white SaaS mockup cards (laptop + mobile mockup displaying dark UI dash with orange line chart) and cartoonish, low-poly 3D animated store/office scenes (night/day retro storefronts with signage like 'APEX FITNESS' or 'APEX LOGIC'). Prominent dark black bold typography paired with vibrant orange/coral buttons and badge tags '@velosyntechcom'.",
   "do": [
    "Focus heavily on the pain of delayed responses and lost revenue",
    "Keep text overlays clear and easy to read on mobile",
@@ -151,7 +164,12 @@
    "Use stylized 3D animation scenes of storefronts and characters for visual consistency",
    "Focus heavily on lost revenue and speed-to-lead",
    "Emphasize multilingual support without hiring staff",
-   "Keep sentences punchy and scannable"
+   "Keep sentences punchy and scannable",
+   "Open with sharp, urgent B2B friction hooks (language barriers, late-night lost sales, manual inbox drudgery)",
+   "Emphasize the cost of slow response times ('speed to lead')",
+   "Mention n8n-powered custom AI solutions and real-time site assistants",
+   "Pair clean SaaS dashboards or narrative cartoon scenes with strong, legible typography",
+   "Keep caption formatting clean with single-thought paragraphs separated by line breaks"
   ],
   "dont": [
    "Use overly technical jargon without explaining the business benefit",
@@ -182,7 +200,11 @@
    "Do not focus solely on n8n mechanics without explaining the end outcome for the customer",
    "Do not post static text graphics without a clear problem-first hook",
    "Make vague or unsubstantiated claims about AI",
-   "Use overly casual or informal slang"
+   "Use overly casual or informal slang",
+   "Don't use generic AI buzzwords or unrealistic get-rich-quick claims",
+   "Don't use cluttered or overly complex text overlays on imagery",
+   "Don't sound pushy or aggressive; focus on practical operational relief and missed revenue",
+   "Don't bury the problem statement below the fold"
   ]
  }
 }
