@@ -11033,5 +11033,57 @@
   "fb_link": "https://www.facebook.com/reel/1125266097233897",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-13T08:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-13T08:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/49074450809",
+  "topic": "losing customers because nobody replies fast enough",
+  "pillar": "losing customers because nobody replies fast enough",
+  "hook": "Why is your competitor always full while you lose leads?",
+  "caption": "When a ready-to-buy customer visits your website, waiting hours for an email reply usually means they buy from someone else.\n\nSpeed to lead is the biggest conversion advantage in business today. If your site answers instantly, answers in any language, and captures their booking on the spot, you win the customer before your rivals even see the notification.\n\nVelosyntech builds intelligent AI website assistants on n8n that work 24/7 so you never leave money on the table.\n\nHow fast does your team usually respond to new website inquiries?\n\nComment DEMO and we'll send you a free demo in DM.\n\n#leadgeneration #businessgrowth #customerexperience #automationtools #smallbusinessowner",
+  "hook_type": "curiosity",
+  "hook_options": [
+   {
+    "text": "Why is your competitor always full while you lose leads?",
+    "type": "curiosity"
+   },
+   {
+    "text": "Slow replies cost you paying customers every single day.",
+    "type": "pain"
+   },
+   {
+    "text": "Website visitors leave if you do not reply in seconds.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "story",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "plan": {
+   "style": "story",
+   "theme": "light",
+   "palette": "coral",
+   "business": "store",
+   "story_type": "secret",
+   "sets": [
+    "office",
+    "shop",
+    "stage",
+    "street"
+   ],
+   "names": [
+    "Marcus",
+    "Dan",
+    "Maya"
+   ]
+  },
+  "ig_id": "18113443223222142",
+  "permalink": "https://www.instagram.com/reel/Dg4NJy7BymO/",
+  "fb_id": "29766161596348603",
+  "fb_link": "https://www.facebook.com/reel/29766161596348603",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
