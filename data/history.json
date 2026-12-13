@@ -11237,5 +11237,44 @@
     "fb_id": "1874224410432980"
    }
   ]
+ },
+ {
+  "time": "2026-12-13T16:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-13T16:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/49118712674",
+  "topic": "an AI assistant answering website visitors 24/7 (before vs after)",
+  "pillar": "an AI assistant answering website visitors 24/7 (before vs after)",
+  "hook": "Your website is *ignoring* ready buyers.",
+  "caption": "Your website is open 24/7, but if nobody answers questions, interested visitors walk away.\n\nBefore: visitors land on your site after hours, see a basic contact form, and close the tab to look for someone faster. You wake up to an empty inbox and lost revenue.\n\nAfter: an intelligent AI assistant handles visitor questions in real time, speaks their native language, captures contact details, and books meetings straight into your calendar.\n\nComment DEMO and we'll send you a free demo in DM.\n\nHow many website inquiries did your business miss last weekend?\n\n#leadgeneration #customerexperience #businessautomation #aiassistant #speedtolead",
+  "hook_type": "pain",
+  "hook_options": [
+   {
+    "text": "Your website is *ignoring* ready buyers.",
+    "type": "pain"
+   },
+   {
+    "text": "Turn midnight traffic into *booked deals*.",
+    "type": "bold_claim"
+   },
+   {
+    "text": "Still answering website questions *by hand*?",
+    "type": "question"
+   }
+  ],
+  "style": "liquid_glass",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "plan": {
+   "style": "liquid_glass",
+   "theme": "light",
+   "palette": "tangerine"
+  },
+  "ig_id": "18151855798573485",
+  "permalink": "https://www.instagram.com/reel/Dg5DPjxIRie/",
+  "fb_id": "1191474207186117",
+  "fb_link": "https://www.facebook.com/reel/1191474207186117",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
