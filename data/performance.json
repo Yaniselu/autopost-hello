@@ -4912,5 +4912,26 @@
   "hour": "16:01",
   "time": "2026-12-13T16:01+02:00",
   "permalink": "https://www.instagram.com/reel/Dg5DPjxIRie/"
+ },
+ "17953191111360396": {
+  "fetched": "2026-12-13T17:31:14.278648+00:00",
+  "metrics": {
+   "views": 97,
+   "reach": 20,
+   "likes": 1,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 2
+  },
+  "score": 115.62,
+  "type": "carousel",
+  "style": null,
+  "pillar": "answering customers in any language automatically",
+  "hook_type": null,
+  "hook": "Stop losing *global* buyers today.",
+  "hour": "19:01",
+  "time": "2026-12-13T19:01+02:00",
+  "permalink": "https://www.instagram.com/p/Dg5XtDiDHYB/"
  }
 }

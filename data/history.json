@@ -11293,5 +11293,22 @@
   "fb_link": "https://www.facebook.com/1491182390739007_122117994651546258",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-13T19:31+02:00",
+  "type": "story",
+  "mode": "scheduled",
+  "slot": "story@2026-12-13T19:30:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/49140855227",
+  "topic": "Stop manually logging website leads.",
+  "hook": "Stop manually logging website leads.",
+  "caption": "Stop manually logging website leads. — Connect your website assistant directly to your pipeline to sync buyer details and notes without lifting a finger.",
+  "status": "posted",
+  "stories": [
+   {
+    "ig_id": "18655811068011324",
+    "fb_id": "1702639461314957"
+   }
+  ]
  }
 ]
