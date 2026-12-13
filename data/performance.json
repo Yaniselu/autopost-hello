@@ -4849,5 +4849,26 @@
   "hour": "10:01",
   "time": "2026-12-13T10:01+02:00",
   "permalink": "https://www.instagram.com/reel/Dg4bGJERyrX/"
+ },
+ "18132215134930529": {
+  "fetched": "2026-12-13T11:01:31.862603+00:00",
+  "metrics": {
+   "views": 247,
+   "reach": 186,
+   "likes": 1,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 1
+  },
+  "score": 138.84,
+  "type": "reel",
+  "style": "story",
+  "pillar": "customer support questions an AI can handle for you",
+  "hook_type": "pain",
+  "hook": "Stop answering the exact same customer question twenty times today.",
+  "hour": "10:31",
+  "time": "2026-12-13T10:31+02:00",
+  "permalink": "https://www.instagram.com/reel/Dg4eeaPtlsR/"
  }
 }
