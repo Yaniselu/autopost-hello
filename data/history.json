@@ -11631,5 +11631,22 @@
   "fb_link": "https://www.facebook.com/reel/1183564207395207",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-14T19:01+02:00",
+  "type": "carousel",
+  "mode": "scheduled",
+  "slot": "carousel@2026-12-14T19:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/49342175251",
+  "topic": "turning website visitors into leads and booked demos",
+  "pillar": "turning website visitors into leads and booked demos",
+  "hook": "Why warm visitors *never book* calls",
+  "caption": "You spend time and money driving visitors to your website, but most leave without leaving a trace. It is rarely a lack of interest—it is friction.\n\nWhen an AI assistant answers critical questions on the spot and offers a calendar link inside the chat, visitors turn into booked meetings on autopilot.\n\nComment DEMO and we'll send you a free demo in DM.\n\nHow many qualified leads could your site book if questions were answered instantly?\n\n#LeadGeneration #B2BMarketing #Automation #CustomerExperience #WorkflowAutomation",
+  "ig_id": "18447030307197028",
+  "permalink": "https://www.instagram.com/p/Dg78pq-jfwy/",
+  "fb_id": "1491182390739007_122118276519546258",
+  "fb_link": "https://www.facebook.com/1491182390739007_122118276519546258",
+  "status": "posted",
+  "repost": "ok"
  }
 ]

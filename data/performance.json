@@ -5038,5 +5038,26 @@
   "hour": "13:01",
   "time": "2026-12-14T13:01+02:00",
   "permalink": "https://www.instagram.com/p/Dg7Td5nHKye/"
+ },
+ "18113815583350505": {
+  "fetched": "2026-12-14T17:01:54.844018+00:00",
+  "metrics": {
+   "views": 79,
+   "reach": 33,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 0
+  },
+  "score": 109.55,
+  "type": "reel",
+  "style": "liquid_glass",
+  "pillar": "turning website visitors into leads and booked demos",
+  "hook_type": "pain",
+  "hook": "Warm website visitors *vanish without booking*.",
+  "hour": "17:46",
+  "time": "2026-12-14T17:46+02:00",
+  "permalink": "https://www.instagram.com/reel/Dg70P-LCAf6/"
  }
 }
