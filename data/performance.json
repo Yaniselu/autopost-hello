@@ -4975,5 +4975,26 @@
   "hour": "08:56",
   "time": "2026-12-14T08:56+02:00",
   "permalink": "https://www.instagram.com/reel/Dg638CXM_id/"
+ },
+ "18480407284141065": {
+  "fetched": "2026-12-14T08:31:16.969897+00:00",
+  "metrics": {
+   "views": 6,
+   "reach": 0,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 0
+  },
+  "score": 48.65,
+  "type": "reel",
+  "style": "cinematic",
+  "pillar": "turning website visitors into leads and booked demos",
+  "hook_type": "myth",
+  "hook": "Myth: More *traffic* fixes empty calendars.",
+  "hour": "10:01",
+  "time": "2026-12-14T10:01+02:00",
+  "permalink": "https://www.instagram.com/reel/Dg6_4E9OPlH/"
  }
 }
