@@ -11665,5 +11665,56 @@
     "fb_id": "1195708222989008"
    }
   ]
+ },
+ {
+  "time": "2026-12-14T20:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-14T20:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/49354823797",
+  "topic": "answering customers in any language automatically",
+  "pillar": "answering customers in any language automatically",
+  "hook": "Language barriers are quietly costing your website paying customers.",
+  "caption": "International customers land on your website ready to spend money, but the moment they hit a language barrier, they leave for a competitor.\n\nYou don't need to hire bilingual staff or pay translation agencies to solve this. An automated AI assistant on your website can instantly answer incoming questions, quote accurate prices, and book appointments in any language.\n\nBuilt cleanly on n8n automation, it works 24/7 so you never drop high-intent visitors again.\n\nHow many international visitors are slipping through your website right now?\n\nComment DEMO and we'll send you a free demo in DM.\n\n#multilingualsupport #businessautomation #customerexperience #n8n #leadgeneration",
+  "hook_type": "pain",
+  "hook_options": [
+   {
+    "text": "How does one salon capture every visiting international customer?",
+    "type": "curiosity"
+   },
+   {
+    "text": "Language barriers are quietly costing your website paying customers.",
+    "type": "pain"
+   },
+   {
+    "text": "You do not need bilingual staff to win international sales.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "story",
+  "voice": "en-US-AvaMultilingualNeural",
+  "plan": {
+   "style": "story",
+   "theme": "light",
+   "palette": "emerald",
+   "business": "salon",
+   "story_type": "secret",
+   "sets": [
+    "shop",
+    "stage",
+    "street"
+   ],
+   "names": [
+    "Marco",
+    "Kai",
+    "Amelia"
+   ]
+  },
+  "ig_id": "17999588529114551",
+  "permalink": "https://www.instagram.com/reel/Dg8EyK-NJUf/",
+  "fb_id": "1839350777270879",
+  "fb_link": "https://www.facebook.com/reel/1839350777270879",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
