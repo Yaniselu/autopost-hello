@@ -11592,5 +11592,44 @@
   "status": "error",
   "error": "LLMError: text generation failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=120)",
   "retry": "se reîncearcă automat (încercarea 2/3)"
+ },
+ {
+  "time": "2026-12-14T17:46+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-14T16:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/49325791474",
+  "topic": "turning website visitors into leads and booked demos",
+  "pillar": "turning website visitors into leads and booked demos",
+  "hook": "Warm website visitors *vanish without booking*.",
+  "caption": "Most website traffic bounces because booking a call takes too much effort. Visitors have questions right now, but contact forms create delay and friction.\n\nWhen you embed an AI assistant powered by n8n, you remove the gap between curiosity and commitment. It answers questions instantly, qualifies buyer intent, and syncs directly with your booking calendar.\n\nYour prospects get answers in seconds, and your calendar fills up without sending a single back-and-forth scheduling email.\n\nComment DEMO and we'll send you a free demo in DM.\n\nWhat is the biggest bottleneck in your current sales funnel?\n\n#leadgeneration #automation #salesfunnel #b2bmarketing #n8n",
+  "hook_type": "pain",
+  "hook_options": [
+   {
+    "text": "Warm website visitors *vanish without booking*.",
+    "type": "pain"
+   },
+   {
+    "text": "Why do website visitors *never convert*?",
+    "type": "question"
+   },
+   {
+    "text": "Your website can *book meetings automatically*.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "liquid_glass",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "plan": {
+   "style": "liquid_glass",
+   "theme": "light",
+   "palette": "emerald"
+  },
+  "ig_id": "18113815583350505",
+  "permalink": "https://www.instagram.com/reel/Dg70P-LCAf6/",
+  "fb_id": "1183564207395207",
+  "fb_link": "https://www.facebook.com/reel/1183564207395207",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
