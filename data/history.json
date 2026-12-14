@@ -11440,5 +11440,53 @@
     "fb_id": "2265422904013654"
    }
   ]
+ },
+ {
+  "time": "2026-12-14T10:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-14T10:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/49240147815",
+  "topic": "turning website visitors into leads and booked demos",
+  "pillar": "turning website visitors into leads and booked demos",
+  "hook": "Myth: More *traffic* fixes empty calendars.",
+  "caption": "More website traffic will not fix a leaky conversion funnel.\n\nWhen an interested buyer lands on your site, they want immediate clarity. If they have to hunt down answers, submit a cold contact form, or wait days for an email reply, that buying momentum disappears.\n\nAn automated AI assistant meets visitors right when intent is highest. Built on smart n8n workflows, it answers specific questions, screens out tire-kickers, and schedules qualified demos directly into your calendar 24/7.\n\nComment DEMO and we'll send you a free demo in DM.\n\nHow many warm website leads are slipping away from your site each week?\n\n#leadgeneration #marketingautomation #salesconversion #b2bmarketing #n8n",
+  "hook_type": "myth",
+  "hook_options": [
+   {
+    "text": "Myth: More *traffic* fixes empty calendars.",
+    "type": "myth"
+   },
+   {
+    "text": "Why do *hot visitors* leave without booking?",
+    "type": "question"
+   },
+   {
+    "text": "Your website traffic is *slipping away*.",
+    "type": "pain"
+   }
+  ],
+  "style": "cinematic",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "plan": {
+   "hook": "drop_spin",
+   "problem": "high_angle",
+   "solution": "side_track",
+   "result": "phone_result",
+   "cta": "duo_cta",
+   "bg": "spot",
+   "type": "kinetic",
+   "transition": "zoom",
+   "finish_phone": "black",
+   "finish_laptop": "spaceblack",
+   "theme": "light",
+   "palette": "violet"
+  },
+  "ig_id": "18480407284141065",
+  "permalink": "https://www.instagram.com/reel/Dg6_4E9OPlH/",
+  "fb_id": "29569272882713980",
+  "fb_link": "https://www.facebook.com/reel/29569272882713980",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
