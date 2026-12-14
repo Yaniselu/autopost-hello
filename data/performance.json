@@ -5059,5 +5059,26 @@
   "hour": "17:46",
   "time": "2026-12-14T17:46+02:00",
   "permalink": "https://www.instagram.com/reel/Dg70P-LCAf6/"
+ },
+ "18447030307197028": {
+  "fetched": "2026-12-14T17:31:40.338576+00:00",
+  "metrics": {
+   "views": 82,
+   "reach": 14,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 0
+  },
+  "score": 110.47,
+  "type": "carousel",
+  "style": null,
+  "pillar": "turning website visitors into leads and booked demos",
+  "hook_type": null,
+  "hook": "Why warm visitors *never book* calls",
+  "hour": "19:01",
+  "time": "2026-12-14T19:01+02:00",
+  "permalink": "https://www.instagram.com/p/Dg78pq-jfwy/"
  }
 }
