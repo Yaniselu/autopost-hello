@@ -11538,5 +11538,22 @@
   "fb_link": "https://www.facebook.com/reel/2380592246125668",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-14T13:01+02:00",
+  "type": "carousel",
+  "mode": "scheduled",
+  "slot": "carousel@2026-12-14T13:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/49270926176",
+  "topic": "turning website visitors into leads and booked demos",
+  "pillar": "turning website visitors into leads and booked demos",
+  "hook": "Turn *clicks* into booked demos",
+  "caption": "Getting traffic to your site is expensive. Letting interested visitors leave without booking a call wastes that budget. By replacing boring contact forms with an interactive assistant, you guide buyers straight to your calendar while their intent is highest.\n\nNo more manual back-and-forth emails. Just seamless booking around the clock.\n\nComment DEMO and we'll send you a free demo in DM.\n\n#LeadGeneration #BusinessGrowth #SalesAutomation #WebDevelopment #Velosyntech",
+  "ig_id": "18175865878422309",
+  "permalink": "https://www.instagram.com/p/Dg7Td5nHKye/",
+  "fb_id": "1491182390739007_122118193731546258",
+  "fb_link": "https://www.facebook.com/1491182390739007_122118193731546258",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
