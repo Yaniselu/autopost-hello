@@ -11916,5 +11916,44 @@
     "fb_id": "1540799331259861"
    }
   ]
+ },
+ {
+  "time": "2026-12-15T16:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-15T16:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/49557452532",
+  "topic": "answering customers in any language automatically",
+  "pillar": "answering customers in any language automatically",
+  "hook": "Are *foreign buyers* bouncing off your site?",
+  "caption": "Are foreign visitors leaving your website because nobody speaks their language?\n\nWhen an international buyer lands on your site ready to spend, any friction causes them to leave. Expecting prospects to use translation tools or wait hours for an email reply quietly kills conversions.\n\nBy adding an intelligent assistant to your site, every visitor gets instant answers in their own language 24/7. It handles questions, qualifies interest, and schedules meetings automatically. 📈\n\nYou expand your international market reach without hiring bilingual staff or paying translation costs.\n\nHow many international inquiries does your business get each week? Comment DEMO and we'll send you a free demo in DM. 🌐\n\n#AIautomation #LeadGeneration #SMBGrowth #CustomerSupport #n8n",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Are *foreign buyers* bouncing off your site?",
+    "type": "question"
+   },
+   {
+    "text": "Language barriers are *costing you* sales.",
+    "type": "bold_claim"
+   },
+   {
+    "text": "Losing global buyers to *translation delays*?",
+    "type": "pain"
+   }
+  ],
+  "style": "liquid_glass",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "plan": {
+   "style": "liquid_glass",
+   "theme": "light",
+   "palette": "cobalt"
+  },
+  "ig_id": "18110855471334539",
+  "permalink": "https://www.instagram.com/reel/Dg-M5Y3JVeO/",
+  "fb_id": "1629641991807650",
+  "fb_link": "https://www.facebook.com/reel/1629641991807650",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
