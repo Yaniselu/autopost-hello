@@ -37,6 +37,33 @@ SLOTS = {
     "park": ["bench1", "bench2", "path_left", "path_right", "fountain", "center", "door"],
     "stage": ["left", "center", "right", "door"],
     "street": [],
+    "beach": ["bar", "staff", "lounger1", "lounger2", "sand_left", "sand_right", "sea", "center", "door"],
+    "rooftop": ["table1", "table2", "sofa", "railing", "bar", "center", "door"],
+    "kitchen": ["stove", "island", "pass", "center", "door"],
+    "supermarket": ["checkout", "customer", "aisle", "cart", "fruit", "center", "door"],
+    "airport": ["seat1", "seat2", "seat3", "gate", "board", "window", "center", "door"],
+    "car": ["driver", "passenger"],
+    "cabin": ["fireplace", "sofa", "sofa2", "window", "center", "door"],
+    "gym": ["treadmill", "treadmill2", "bench", "rack", "reception", "center", "door"],
+    "market": ["stall1", "stall2", "stall3", "buyer1", "buyer2", "center", "door"],
+    "space": ["console1", "console2", "window", "center", "door"],
+    "phone": ["left", "center", "right", "bubble", "door"],
+}
+TOWN = ["shop", "home", "office", "warehouse", "park", "street"]
+PLACES = ["beach", "rooftop", "kitchen", "supermarket", "airport", "car", "cabin", "gym", "market", "space", "phone", "stage"]
+PLACE_INFO = {
+    "beach": "beach with a beach bar (named after the business), umbrellas, loungers, the sea",
+    "rooftop": "rooftop terrace above the city (best at night): string lights, tables, a sofa, skyline",
+    "kitchen": "busy restaurant kitchen: stove with steam, steel island, order tickets on the wall",
+    "supermarket": "supermarket: shelves, a checkout with a moving belt, a cart, fruit stand",
+    "airport": "airport gate: departures board (one flight DELAYED), rows of seats, suitcases, planes in the window",
+    "car": "inside a moving car (driver + passenger), road and trees passing behind",
+    "cabin": "cozy wooden cabin in the snow: fireplace, sofa, little lit-up tree, snow falling outside",
+    "gym": "gym: treadmills, dumbbell rack, bench, reception desk",
+    "market": "outdoor street market: three stalls with striped awnings, fruit crates, string lights",
+    "space": "space station: consoles, a big round window with Earth and stars (fun metaphor: running on autopilot)",
+    "phone": "INSIDE a giant phone: characters stand on chat bubbles, floating app icons, a ringing bell (metaphor for DMs)",
+    "stage": "abstract studio with giant props to explain an idea",
 }
 LANDMARKS = ["park", "shop", "home", "office", "warehouse"]
 DOS = ["stand", "sit", "type", "phone", "call", "talk", "work", "serve", "wave", "point", "carry", "celebrate", "facepalm",
@@ -47,6 +74,8 @@ PROPS = ["papers_pile", "boxes_pile", "money_rain", "confetti", "lightbulb", "sp
 STAGE_PROPS = ["big_phone", "big_laptop", "coins", "big_clock"]
 UIS = ["none", "notifications", "chat", "stat", "compare", "checklist", "timer", "title"]
 TRANSITIONS = ["cut", "time_travel", "later", "zoom"]
+ANGLES = ["front", "side_left", "side_right", "high", "low", "top", "dutch"]
+WEATHER = ["none", "rain", "snow", "leaves"]
 ICONS = ["store", "person", "people", "phone", "moon", "exit", "clock", "chat", "check", "heart", "star", "money", "box",
          "laptop", "mail", "calendar", "bolt", "rocket", "warning", "hourglass", "idea", "home", "chart"]
 COLORS = ["red", "blue", "green", "yellow", "orange", "purple", "pink", "teal", "black", "white", "gray", "navy", "brown"]
@@ -77,6 +106,22 @@ ARCHETYPES = {
                  "Use \"title\" UI (\"MYTH\" / \"REALITY\") and a \"checklist\".",
     "countdown": "3 mistakes small businesses make. Each mistake is a mini-scene in a DIFFERENT place, introduced by a "
                  "\"title\" UI (\"Mistake #1\" ...). Then the fix with {name} and a \"checklist\".",
+    "vacation": "The owner FINALLY goes on vacation (beach or cabin) but the phone keeps buzzing with customer messages; "
+                "flashes back to the business; then they let {name} answer and truly relax. Use \"notifications\" then \"chat\".",
+    "road_trip": "A business owner runs things from the road: inside the car, a stop at the market or a gas-station-like shop, "
+                 "messages piling up while driving (unsafe to answer!) - the fix answers for them. Use the car set at least twice.",
+    "kitchen_chaos": "Peak dinner rush in a restaurant kitchen: orders and messages pile up, the cook panics, tickets everywhere; "
+                     "a simple system takes the bookings and questions so the kitchen can cook. End on a calm rooftop or happy table.",
+    "travel_delay": "Someone is stuck at an airport gate (flight DELAYED) trying to reach a business that never answers; "
+                    "contrast with one that answers in seconds. Use airport + another place.",
+    "inside_the_dms": "Go INSIDE the phone (phone set): show what a customer's message feels like waiting unanswered on a giant "
+                      "chat bubble, then what an instant answer looks like. Mix with 1-2 real places.",
+    "holiday_rush": "Holiday season: snowy cabin, busy market, overflowing shop; everyone wants to order at once; "
+                    "the owner can't keep up until the fix. Use weather \"snow\".",
+    "mission_control": "Funny metaphor: the business as a space station on autopilot vs a ship where the captain does everything "
+                       "by hand. Use the space set and 1-2 real places.",
+    "gym_owner": "A gym owner: questions about prices and classes flood in while they train clients; people sign up elsewhere; "
+                 "then instant answers fill the classes. Use gym + another place.",
     "flash_forward": "Start at a happy moment in the future (a celebration, confetti). Then transition \"later\" with a "
                      "\"title\" UI like \"6 months earlier...\" showing how bad things were, step by step, and how "
                      "{name} changed it, ending back at the celebration.",
@@ -92,9 +137,21 @@ The turning point is a simple, useful idea (that {name} can also do for them) - 
 STORY TYPE for this reel (follow it): {archetype_name} - {archetype}
 Do NOT reuse these recent story types/places/names: {avoid}
 
-THE TOWN (what the animation can show - use ONLY these words):
+PLACES (what the animation can show - use ONLY these words):
+For THIS reel use these featured places (at least 2 of them, they must be the main settings): {featured}
 - sets and their spots ("at"):
-  shop (a {business}, name it): service, staff, couch1..couch4, queue1, queue2, center, door
+  beach ({p_beach}): bar, staff, lounger1, lounger2, sand_left, sand_right, sea, center, door
+  rooftop ({p_rooftop}): table1, table2, sofa, railing, bar, center, door
+  kitchen ({p_kitchen}): stove, island, pass, center, door
+  supermarket ({p_supermarket}): checkout, customer, aisle, cart, fruit, center, door
+  airport ({p_airport}): seat1, seat2, seat3, gate, board, window, center, door
+  car ({p_car}): driver, passenger
+  cabin ({p_cabin}): fireplace, sofa, sofa2, window, center, door
+  gym ({p_gym}): treadmill, treadmill2, bench, rack, reception, center, door
+  market ({p_market}): stall1, stall2, stall3, buyer1, buyer2, center, door
+  space ({p_space}): console1, console2, window, center, door
+  phone ({p_phone}): left, center, right, bubble, door
+  shop (a {business} on the town street, name it): service, staff, couch1..couch4, queue1, queue2, center, door
   home: couch, couch2, center, window, door
   office: desk1, desk2, boss, whiteboard, center, door
   warehouse: packing, shelf, boxes, center, door
@@ -109,7 +166,9 @@ THE TOWN (what the animation can show - use ONLY these words):
 - props: papers_pile, boxes_pile, money_rain, confetti, lightbulb, sparkles, rain_cloud, msg_bubbles, clock_fast (+ stage props on stage)
 - crowd (extra people): {{"n": 0-6, "emo": ..., "do": stand|arrive|leave|celebrate|phone|talk}}
 - era: now | past (around 1995: paper, fax, landline phones, CRT screens - shown in sepia). time: day | sunset | night
-- camera: wide (whole building) | medium (the room) | close (one character) | track (follows someone walking)
+- camera: wide (whole place) | medium (the room) | close (one character) | track (follows someone walking)
+- angle: front | side_left | side_right | high | low | top | dutch - VARY it from shot to shot like a real film
+- weather (outdoor places): none | rain | snow | leaves
 - transition INTO the shot: cut | time_travel (jump between eras) | later (time skip) | zoom
 - ui (one on-screen moment per shot, or none):
   {{"type":"title","text":"1995","sub":"optional"}} | {{"type":"notifications","items":["max 6 words",...]}} |
@@ -122,7 +181,7 @@ THE TOWN (what the animation can show - use ONLY these words):
 RULES:
 - cast: 2-4 characters {{"id":"lowercase name","name":"Name","role":"who they are","look":{{"shirt": one of {colors},
   "hair": short|curly|bun|long|bald, "skin": 0-5, "extra": none|glasses|tie|apron|cap, "beard": true|false}}}}. Fresh names every time.
-- shots: 5 to 7 (short!). Use at least 2-3 DIFFERENT sets. Each shot: {{"set","era","time","camera","transition","focus": a cast id,
+- shots: 5 to 7 (short!). Use at least 2-3 DIFFERENT sets. Each shot: {{"set","era","time","camera","angle","weather","transition","focus": a cast id,
   "line": what the narrator says (max 9 words, simple spoken English, wrap 1-2 key words in *asterisks*), "icon","mood",
   "cast":[{{"who","at" (or "from"/"to" on street),"do","emo","say"?,"think"?,"icon"?,"to"?}}],"crowd"?,"props"?,"ui"?}}
 - The FIRST line is the hook: max 8 words, it is shown big on screen - curiosity gap or a pain everyone recognises,
@@ -190,7 +249,12 @@ def normalize(o: dict, allowed_biz: list, suggest_biz: str) -> dict:
         sh = {"set": st, "era": _pick(s.get("era"), ["now", "past"], "now"), "time": _pick(s.get("time"), ["day", "sunset", "night"], "day"),
               "camera": _pick(s.get("camera"), ["wide", "medium", "close", "track"], "medium"),
               "transition": _pick(s.get("transition"), TRANSITIONS, "cut"), "line": _short(s.get("line"), 160),
-              "icon": _pick(s.get("icon"), ICONS, "star"), "mood": _pick(s.get("mood"), ["bad", "good", "neutral"], "neutral")}
+              "icon": _pick(s.get("icon"), ICONS, "star"), "mood": _pick(s.get("mood"), ["bad", "good", "neutral"], "neutral"),
+              "angle": _pick(s.get("angle"), ANGLES, "front"), "weather": _pick(s.get("weather"), WEATHER, "none")}
+        if st in ("kitchen", "supermarket", "airport", "gym", "space", "phone", "stage", "car") and sh["weather"] != "none":
+            sh["weather"] = "none"
+        if st == "car" and sh["angle"] in ("top", "side_left", "side_right"):
+            sh["angle"] = "front"
         if st == "stage":
             sh["era"], sh["time"] = "now", "day"
         rows = []
@@ -302,6 +366,17 @@ def generate_story(cfg: dict, history: list) -> dict:
     dm = cfg.get("dm") or {}
     cta_rule = (f'tell people to comment "{dm.get("keyword")}" to get {dm.get("offer") or "a free demo"} (max 10 words)'
                 if dm.get("enabled") and dm.get("keyword") else f'"Follow {ctx["name"]} for more."')
+    prefer = {"vacation": ["beach", "cabin"], "road_trip": ["car", "market"], "kitchen_chaos": ["kitchen", "rooftop"],
+              "travel_delay": ["airport", "car"], "inside_the_dms": ["phone"], "holiday_rush": ["cabin", "market"],
+              "mission_control": ["space"], "gym_owner": ["gym"], "myth_bust": ["stage"]}.get(stype, [])
+    recent_sets = {x for p in plans[-2:] for x in (p.get("sets") or [])}
+    pool = [x for x in PLACES if x not in recent_sets and x not in prefer and x != "stage"] or [x for x in PLACES if x != "stage"]
+    rnd.shuffle(pool)
+    featured = (prefer + pool)[:3]
+    if rnd.random() < 0.25:
+        featured[-1] = rnd.choice(["shop", "office", "home", "warehouse", "park"])
+    ctx.update(featured=", ".join(f"{f} ({PLACE_INFO.get(f, 'town')})" for f in featured),
+               **{f"p_{k}": v for k, v in PLACE_INFO.items()})
     ctx.update(cta_rule=cta_rule, archetype_name=stype, archetype=ARCHETYPES[stype].format(name=ctx["name"]), business=biz,
                icons=", ".join(ICONS), colors="|".join(COLORS),
                avoid=json.dumps({"story_types": recent_types[-4:], "businesses": recent_biz, "names": recent_names}))
@@ -309,6 +384,9 @@ def generate_story(cfg: dict, history: list) -> dict:
     def check(o):
         _need(o, "topic", "shots", "caption", "hashtags")
         normalize(o, allowed, biz)
+        used = {x["set"] for x in o["shots"]}
+        if not used & set(featured):
+            raise ValueError(f"use the featured places {featured} as the main settings")
         hooks = [h for h in (o.get("hooks") or []) if isinstance(h, dict) and h.get("text")]
         if hooks:
             from .learning import choose_hook
