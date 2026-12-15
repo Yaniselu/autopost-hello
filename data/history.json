@@ -11989,5 +11989,57 @@
     "fb_id": "2054687018526929"
    }
   ]
+ },
+ {
+  "time": "2026-12-15T20:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-15T20:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/49609469988",
+  "topic": "Myths vs facts about AI chatbots for small business websites",
+  "pillar": "myths vs facts about AI chatbots for small businesses",
+  "hook": "Is website AI really too expensive for small businesses?",
+  "caption": "Many business owners hesitate to add AI to their website because of outdated myths.\n\nThey assume setting up an AI assistant requires expensive tech teams, takes months to build, or sends robotic replies that scare visitors away.\n\nModern website automation is completely different. Built on n8n, Velosyntech AI assistants answer questions in any language, capture lead details, and book demos 24/7.\n\nComment DEMO and we'll send you a free demo in DM.\n\nWhich myth stopped you from trying AI on your site?\n\n#aiautomation #n8n #leadgeneration #smallbusinessai #websiteai",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Think AI website assistants sound *robotic* and cost a fortune?",
+    "type": "myth"
+   },
+   {
+    "text": "3 common AI *myths* stopping business owners from growing.",
+    "type": "curiosity"
+   },
+   {
+    "text": "Is website AI *really* too expensive for small businesses?",
+    "type": "question"
+   }
+  ],
+  "style": "story",
+  "voice": "en-US-AvaMultilingualNeural",
+  "plan": {
+   "style": "story",
+   "theme": "light",
+   "palette": "tangerine",
+   "business": "cafe",
+   "story_type": "myth_bust",
+   "sets": [
+    "home",
+    "office",
+    "shop",
+    "stage"
+   ],
+   "names": [
+    "Nora",
+    "Ben",
+    "Leo"
+   ]
+  },
+  "ig_id": "17960103390324128",
+  "permalink": "https://www.instagram.com/reel/Dg-pf_0MVbC/",
+  "fb_id": "1183933144385252",
+  "fb_link": "https://www.facebook.com/reel/1183933144385252",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
