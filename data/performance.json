@@ -5143,5 +5143,26 @@
   "hour": "10:01",
   "time": "2026-12-15T10:01+02:00",
   "permalink": "https://www.instagram.com/reel/Dg9ky19h_Hm/"
+ },
+ "18172770946471205": {
+  "fetched": "2026-12-15T11:01:56.760759+00:00",
+  "metrics": {
+   "views": 189,
+   "reach": 115,
+   "likes": 1,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 1
+  },
+  "score": 132.18,
+  "type": "reel",
+  "style": "story",
+  "pillar": "losing customers because nobody replies fast enough",
+  "hook_type": "question",
+  "hook": "Ever wonder why your best leads walk away before you even say hello?",
+  "hour": "10:31",
+  "time": "2026-12-15T10:31+02:00",
+  "permalink": "https://www.instagram.com/reel/Dg9n-uiz7lY/"
  }
 }
