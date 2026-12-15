@@ -4,6 +4,11 @@ Postează singur, fără să-ți ții calculatorul pornit, pe **Instagram și pe
 - **12 stiluri video în rotație** (fiecare postare are alt stil): pixel art, chalkboard, glow sketch, PS2, comic,
   flat vector, minimal line, CGI motion, LEGO-style, explainer 3D + Cinematic 3D și Liquid Glass. Mai întâi se postează
   câte unul din fiecare, apoi mai des stilurile care merg (vizualizări, timp de vizionare, salvări, distribuiri).
+- **Fiecare video în alt loc și altă situație**: plajă, terasă pe acoperiș noaptea, bucătărie de restaurant, supermarket,
+  aeroport, în mașină, cabană la zăpadă, sală de sport, piață, stație spațială, „în interiorul telefonului”, plus strada cu
+  magazin/casă/birou/depozit/parc. Vreme (ploaie, zăpadă, frunze), unghiuri de cameră diferite, 17 tipuri de povești
+  (vacanță, road trip, haos în bucătărie, zbor întârziat, sezonul sărbătorilor, călătorie în timp etc.). Locurile folosite
+  recent nu se repetă.
 - **Maxim 2 postări pe zi** (13:00 și 19:00): o zi 2 reels, o zi 1 reel + 1 carusel. Reels scurte (15–25 s), hook mare pe ecran
   în prima secundă, limbaj simplu, 2 din 3 postări sunt valoare pură, finalul invită la comentariul „DEMO” (lead-uri).
 - **Trei stiluri în mix** (vechi) (setarea „Mix”): din 5 reels pe zi, 3 sunt **povești animate** (personaje 3D cartoon într-un orășel:
