@@ -12428,5 +12428,55 @@
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261215-221715-OHWQQnS56QVbH4mbwHVTdd3dNyxyCS.mp4",
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261215-221715-KeEC4rkmNjbo2bq0I4U0HBEHbukJKs.jpg"
   ]
+ },
+ {
+  "time": "2026-12-16T00:29+02:00",
+  "type": "reel",
+  "mode": "test",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/49663468675",
+  "topic": "simple things a small business can put on autopilot this week, no tech skills",
+  "pillar": "simple things a small business can put on autopilot this week, no tech skills",
+  "hook": "3 basic tasks to put on autopilot today",
+  "caption": "What happens when messages flood in at night?\nPut basic website questions on autopilot so you never lose a buyer after hours.\nComment DEMO and we'll send you a free demo in DM.\n\n#smallbusiness #businessautomation #customertech #leadgeneration #websiteai",
+  "hook_type": "number",
+  "hook_options": [
+   {
+    "text": "What happens when messages flood in at night?",
+    "type": "pain"
+   },
+   {
+    "text": "3 basic tasks to put on autopilot today",
+    "type": "number"
+   },
+   {
+    "text": "Stop answering the same website question by hand",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "lego",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "plan": {
+   "style": "lego",
+   "look": "lego",
+   "theme": "light",
+   "palette": "tangerine",
+   "business": "cafe",
+   "story_type": "inside_the_dms",
+   "sets": [
+    "beach",
+    "phone",
+    "space"
+   ],
+   "names": [
+    "Leo",
+    "Nina",
+    "Kai"
+   ]
+  },
+  "status": "test",
+  "previews": [
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261215-222915-MZQC9Zs5KyFSi3SpDqFfqaHfIbgwFy.mp4",
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261215-222915-uXcgdtPV0bmxki7bXupDKQrGsEozPF.jpg"
+  ]
  }
 ]
