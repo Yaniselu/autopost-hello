@@ -11831,5 +11831,56 @@
   "fb_link": "https://www.facebook.com/reel/1190749990224057",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-15T10:31+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-15T10:30:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/49498030159",
+  "topic": "losing customers because nobody replies fast enough",
+  "pillar": "losing customers because nobody replies fast enough",
+  "hook": "Ever wonder why your best leads walk away before you even say hello?",
+  "caption": "When potential clients reach out online, a delayed response often means they go straight to a competitor instead.\n\nAnswering inquiries hours later leaves money on the table every single week. Speed to lead is everything for modern service businesses.\n\nVelosyntech builds AI assistants that answer instantly 24/7, keeping your pipeline full without extra staff.\n\nComment DEMO and we'll send you a free demo in DM.\n\n#Velosyntech #BusinessAutomation #LeadGeneration #CustomerService #AIForBusiness",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Ever wonder why your best leads walk away before you even say hello?",
+    "type": "question"
+   },
+   {
+    "text": "Slow replies are quietly draining your monthly revenue.",
+    "type": "pain"
+   },
+   {
+    "text": "Most website visitors leave forever if you take hours to reply.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "story",
+  "voice": "en-US-BrianMultilingualNeural",
+  "plan": {
+   "style": "story",
+   "theme": "light",
+   "palette": "violet",
+   "business": "clinic",
+   "story_type": "flash_forward",
+   "sets": [
+    "home",
+    "office",
+    "shop",
+    "stage"
+   ],
+   "names": [
+    "Liam",
+    "Zara"
+   ]
+  },
+  "ig_id": "18172770946471205",
+  "permalink": "https://www.instagram.com/reel/Dg9n-uiz7lY/",
+  "fb_id": "1160246819745291",
+  "fb_link": "https://www.facebook.com/reel/1160246819745291",
+  "status": "posted",
+  "repost": "ok"
  }
 ]

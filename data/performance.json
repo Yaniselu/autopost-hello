@@ -5122,5 +5122,26 @@
   "hour": "08:01",
   "time": "2026-12-15T08:01+02:00",
   "permalink": "https://www.instagram.com/reel/Dg9W2yqBsAA/"
+ },
+ "18097083473198806": {
+  "fetched": "2026-12-15T08:31:25.678975+00:00",
+  "metrics": {
+   "views": 20,
+   "reach": 0,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 0
+  },
+  "score": 76.11,
+  "type": "reel",
+  "style": "cinematic",
+  "pillar": "customer support questions an AI can handle for you",
+  "hook_type": "number",
+  "hook": "3 questions *waste* your day",
+  "hour": "10:01",
+  "time": "2026-12-15T10:01+02:00",
+  "permalink": "https://www.instagram.com/reel/Dg9ky19h_Hm/"
  }
 }
