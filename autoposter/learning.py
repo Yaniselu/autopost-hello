@@ -29,13 +29,13 @@ def _load(path, default):
 
 
 def score(m: dict) -> float:
-    """One number per post: reach matters, saves/shares (what the algorithm loves) matter most."""
+    """One number per post: reach matters; watch time, saves and shares (what the algorithm loves) matter most."""
     views = m.get("views") or m.get("reach") or 0
     return (math.log1p(views) * 25 + 6 * (m.get("shares") or 0) + 5 * (m.get("saved") or 0)
-            + 3 * (m.get("comments") or 0) + 1 * (m.get("likes") or 0))
+            + 3 * (m.get("comments") or 0) + 1 * (m.get("likes") or 0) + 4 * min(30.0, m.get("avg_watch_s") or 0))
 
 
-def _fetch_metrics(cfg, media_id: str, token: str) -> dict:
+def _fetch_metrics(cfg, media_id: str, token: str, kind: str = "") -> dict:
     base = f"https://graph.facebook.com/{cfg['instagram']['graph_version']}"
     out = {}
     r = requests.get(f"{base}/{media_id}/insights", params={"metric": ",".join(METRICS), "access_token": token}, timeout=30)
@@ -50,6 +50,15 @@ def _fetch_metrics(cfg, media_id: str, token: str) -> dict:
         if "error" in b or "like_count" not in b:
             raise RuntimeError(str(b.get("error", b))[:200])
         out = {"likes": b.get("like_count", 0), "comments": b.get("comments_count", 0), "_basic": True}
+    if kind == "reel":  # how long people watch (retention) - separate call, reels only
+        try:
+            r = requests.get(f"{base}/{media_id}/insights", params={"metric": "ig_reels_avg_watch_time", "access_token": token}, timeout=30)
+            for row in (r.json().get("data") or []):
+                v = (row.get("values") or [{}])[0].get("value") if row.get("values") else row.get("total_value", {}).get("value")
+                if v is not None:
+                    out["avg_watch_s"] = round(float(v) / 1000, 2)
+        except (requests.RequestException, ValueError, TypeError):
+            pass
     return out
 
 
@@ -74,12 +83,12 @@ def update_performance(cfg: dict, history: list, max_age_hours: float = 12) -> d
         if old and (age_days > 14 or (now - dt.datetime.fromisoformat(old["fetched"])).total_seconds() < max_age_hours * 3600):
             continue
         try:
-            m = _fetch_metrics(cfg, mid, token)
+            m = _fetch_metrics(cfg, mid, token, h.get("type", "reel"))
         except Exception as e:  # noqa: BLE001
             print(f"[learning] {mid}: {redact(e)}")
             continue
         perf[mid] = {"fetched": now.isoformat(), "metrics": m, "score": round(score(m), 2),
-                     "type": h.get("type", "reel"), "style": h.get("style"), "pillar": h.get("pillar"),
+                     "type": h.get("type", "reel"), "style": (h.get("plan") or {}).get("look") or h.get("style"), "pillar": h.get("pillar"),
                      "hook_type": h.get("hook_type"), "hook": h.get("hook"), "hour": posted.strftime("%H:%M"),
                      "time": h["time"], "permalink": h.get("permalink")}
         n += 1

@@ -95,8 +95,104 @@ def make_repost_light(src: Image.Image, kind: str, cfg: dict, out: Path, accent,
     return out
 
 
-def make_repost_story(source: Path, kind: str, cfg: dict, out: Path, accent=(120, 240, 255), accent2=(190, 140, 255)) -> Path:
+def make_repost_premium(src: Image.Image, kind: str, cfg: dict, out: Path, accent, hook: str = "") -> Path:
+    """Story that announces a new post: the post's own frame blurred as a cinematic background, a realistic
+    phone showing the post with a play button, the hook in big type (a reason to tap) and a 'tap' sticker."""
+    import numpy as np
+    from .light import INK, rounded, shadow, text
+    accent = tuple(int(c) for c in accent)
+    # background: blurred, darkened copy of the post + accent glow + grain
+    bg = _cover(src, W, H).resize((W // 8, H // 8), Image.BILINEAR).filter(ImageFilter.GaussianBlur(3)).resize((W, H), Image.BICUBIC)
+    arr = np.asarray(bg, np.float32) * 0.42
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    glow = np.exp(-(((xx - W / 2) / 520) ** 2 + ((yy - 1050) / 700) ** 2))[..., None]
+    arr = arr + glow * np.array(accent, np.float32) * 0.45
+    grad = np.clip((yy - 1300) / 620, 0, 1)[..., None]
+    arr = arr * (1 - 0.55 * grad)
+    arr += np.random.default_rng(3).normal(0, 4, (H, W, 1))
+    canvas = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)).convert("RGBA")
+    d = ImageDraw.Draw(canvas)
+    # phone with the post
+    pw, ph = 572, 1060
+    px, py = (W - pw) // 2, 560
+    sh, sm = shadow(pw, ph, 92, 60, 150)
+    canvas.alpha_composite(sh, (px - sm + 12, py - sm + 40))
+    body = rounded(pw, ph, 92, (14, 14, 17, 255))
+    bd = ImageDraw.Draw(body)
+    bd.rounded_rectangle((2, 2, pw - 3, ph - 3), radius=90, outline=(90, 92, 100, 255), width=3)
+    inner = _cover(src, pw - 36, ph - 36).convert("RGBA")
+    mask = rounded(pw - 36, ph - 36, 76, (255, 255, 255, 255)).getchannel("A")
+    body.paste(inner, (18, 18), mask)
+    shine = Image.new("RGBA", (pw, ph), (0, 0, 0, 0))
+    ImageDraw.Draw(shine).polygon([(0, 0), (pw * 0.55, 0), (0, ph * 0.42)], fill=(255, 255, 255, 26))
+    shine.putalpha(Image.fromarray(np.minimum(np.asarray(shine.getchannel("A")), np.asarray(body.getchannel("A")))))
+    body.alpha_composite(shine)
+    bd.rounded_rectangle((pw // 2 - 78, 36, pw // 2 + 78, 82), radius=23, fill=(8, 8, 10, 255))  # island
+    if kind == "reel":  # play button + progress bar
+        cx, cy = pw // 2, ph // 2 + 40
+        bd.ellipse((cx - 70, cy - 70, cx + 70, cy + 70), fill=(255, 255, 255, 210))
+        bd.polygon([(cx - 22, cy - 34), (cx - 22, cy + 34), (cx + 36, cy)], fill=INK + (255,))
+        bd.rounded_rectangle((44, ph - 60, pw - 44, ph - 52), radius=4, fill=(255, 255, 255, 90))
+        bd.rounded_rectangle((44, ph - 60, 44 + (pw - 88) // 3, ph - 52), radius=4, fill=(255, 255, 255, 255))
+    canvas.alpha_composite(body, (px, py))
+    for yb, hb in ((py + 230, 70), (py + 330, 110)):  # side buttons
+        d.rounded_rectangle((px - 6, yb, px + 2, yb + hb), radius=3, fill=(40, 40, 46, 255))
+    d.rounded_rectangle((px + pw - 2, py + 280, px + pw + 6, py + 400), radius=3, fill=(40, 40, 46, 255))
+    # "NEW REEL" sticker
+    lab = "NEW REEL" if kind == "reel" else "NEW POST"
+    lt = text(lab, ImageFont.truetype(str(FONT_BOLD), 46), INK + (255,))
+    pill = rounded(lt.width + 120, 96, 48, (255, 255, 255, 255))
+    pd = ImageDraw.Draw(pill)
+    pd.ellipse((30, 30, 66, 66), fill=accent + (255,))
+    pill.alpha_composite(lt, (84, (96 - lt.height) // 2))
+    pill = pill.rotate(-4, resample=Image.BICUBIC, expand=True)
+    canvas.alpha_composite(pill, ((W - pill.width) // 2, 150))
+    # hook, big
+    hook = " ".join(str(hook or "").replace("*", "").split())
+    if hook:
+        size = 74
+        while True:
+            hf = ImageFont.truetype(str(FONT_BOLD), size)
+            words, lines, cur = hook.split(), [], ""
+            for w in words:
+                nxt = (cur + " " + w).strip()
+                if hf.getlength(nxt) > W - 160 and cur:
+                    lines.append(cur)
+                    cur = w
+                else:
+                    cur = nxt
+            lines.append(cur)
+            if len(lines) <= 3 or size <= 48:
+                break
+            size -= 6
+        y0 = 290
+        for i, ln in enumerate(lines[:3]):
+            t_ = text(ln, hf, (255, 255, 255, 255))
+            s_ = Image.new("RGBA", t_.size, (0, 0, 0, 0))
+            s_.putalpha(t_.getchannel("A").point(lambda a: int(a * 0.5)))
+            canvas.alpha_composite(s_.filter(ImageFilter.GaussianBlur(8)), ((W - t_.width) // 2, y0 + i * int(size * 1.15) + 6))
+            canvas.alpha_composite(t_, ((W - t_.width) // 2, y0 + i * int(size * 1.15)))
+    # tap sticker + handle
+    tf = ImageFont.truetype(str(FONT_BOLD), 42)
+    tt = text("Tap to watch" if kind == "reel" else "Tap to see it", tf, (255, 255, 255, 255))
+    tp = rounded(tt.width + 150, 96, 48, accent + (255,))
+    hand = Image.new("RGBA", (70, 70), (0, 0, 0, 0))
+    hd = ImageDraw.Draw(hand)
+    hd.rounded_rectangle((26, 6, 42, 44), radius=8, fill=(255, 255, 255, 255))
+    hd.rounded_rectangle((14, 30, 58, 66), radius=14, fill=(255, 255, 255, 255))
+    tp.alpha_composite(hand, (36, 14))
+    tp.alpha_composite(tt, (116, (96 - tt.height) // 2))
+    canvas.alpha_composite(tp, ((W - tp.width) // 2, py + ph + 34))
+    ht = text(cfg["brand"]["handle"], ImageFont.truetype(str(FONT_MED), 36), (255, 255, 255, 200))
+    canvas.alpha_composite(ht, ((W - ht.width) // 2, H - 80))
+    canvas.convert("RGB").save(out, quality=94)
+    return out
+
+
+def make_repost_story(source: Path, kind: str, cfg: dict, out: Path, accent=(120, 240, 255), accent2=(190, 140, 255),
+                      hook: str = "") -> Path:
     src = Image.open(source).convert("RGB")
+    return make_repost_premium(src, kind, cfg, out, accent, hook)
     if cfg.get("video", {}).get("theme", "light") == "light":
         return make_repost_light(src, kind, cfg, out, accent, accent2)
     bg = _cover(src, W, H).resize((W // 6, H // 6)).filter(ImageFilter.GaussianBlur(6)).resize((W, H), Image.BICUBIC)

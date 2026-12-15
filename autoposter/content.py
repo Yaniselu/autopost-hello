@@ -22,14 +22,20 @@ studies, clients or quotes; use clearly illustrative wording ("e.g.", "up to", "
 STYLE GUIDE learned from this account's own reels and carousels (follow it, it is what works for them):
 {guide}
 
-Make it crystal clear for EVERYONE, not only tech people: simple everyday words, no jargon
-(if a tool name is needed, say what it does), one idea per line, a concrete benefit the viewer feels
-(time, money, customers, stress). High impact: bold contrast, curiosity, a real "aha".
+GROWTH RULES (this account lost followers by posting too much, too long and always the same sales pitch):
+- Talk like a friend to a busy small business owner. Words a 12-year-old understands. No jargon: never say
+  LLM, workflow, n8n, API, integration, pipeline, leverage, seamless, solution, optimize.
+- ONE simple idea per post. A concrete everyday moment people recognise (a message at 11 pm, a queue, a missed call).
+- Give value first: the viewer must get something useful or fun even if they never buy. {value_rule}
+- Hooks: max 8 words, concrete and visual, a curiosity gap or a relatable pain. Good: "POV: a customer texts you at 11 PM",
+  "Your website is losing you money here", "Stop replying to this message by hand". Bad: long abstract sentences.
+- Short is better: people decide in 1-2 seconds and most leave after 10. Cut every word you can.
+- Vary the topics: never the same pain twice in a row (not always languages, not always "midnight messages").
 
 WHAT PERFORMED BEST on this account so far (measured views/saves/shares - lean into it):
 {learned}
 {dm_rule}
-Do not repeat or closely resemble these recent topics (ours and already on the account):
+Do NOT repeat or closely resemble these recent topics (ours and already on the account):
 {recent}
 """
 
@@ -47,9 +53,9 @@ On-screen text rules (short, punchy; wrap 1-2 key words in *asterisks* to highli
 - app_name: 1-2 word generic tool name shown on the laptop screen (not a real brand).
 - cta: max 7 words (e.g. "{cta}").
 - voiceover: what a friendly, confident English narrator SAYS over the video (spoken style, simple words,
-  contractions, no hashtags/emojis): {{"problem": max 22 words, "steps": [3 lines, max 14 words each,
-  e.g. "First, ..."], "result": max 16 words, "cta": max 10 words}}.
-Caption: 3-5 short paragraphs, first line is a hook, add value beyond the video, end with a question.
+  contractions, no hashtags/emojis): {{"problem": max 14 words, "steps": [3 lines, max 9 words each,
+  e.g. "First, ..."], "result": max 10 words, "cta": max 8 words}}.
+Caption: 2-3 very short lines: a hook line, one useful takeaway, a question that invites comments.
 Max 2 emojis. hashtags: exactly {hashtags_count} relevant hashtags.
 Return ONLY JSON: {{"topic","hooks","best_hook","problem":{{"text","alerts"}},"solution":{{"steps"}},"result","app_name","cta","voiceover","caption","hashtags"}}
 """
@@ -58,9 +64,10 @@ CAROUSEL = BRAND + """
 Create ONE Instagram carousel (swipeable slides) about: "{pillar}".
 - title: max 7 words, the cover headline (wrap 1-2 words in *asterisks* to highlight).
 - subtitle: max 10 words.
-- slides: exactly 5 items {{"title": max 6 words, "body": max 26 words}} - one concrete, actionable idea each.
+- slides: exactly 5 items {{"title": max 5 words, "body": max 16 words}} - one concrete, actionable idea each,
+  simple enough to understand in 3 seconds; the content should be worth SAVING (a checklist, steps, before/after).
 - cta: max 7 words.
-Caption: 2-4 short paragraphs ending with a question. Max 2 emojis. hashtags: exactly {hashtags_count}.
+Caption: 2-3 short lines ending with "Save this for later" and a question. Max 2 emojis. hashtags: exactly {hashtags_count}.
 Return ONLY JSON: {{"topic","title","subtitle","slides","cta","caption","hashtags"}}
 """
 
@@ -101,7 +108,12 @@ def _ctx(cfg: dict, history: list, kind: str) -> dict:
     recent += acc.get("ig_recent", [])[:15]
     guide = acc.get("guide") or {}
     b = cfg["brand"]
+    posted = len([h for h in history if h.get("status") == "posted"])
+    value_rule = ("This post MAY show how " + b["name"] + " solves it, naturally, as part of the story."
+                  if posted % 3 == 0 else
+                  "This post is PURE VALUE: teach a tip anyone can use today, no product pitch; the brand appears only at the very end.")
     return {
+        "value_rule": value_rule,
         "learned": prompt_notes(), "dm_rule": dm_rule,
         "bio": acc.get("bio") or "(not available)",
         "guide": json.dumps(guide, ensure_ascii=False)[:2500] if guide else "(no posts analysed yet - use the brand info)",

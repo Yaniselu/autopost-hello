@@ -47,40 +47,50 @@ def _reel_as_slides(post: dict) -> dict:
     return p
 
 
-STYLES = ["story", "cinematic", "liquid_glass"]
-# how many of every 5 reels are animated stories (setting video.story_share)
-CYCLES = {"all": ["story"] * 5,
-          "most": ["story", "cinematic", "story", "liquid_glass", "story"],
-          "some": ["cinematic", "story", "liquid_glass", "story", "cinematic"],
-          "none": ["cinematic", "liquid_glass"]}
+from .looks import STORY_LOOKS  # noqa: E402
+
+ALL_STYLES = STORY_LOOKS + ["cinematic", "liquid_glass"]   # 10 story looks + the original two
+
+
+def _style_of(h: dict) -> str | None:
+    st = (h.get("plan") or {}).get("look") or h.get("style")
+    return "explainer_3d" if st == "story" else st
 
 
 def pick_style(cfg: dict, history: list) -> str:
-    """'rotate' mixes the looks through the day (by default 3 of 5 reels are animated stories, the others
-    alternate cinematic 3D and liquid glass). Manual 'post now' runs use a story. A style that clearly
-    wins on results gets more slots."""
-    style = cfg["video"].get("style", "cinematic")
+    """'rotate': every enabled style gets posted once first (never-used styles go first), then the
+    rotation favours what performs best (measured) while still cycling the least recently used ones."""
+    if cfg.get("_force_style") in ALL_STYLES:
+        return cfg["_force_style"]
+    style = cfg["video"].get("style", "rotate")
     if style != "rotate":
-        return style
-    cycle = CYCLES.get(cfg["video"].get("story_share", "most"), CYCLES["most"])
-    slot, times = cfg.get("_slot") or "", sorted(cfg["schedule"].get("times") or [])
-    hhmm = slot.split("T")[1][:5] if "T" in slot else ""
-    if not hhmm:
-        return "story" if "story" in cycle else cycle[0]
-    from .learning import style_bias
-    winner = style_bias()
-    idx = times.index(hhmm) if hhmm in times else 0
-    if winner in STYLES and winner in cycle and winner != "story" and "story" in cycle:
-        return winner if idx % 3 != 2 else "story"
-    return cycle[idx % len(cycle)]
+        return "explainer_3d" if style == "story" else style
+    enabled = [s for s in (cfg["video"].get("styles") or ALL_STYLES) if s in ALL_STYLES] or ALL_STYLES
+    reels = [h for h in history if h.get("type", "reel") == "reel" and h.get("status") in ("posted", "test")]
+    last = {}
+    for i, h in enumerate(reels):
+        st = _style_of(h)
+        if st:
+            last[st] = i
+    never = [s for s in enabled if s not in last]
+    if never:
+        return never[0]
+    recent = [_style_of(h) for h in reels[-2:]]
+    import random as _r
+    from .learning import insights
+    by = insights().get("by_style", {})
+    scored = sorted(((v["avg"], k) for k, v in by.items() if k in enabled and v.get("n", 0) >= 2 and k not in recent), reverse=True)
+    if len(scored) >= 3 and _r.random() < 0.5:
+        return _r.choice([k for _, k in scored[:3]])
+    return min((s for s in enabled if s not in recent), key=lambda s: last.get(s, -1), default=enabled[0])
 
 
 def render_reel(post: dict, cfg: dict, out: Path, work: Path, seed: int, previous_plan: dict | None = None,
                 style: str | None = None, vo: dict | None = None) -> Path:
     style = style or cfg["video"].get("style", "cinematic")
-    if style == "story":
+    if style == "story" or style in STORY_LOOKS:
         from .story import render_story_reel
-        return render_story_reel(post, cfg, out, work, seed, vo)
+        return render_story_reel(post, cfg, out, work, seed, vo, "explainer_3d" if style == "story" else style)
     if style == "liquid_glass":
         from .liquid import render_liquid_reel
         return render_liquid_reel(post, cfg, out, work, seed, vo)
@@ -107,7 +117,7 @@ def _upload_previews(paths: list[Path]) -> list[str]:
     return urls
 
 
-def _repost(kind: str, source: Path, cfg: dict, work: Path, publish: bool, palette: str | None = None) -> dict:
+def _repost(kind: str, source: Path, cfg: dict, work: Path, publish: bool, palette: str | None = None, hook: str = "") -> dict:
     """Story announcing the new reel/carousel (on Instagram + Facebook). Never fails the main post."""
     if not cfg.get("repost_to_story", True):
         return {}
@@ -122,7 +132,7 @@ def _repost(kind: str, source: Path, cfg: dict, work: Path, publish: bool, palet
         else:
             p = PALETTES.get(palette or "", PALETTES["aurora"])
         src = frame_from_video(source, work / "repost-src.jpg") if source.suffix == ".mp4" else source
-        img = make_repost_story(src, kind, cfg, OUTPUT / f"repost-{source.stem}.jpg", tuple(p["accent"]), tuple(p["accent2"]))
+        img = make_repost_story(src, kind, cfg, OUTPUT / f"repost-{source.stem}.jpg", tuple(p["accent"]), tuple(p["accent2"]), hook)
         if not publish:
             return {"repost_preview": img}
         url = pub.blob_upload(img, "media")
@@ -163,7 +173,7 @@ def run_job(cfg: dict, kind: str, mode: str) -> dict:
         if kind == "reel":
             style = pick_style(cfg, history)
             print(f"[reel] style: {style}")
-            if style == "story":
+            if style == "story" or style in STORY_LOOKS:
                 from .story import generate_story, make_story_voice
                 post = generate_story(cfg, history)
             else:
@@ -172,7 +182,7 @@ def run_job(cfg: dict, kind: str, mode: str) -> dict:
             entry.update(topic=post["topic"], pillar=post.get("pillar"), hook=post["hook"], caption=caption,
                          hook_type=post.get("hook_type"), hook_options=post.get("hook_options"), style=style)
             prev = next((h.get("plan") for h in reversed(history) if h.get("plan") and h["plan"].get("hook")), None)
-            if style == "story":
+            if style == "story" or style in STORY_LOOKS:
                 vo = make_story_voice(post, cfg, seed, work, history)
             else:
                 from .voice import make_voiceover
@@ -184,12 +194,12 @@ def run_job(cfg: dict, kind: str, mode: str) -> dict:
                 entry["plan"] = post["_plan"]
             pal = (post.get("_plan") or {}).get("palette")
             if mode == "test":
-                rp = _repost("reel", video, cfg, work, False, pal).get("repost_preview")
+                rp = _repost("reel", video, cfg, work, False, pal, post.get("hook", "")).get("repost_preview")
                 entry.update(status="test", previews=_upload_previews([video] + ([rp] if rp else [])))
             else:
                 entry.update(pub.both(lambda: pub.ig_reel(video, caption, cfg), lambda: pub.fb_reel(video, caption, cfg), cfg))
                 entry["status"] = "posted"
-                entry.update(_repost("reel", video, cfg, work, True, pal))
+                entry.update(_repost("reel", video, cfg, work, True, pal, post.get("hook", "")))
 
         elif kind == "carousel":
             from .stills import render_carousel
@@ -200,7 +210,7 @@ def run_job(cfg: dict, kind: str, mode: str) -> dict:
             for i, im in enumerate(images):
                 shutil.copy(im, OUTPUT / f"carousel-{stamp}-{i:02d}.jpg")
             if mode == "test":
-                rp = _repost("carousel", images[0], cfg, work, False).get("repost_preview")
+                rp = _repost("carousel", images[0], cfg, work, False, None, post.get("title", "")).get("repost_preview")
                 entry.update(status="test", previews=_upload_previews(images + ([rp] if rp else [])))
             else:
                 urls = [pub.blob_upload(p, "media") for p in images]
@@ -210,7 +220,7 @@ def run_job(cfg: dict, kind: str, mode: str) -> dict:
                 finally:
                     pub.blob_delete(urls)
                 entry["status"] = "posted"
-                entry.update(_repost("carousel", images[0], cfg, work, True))
+                entry.update(_repost("carousel", images[0], cfg, work, True, None, post.get("title", "")))
 
         elif kind == "story":
             from .stills import render_stories
@@ -394,6 +404,7 @@ def main():
     p.add_argument("--kind", default="reel", choices=["reel", "carousel", "story", "comments"])
     p.add_argument("--mode", default="test", choices=["test", "now", "scheduled"])
     p.add_argument("--slot", default="")
+    p.add_argument("--style", default="", help="force one video style for this run (manual tests)")
     sub.add_parser("demo")
     sub.add_parser("start")
     sub.add_parser("setup")
@@ -401,6 +412,8 @@ def main():
     cfg = load_config()
     try:
         if args.cmd == "cloud":
+            if args.style in ALL_STYLES and args.mode != "scheduled":
+                cfg["_force_style"] = args.style
             run_cloud(cfg, args.kind, args.mode, args.slot)
         elif args.cmd == "demo":
             OUTPUT.mkdir(exist_ok=True)

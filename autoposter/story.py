@@ -84,9 +84,10 @@ ARCHETYPES = {
 
 # ====================================================================== script (LLM)
 STORY = """
-Write ONE short animated FILM for an Instagram Reel (cartoon characters in a little 3D town) about: "{pillar}".
-It must feel like a real mini-movie people watch to the end: a clear character, a situation that escalates,
-a turning point, a payoff. {name} is the turning point, shown naturally (not an ad read).
+Write ONE very short animated FILM for an Instagram Reel (cartoon characters in a little town) about: "{pillar}".
+15-25 seconds in total. It must feel like a tiny movie people watch to the end and want to rewatch or share:
+a relatable character, a situation that escalates fast, a turning point, a satisfying payoff.
+The turning point is a simple, useful idea (that {name} can also do for them) - shown, not sold.
 
 STORY TYPE for this reel (follow it): {archetype_name} - {archetype}
 Do NOT reuse these recent story types/places/names: {avoid}
@@ -121,18 +122,19 @@ THE TOWN (what the animation can show - use ONLY these words):
 RULES:
 - cast: 2-4 characters {{"id":"lowercase name","name":"Name","role":"who they are","look":{{"shirt": one of {colors},
   "hair": short|curly|bun|long|bald, "skin": 0-5, "extra": none|glasses|tie|apron|cap, "beard": true|false}}}}. Fresh names every time.
-- shots: 7 to 10. Use at least 3 DIFFERENT sets. Each shot: {{"set","era","time","camera","transition","focus": a cast id,
-  "line": what the narrator says (max 13 words, spoken English, wrap 1-2 key words in *asterisks*), "icon","mood",
+- shots: 5 to 7 (short!). Use at least 2-3 DIFFERENT sets. Each shot: {{"set","era","time","camera","transition","focus": a cast id,
+  "line": what the narrator says (max 9 words, simple spoken English, wrap 1-2 key words in *asterisks*), "icon","mood",
   "cast":[{{"who","at" (or "from"/"to" on street),"do","emo","say"?,"think"?,"icon"?,"to"?}}],"crowd"?,"props"?,"ui"?}}
-- The FIRST line is the hook (curiosity, a bold statement or a question). The LAST shot is the call to action
-  (e.g. "Want this for your business? Follow {name}.") - put the hero happy there.
+- The FIRST line is the hook: max 8 words, it is shown big on screen - curiosity gap or a pain everyone recognises,
+  starting in the middle of the action (no intro, no "In today's video"). The LAST shot is the call to action:
+  {cta_rule} - put the hero happy there.
 - Show, don't tell: speech bubbles, emotions, props and UI carry the story; narration is short.
 - Accurate and honest: no fake statistics, no real company names; numbers are clearly illustrative.
 
-Also: hooks: 3 alternative FIRST lines {{"text": max 12 words, "type": question|bold_claim|number|pain|curiosity|myth,
+Also: hooks: 3 alternative FIRST lines {{"text": max 8 words, "type": question|bold_claim|number|pain|curiosity|myth,
 "spoken": same line said naturally}}; "best_hook": 0-2. business_name (max 14 chars, must clearly be a {business}), services (3 ["name","$price"]),
-office_name and warehouse_name (max 12 chars, invented). cta: max 7 words. Caption: 3-5 short paragraphs with the lesson,
-end with a question, max 2 emojis. hashtags: exactly {hashtags_count}.
+office_name and warehouse_name (max 12 chars, invented). cta: max 7 words. Caption: 2-3 very short lines: the hook, the one lesson, a question that invites comments.
+Max 2 emojis. hashtags: exactly {hashtags_count}.
 Return ONLY JSON: {{"topic","story_type","business","business_name","services","office_name","warehouse_name","cast","shots",
 "hooks","best_hook","cta","caption","hashtags"}}
 """
@@ -180,7 +182,7 @@ def normalize(o: dict, allowed_biz: list, suggest_biz: str) -> dict:
     names = {alnum(c["name"]): c["id"] for c in cast}
     # shots
     shots = []
-    for s in (o.get("shots") or [])[:11]:
+    for s in (o.get("shots") or [])[:8]:
         if not isinstance(s, dict) or not _short(s.get("line"), 200):
             continue
         st = _pick(s.get("set"), list(SLOTS), "shop")
@@ -243,10 +245,10 @@ def normalize(o: dict, allowed_biz: list, suggest_biz: str) -> dict:
         sh["props"] = props[:3]
         sh["ui"] = _ui(s.get("ui"))
         shots.append(sh)
-    if len(shots) < 6:
-        raise ValueError(f"story has only {len(shots)} usable shots, need 7-10")
-    if len({s["set"] for s in shots}) < 3:
-        raise ValueError("story must use at least 3 different sets (places)")
+    if len(shots) < 4:
+        raise ValueError(f"story has only {len(shots)} usable shots, need 5-7")
+    if len({s["set"] for s in shots}) < 2:
+        raise ValueError("story must use at least 2 different sets (places)")
     shots[-1]["ui"] = {"type": "endcard"}
     shots[-1]["mood"] = "good"
     o["cast"], o["shots"] = cast, shots
@@ -289,7 +291,7 @@ def generate_story(cfg: dict, history: list) -> dict:
     from .llm import generate
     ctx = _ctx(cfg, history, "reel")
     allowed = [b for b in ((cfg.get("story") or {}).get("businesses") or BUSINESSES) if b in BUSINESSES] or BUSINESSES
-    plans = [h.get("plan") or {} for h in history if (h.get("plan") or {}).get("style") == "story"][-6:]
+    plans = [h.get("plan") or {} for h in history if (h.get("plan") or {}).get("story_type")][-6:]
     recent_types = [p.get("story_type") for p in plans if p.get("story_type")]
     recent_biz = [p.get("business") for p in plans if p.get("business")][-4:]
     recent_names = [n for p in plans for n in (p.get("names") or [])][-12:]
@@ -297,7 +299,10 @@ def generate_story(cfg: dict, history: list) -> dict:
     types = [t for t in ARCHETYPES if t not in recent_types[-4:]] or list(ARCHETYPES)
     stype = rnd.choice(types)
     biz = rnd.choice([b for b in allowed if b not in recent_biz] or allowed)
-    ctx.update(archetype_name=stype, archetype=ARCHETYPES[stype].format(name=ctx["name"]), business=biz,
+    dm = cfg.get("dm") or {}
+    cta_rule = (f'tell people to comment "{dm.get("keyword")}" to get {dm.get("offer") or "a free demo"} (max 10 words)'
+                if dm.get("enabled") and dm.get("keyword") else f'"Follow {ctx["name"]} for more."')
+    ctx.update(cta_rule=cta_rule, archetype_name=stype, archetype=ARCHETYPES[stype].format(name=ctx["name"]), business=biz,
                icons=", ".join(ICONS), colors="|".join(COLORS),
                avoid=json.dumps({"story_types": recent_types[-4:], "businesses": recent_biz, "names": recent_names}))
 
@@ -357,7 +362,7 @@ def make_story_voice(post: dict, cfg: dict, seed: int, work: Path, history: list
 
 
 LEAD = 0.12
-UI_MIN = {"chat": 5.2, "compare": 4.6, "checklist": 4.2, "timer": 3.6, "stat": 3.6, "notifications": 3.4, "title": 3.0, "endcard": 3.8}
+UI_MIN = {"chat": 4.4, "compare": 3.8, "checklist": 3.6, "timer": 3.2, "stat": 3.2, "notifications": 3.0, "title": 2.6, "endcard": 3.6}
 
 
 def build_timeline(post: dict, vo: dict | None) -> dict:
@@ -365,8 +370,8 @@ def build_timeline(post: dict, vo: dict | None) -> dict:
     for i, s in enumerate(post["shots"]):
         lead = LEAD + (0.9 if s["ui"]["type"] == "title" else 0) + (0.25 if s["transition"] == "time_travel" else 0)
         need = lead + vo["clips"][i]["dur"] + 0.3 if vo else lead + 0.5 + len(_clean(s["line"]).split()) * 0.36
-        walk = 2.6 if any(r.get("do") in ("walk_in", "walk_out", "storm_out", "walk_to") for r in s["cast"]) or s["set"] == "street" else 0
-        d = round(max(2.4, UI_MIN.get(s["ui"]["type"], 0), walk, need), 2)
+        walk = 2.4 if any(r.get("do") in ("walk_in", "walk_out", "storm_out", "walk_to") for r in s["cast"]) or s["set"] == "street" else 0
+        d = round(max(2.0, UI_MIN.get(s["ui"]["type"], 0), walk, need), 2)
         shot = {k: v for k, v in s.items() if k != "line"}
         shot.update(start=round(t, 3), dur=d, lead=lead)
         shots.append(shot)
@@ -519,6 +524,15 @@ class StoryOverlay:
     def __init__(self, post, cfg, tl, pal, fps, words, first_frame=None):
         self.post, self.tl, self.fps, self.words, self.first = post, tl, fps, words, first_frame
         self.accent = tuple(pal["_rgb"]["accent"])
+        from .looks import Look, skin
+        self.look_name = (post.get("_plan") or {}).get("look") or "explainer_3d"
+        self.skin = skin(self.look_name, self.accent)
+        self.ink = tuple(self.skin["ink"][:3])
+        self.look = Look(self.look_name, 3, self.accent)
+        self._fonts = {}
+        dm = cfg.get("dm") or {}
+        self.comment_kw = dm.get("keyword") if dm.get("enabled") and dm.get("keyword") else None
+        self.offer = dm.get("offer") or "a free demo"
         self.red, self.green = (226, 72, 60), (24, 168, 112)
         acc = (cfg.get("_account") or {}).get("assets") or {}
         from .account import local_logo, logo_png
@@ -527,6 +541,7 @@ class StoryOverlay:
         self.brand = cfg["brand"]["name"]
         self.handle = "@" + acc["username"] if acc.get("username") else cfg["brand"]["handle"]
         self._cap, self._cache = {}, {}
+        self.hook_until = min(2.6, tl["shots"][0]["dur"] - 0.15)
         # sepia + grain for the past
         g = np.random.default_rng(7).normal(0, 9, (H // 2, W // 2)).astype(np.float32)
         self.grain = np.asarray(Image.fromarray(np.clip(g + 128, 0, 255).astype(np.uint8)).resize((W, H)), np.float32) - 128
@@ -539,15 +554,117 @@ class StoryOverlay:
         self.slot = 84 if n <= 8 else 70
         self.gap = 14 if n <= 8 else 8
         self.bar_w = n * self.slot + (n - 1) * self.gap + 44
-        self.bar, self.bar_m = card(self.bar_w, self.slot + 28, (self.slot + 28) // 2, fill=(255, 255, 255, 232))
+        self.bar, self.bar_m = self._card(self.bar_w, self.slot + 28, (self.slot + 28) // 2)
         self.icons = []
         for i, s in self.slots:
             col = self.red if s["mood"] == "bad" else (self.green if s["mood"] == "good" else INK)
-            disc = rounded(self.slot, self.slot, self.slot // 2, col + (255,))
+            disc = self._rnd(self.slot, self.slot, self.slot // 2, col + (255,))
             disc.alpha_composite(_icon(s["icon"], int(self.slot * 0.62), WHITE), (int(self.slot * 0.19), int(self.slot * 0.19)))
             self.icons.append(disc)
-        self.cap_font = _font(FONT_BOLD, 128)
+        self.cap_font = self._f("bold", self.skin["cap"]["size"])
         self._endcard_build()
+
+    # ---------------------------------------------------------------- skin-aware drawing
+    def _f(self, kind, size):
+        key = (kind, size)
+        if key not in self._fonts:
+            self._fonts[key] = ImageFont.truetype(str(self.skin[kind]), max(8, int(size * self.skin["fscale"])))
+        return self._fonts[key]
+
+    def _rnd(self, w, h, r, fill):
+        return rounded(w, h, max(0, int(r * self.skin["radius"])), fill)
+
+    def _card(self, w, h, r, fill=None):
+        S = self.skin
+        r = max(0, int(r * S["radius"]))
+        fill = tuple(fill or S["fill"])
+        face = rounded(w, h, r, fill if len(fill) == 4 else fill + (255,))
+        if S["border"]:
+            bw, bc = S["border"]
+            bc = tuple(bc) if len(bc) == 4 else tuple(bc) + (255,)
+            ImageDraw.Draw(face).rounded_rectangle((bw // 2, bw // 2, w - 1 - bw // 2, h - 1 - bw // 2), radius=max(0, r - bw // 2), outline=bc, width=bw)
+        if S["soft"]:
+            sh, m = shadow(w, h, r, 26, 70)
+            out = sh.copy()
+            out.alpha_composite(face, (m, m - 10))
+            return out, m
+        hard = S["hard"]
+        m = 14 + (max(abs(hard[0]), abs(hard[1])) if hard else 0)
+        out = Image.new("RGBA", (w + 2 * m, h + 2 * m), (0, 0, 0, 0))
+        if hard:
+            hc = tuple(hard[2]) if len(hard[2]) == 4 else tuple(hard[2]) + (255,)
+            out.alpha_composite(rounded(w, h, r, hc), (m + hard[0], m + hard[1]))
+        out.alpha_composite(face, (m, m))
+        return out, m
+
+    @staticmethod
+    def _glyph(kind, size, col):
+        im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        k, w = size / 100, max(3, int(size * 0.14))
+        c = tuple(col) + (255,) if len(col) == 3 else tuple(col)
+        if kind == "check":
+            d.line([(16 * k, 52 * k), (40 * k, 76 * k), (86 * k, 26 * k)], fill=c, width=w, joint="curve")
+        elif kind == "cross":
+            d.line([(22 * k, 22 * k), (78 * k, 78 * k)], fill=c, width=w)
+            d.line([(78 * k, 22 * k), (22 * k, 78 * k)], fill=c, width=w)
+        elif kind == "arrow":
+            d.line([(12 * k, 50 * k), (82 * k, 50 * k)], fill=c, width=w)
+            d.polygon([(62 * k, 26 * k), (92 * k, 50 * k), (62 * k, 74 * k)], fill=c)
+        elif kind == "up":
+            d.polygon([(50 * k, 14 * k), (90 * k, 84 * k), (10 * k, 84 * k)], fill=c)
+        return im
+
+    def _label(self, txt, font, col, glyph=None, before=False):
+        """Text + a drawn glyph (check/arrow/...) so every style's font works."""
+        t_ = text(txt, font, tuple(col) + (255,))
+        if not glyph:
+            return t_
+        g = self._glyph(glyph, int(t_.height * 0.62), col)
+        out = Image.new("RGBA", (t_.width + g.width + 10, t_.height), (0, 0, 0, 0))
+        if before:
+            out.alpha_composite(g, (0, (t_.height - g.height) // 2))
+            out.alpha_composite(t_, (g.width + 10, 0))
+        else:
+            out.alpha_composite(t_, (0, 0))
+            out.alpha_composite(g, (t_.width + 4, (t_.height - g.height) // 2))
+        return out
+
+    def _hook(self, f, lt, d):
+        """The hook, big on screen during the first seconds (people decide in 1-2 s whether to stay)."""
+        line = self.post["shots"][0]["line"]
+        key = ("hook", line)
+        if key not in self._cache:
+            hl = {w.strip(".,!?;:\"'").lower() for w in " ".join(str(line).split("*")[1::2]).split()}
+            words = _clean(line).split()
+            if self.skin["cap"]["upper"]:
+                words = [w.upper() for w in words]
+            size = 84
+            while True:
+                font = self._f("bold", size)
+                lines = _wrap(" ".join(words), font, W - 230)
+                if len(lines) <= 4 or size <= 50:
+                    break
+                size -= 6
+            lh = int(font.size * 1.18)
+            cw = int(max(font.getlength(x) for x in lines)) + 110
+            ch = lh * len(lines) + 90
+            im, m = self._card(cw, ch, 48)
+            d_ = ImageDraw.Draw(im)
+            for li, ln in enumerate(lines):
+                x = m + (cw - font.getlength(ln)) / 2
+                for w_ in ln.split(" "):
+                    on = w_.strip(".,!?;:\"'").lower() in hl
+                    d_.text((x, m + 42 + li * lh), w_, font=font, fill=(self.skin["hl"] if on else self.ink) + (255,))
+                    x += font.getlength(w_ + " ")
+            self._cache[key] = im
+        im = self._cache[key]
+        k = ease_out_back((lt - 0.05) / 0.35)
+        out = ease_out_cubic((lt - (self.hook_until - 0.25)) / 0.25)
+        if k <= 0 or out >= 1:
+            return
+        pim = self._pop(im, k * (1 - 0.15 * out))
+        _paste_rgba(f, pim, (W - pim.width) // 2, 480 - pim.height // 2, min(1.0, k * 1.4) * (1 - out))
 
     # ---------------------------------------------------------------- small helpers
     def _ring(self, f, cx, cy, q, rmin, rmax, col=None, width=10):
@@ -581,18 +698,26 @@ class StoryOverlay:
         word, hl = cur[2].strip(), cur[4]
         key = (word, hl)
         if key not in self._cap:
-            col = self.accent if hl else WHITE
-            size, font = 128, self.cap_font
-            while font.getlength(word) > W - 120 and size > 60:
+            C = self.skin["cap"]
+            col = tuple(self.skin["hl"]) if hl else tuple(C["fill"])
+            word_ = word.upper() if C["upper"] else word
+            size, font = C["size"], self.cap_font
+            while font.getlength(word_) > W - 120 and size > 50:
                 size -= 8
-                font = _font(FONT_BOLD, size)
+                font = self._f("bold", size)
             asc, desc = font.getmetrics()
-            im = Image.new("RGBA", (int(font.getlength(word)) + 60, asc + desc + 60), (0, 0, 0, 0))
-            ImageDraw.Draw(im).text((30, 30), word, font=font, fill=col + (255,), stroke_width=9, stroke_fill=(24, 24, 30, 255))
-            sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
-            sh.putalpha(im.getchannel("A").point(lambda a: int(a * 0.35)))
+            im = Image.new("RGBA", (int(font.getlength(word_)) + 80, asc + desc + 80), (0, 0, 0, 0))
+            ImageDraw.Draw(im).text((40, 40), word_, font=font, fill=col + (255,), stroke_width=C["sw"], stroke_fill=tuple(C["stroke"]) + (255,))
             out = Image.new("RGBA", (im.width, im.height + 10), (0, 0, 0, 0))
-            out.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10)), (0, 10))
+            if C["glow"]:
+                g = Image.new("RGBA", im.size, tuple(C["glow"]) + (0,))
+                g.putalpha(im.getchannel("A"))
+                out.alpha_composite(g.filter(ImageFilter.GaussianBlur(14)))
+                out.alpha_composite(g.filter(ImageFilter.GaussianBlur(5)))
+            else:
+                sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
+                sh.putalpha(im.getchannel("A").point(lambda a: int(a * 0.35)))
+                out.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10)), (0, 10))
             out.alpha_composite(im)
             self._cap[key] = out
         k = ease_out_back((t - cur[0] + 0.03) / 0.16)
@@ -609,7 +734,7 @@ class StoryOverlay:
         for j, (i, s) in enumerate(self.slots):
             cx = x0 + 22 + j * (self.slot + self.gap)
             if t < s["start"]:
-                _paste_rgba(f, rounded(self.slot, self.slot, self.slot // 2, INK + (18,)), cx, 164, kb)
+                _paste_rgba(f, self._rnd(self.slot, self.slot, self.slot // 2, INK + (18,)), cx, 164, kb)
                 continue
             ic = self._pop(self.icons[j], ease_out_back((t - s["start"]) / 0.45))
             _paste_rgba(f, ic, cx + (self.slot - ic.width) // 2, 164 + (self.slot - ic.height) // 2)
@@ -622,18 +747,18 @@ class StoryOverlay:
         """Big centred title card, then it shrinks into a chip under the tracker."""
         key = ("title", u["text"], u.get("sub"))
         if key not in self._cache:
-            tf, sf = _font(FONT_BOLD, 150 if len(u["text"]) <= 8 else 104), _font(FONT_SEMI, 44)
-            tt = text(u["text"], tf, INK + (255,))
-            st = text(u["sub"], sf, INK + (150,)) if u.get("sub") else None
+            tf, sf = self._f("bold", 150 if len(u["text"]) <= 8 else 104), self._f("semi", 44)
+            tt = text(u["text"], tf, self.ink + (255,))
+            st = text(u["sub"], sf, self.ink + (150,)) if u.get("sub") else None
             cw = max(tt.width, st.width if st else 0) + 120
             ch = tt.height + (st.height + 10 if st else 0) + 80
-            im, m = card(cw, ch, 56)
+            im, m = self._card(cw, ch, 56)
             im.alpha_composite(tt, (m + (cw - tt.width) // 2, m + 30))
             if st:
                 im.alpha_composite(st, (m + (cw - st.width) // 2, m + 40 + tt.height))
             ImageDraw.Draw(im).rounded_rectangle((m + cw // 2 - 70, m + ch - 34, m + cw // 2 + 70, m + ch - 22), radius=6, fill=self.accent + (255,))
-            chip_t = text(u["text"], _font(FONT_BOLD, 40), WHITE + (255,))
-            chip = rounded(chip_t.width + 56, 74, 37, INK + (255,))
+            chip_t = text(u["text"], self._f("bold", 40), WHITE + (255,))
+            chip = self._rnd(chip_t.width + 56, 74, 37, INK + (255,))
             chip.alpha_composite(chip_t, (28, (74 - chip_t.height) // 2))
             self._cache[key] = (im, m, chip)
         im, m, chip = self._cache[key]
@@ -648,32 +773,32 @@ class StoryOverlay:
             _paste_rgba(f, pc, 60, 300, min(1.0, kc * 1.5))
 
     def _notes(self, f, lt, d, u):
-        tf, bf, sf = _font(FONT_BOLD, 34), _font(FONT_MED, 34), _font(FONT_MED, 26)
+        tf, bf, sf = self._f("bold", 34), self._f("med", 34), self._f("med", 26)
         items = u["items"]
         for j, m_ in enumerate(items):
             key = ("note", m_)
             if key not in self._cache:
-                im, mm = card(W - 140, 128, 36)
+                im, mm = self._card(W - 140, 128, 36)
                 dd = ImageDraw.Draw(im)
-                ic = rounded(80, 80, 22, self.accent + (255,))
+                ic = self._rnd(80, 80, 22, self.accent + (255,))
                 ic.alpha_composite(_icon("chat", 56, WHITE), (12, 12))
                 im.alpha_composite(ic, (mm + 24, mm + 14))
-                dd.text((mm + 128, mm + 14), "New message", font=tf, fill=INK + (255,))
-                dd.text((W - 140 + mm - 90, mm + 20), "now", font=sf, fill=INK + (120,))
-                dd.text((mm + 128, mm + 60), self._fit(m_, bf, W - 140 - 170), font=bf, fill=INK + (170,))
+                dd.text((mm + 128, mm + 14), "New message", font=tf, fill=self.ink + (255,))
+                dd.text((W - 140 + mm - 90, mm + 20), "now", font=sf, fill=self.ink + (120,))
+                dd.text((mm + 128, mm + 60), self._fit(m_, bf, W - 140 - 170), font=bf, fill=self.ink + (170,))
                 self._cache[key] = (im, mm)
             im, mm = self._cache[key]
             t0 = 0.35 + j * min(0.6, (d - 1.0) / max(1, len(items)))
             k = ease_out_back((lt - t0) / 0.4)
             if k <= 0:
                 continue
-            y = 1250 + j * 150 - int((1 - min(1.0, k)) * 120)
+            y = 1240 + j * 172 + int((1 - min(1.0, k)) * 90)
             _paste_rgba(f, im, 70 - mm, y - mm, min(1.0, k) * (1 - ease_out_cubic((lt - (d - 0.3)) / 0.3)))
         cnt = min(99, int(max(0, lt - 0.3) * 5) + len(items))
         key = ("unans", cnt)
         if key not in self._cache:
-            tt = text(f"{cnt} unanswered", _font(FONT_BOLD, 40), WHITE + (255,))
-            pill = rounded(tt.width + 56, 76, 38, self.red + (255,))
+            tt = text(f"{cnt} unanswered", self._f("bold", 40), WHITE + (255,))
+            pill = self._rnd(tt.width + 56, 76, 38, self.red + (255,))
             pill.alpha_composite(tt, (28, (76 - tt.height) // 2))
             self._cache[key] = pill
         p = self._cache[key]
@@ -683,33 +808,33 @@ class StoryOverlay:
         key = ("chat", json.dumps(u))
         pw, ph = 700, 1180
         if key not in self._cache:
-            body = rounded(pw, ph, 96, (22, 22, 26, 255))
-            body.alpha_composite(rounded(pw - 36, ph - 36, 80, (246, 244, 240, 255)), (18, 18))
+            body = self._rnd(pw, ph, 96, (22, 22, 26, 255))
+            body.alpha_composite(self._rnd(pw - 36, ph - 36, 80, (246, 244, 240, 255)), (18, 18))
             dd = ImageDraw.Draw(body)
             dd.rounded_rectangle((pw // 2 - 90, 40, pw // 2 + 90, 92), radius=26, fill=(10, 10, 12, 255))
-            hdr = rounded(pw - 36, 190, 0, self.accent + (255,))
-            body.paste(hdr, (18, 18), rounded(pw - 36, 260, 80, (255, 255, 255, 255)).crop((0, 0, pw - 36, 190)).getchannel("A"))
+            hdr = self._rnd(pw - 36, 190, 0, self.accent + (255,))
+            body.paste(hdr, (18, 18), self._rnd(pw - 36, 260, 80, (255, 255, 255, 255)).crop((0, 0, pw - 36, 190)).getchannel("A"))
             if self.logo:
-                body.alpha_composite(rounded(96, 96, 48, (255, 255, 255, 255)), (54, 104))
+                body.alpha_composite(self._rnd(96, 96, 48, (255, 255, 255, 255)), (54, 104))
                 body.alpha_composite(self.logo.resize((86, 86), Image.LANCZOS), (59, 109))
-            dd.text((170, 108), f"{self.brand} AI", font=_font(FONT_BOLD, 40), fill=WHITE + (255,))
-            dd.text((170, 158), f"for {self.post.get('business_name', '')}", font=_font(FONT_MED, 28), fill=WHITE + (210,))
+            dd.text((170, 108), f"{self.brand} AI", font=self._f("bold", 40), fill=WHITE + (255,))
+            dd.text((170, 158), f"for {self.post.get('business_name', '')}", font=self._f("med", 28), fill=WHITE + (210,))
             dd.ellipse((pw - 160, 128, pw - 142, 146), fill=(120, 255, 170, 255))
-            dd.text((pw - 132, 118), "Live", font=_font(FONT_SEMI, 30), fill=WHITE + (255,))
-            dd.text((60, 30), "9:41", font=_font(FONT_SEMI, 30), fill=WHITE + (255,))
-            bf = _font(FONT_MED, 34)
+            dd.text((pw - 132, 118), "Live", font=self._f("semi", 30), fill=WHITE + (255,))
+            dd.text((60, 30), "9:41", font=self._f("semi", 30), fill=WHITE + (255,))
+            bf = self._f("med", 34)
             bubbles = []
             for c in u["messages"]:
                 ai = c["from"] == "ai"
                 lines = _wrap(c["text"], bf, pw - 240)
                 bw, bh = int(max(bf.getlength(x) for x in lines)) + 56, len(lines) * 44 + 34
-                b = rounded(bw, bh, 30, (self.accent if ai else (228, 225, 219)) + (255,))
+                b = self._rnd(bw, bh, 30, (self.accent if ai else (228, 225, 219)) + (255,))
                 bd = ImageDraw.Draw(b)
                 for k_, ln in enumerate(lines):
                     bd.text((28, 14 + k_ * 44), ln, font=bf, fill=(WHITE if ai else INK) + (255,))
                 bubbles.append((b, ai))
-            bt = text("✓  " + u["badge"], _font(FONT_BOLD, 38), WHITE + (255,))
-            badge = rounded(bt.width + 60, 92, 46, (22, 22, 26, 255))
+            bt = self._label(u["badge"], self._f("bold", 38), WHITE, "check", before=True)
+            badge = self._rnd(bt.width + 60, 92, 46, (22, 22, 26, 255))
             badge.alpha_composite(bt, (30, (92 - bt.height) // 2))
             self._cache[key] = (body, bubbles, badge)
         body, bubbles, badge = self._cache[key]
@@ -720,9 +845,9 @@ class StoryOverlay:
         for j, (b, ai) in enumerate(bubbles):
             t0 = 0.55 + j * span
             if ai and t0 - 0.45 <= lt < t0:
-                ty = rounded(120, 64, 32, (228, 225, 219, 255))
+                ty = self._rnd(120, 64, 32, (228, 225, 219, 255))
                 for q in range(3):
-                    ty.alpha_composite(rounded(16, 16, 8, (90, 90, 90, int(255 * (0.45 + 0.55 * abs(math.sin(lt * 7 - q * 0.7)))))), (24 + q * 28, 24))
+                    ty.alpha_composite(self._rnd(16, 16, 8, (90, 90, 90, int(255 * (0.45 + 0.55 * abs(math.sin(lt * 7 - q * 0.7)))))), (24 + q * 28, 24))
                 ph_.alpha_composite(ty, (44, cy))
             if lt < t0:
                 break
@@ -744,12 +869,12 @@ class StoryOverlay:
         cw, ch = W - 120, 560
         key = ("cmp", json.dumps(u))
         if key not in self._cache:
-            im, m = card(cw, ch, 50)
+            im, m = self._card(cw, ch, 50)
             dd = ImageDraw.Draw(im)
             hw = (cw - 60) // 2
             for side, (title, col, x) in enumerate(((u["left_title"], self.red, m + 20), (u["right_title"], self.green, m + 40 + hw))):
-                hdr = rounded(hw, 96, 30, col + (255,))
-                tt = text(title, _font(FONT_BOLD, 50), WHITE + (255,))
+                hdr = self._rnd(hw, 96, 30, col + (255,))
+                tt = text(title, self._f("bold", 50), WHITE + (255,))
                 hdr.alpha_composite(tt, ((hw - tt.width) // 2, (96 - tt.height) // 2))
                 im.alpha_composite(hdr, (x, m + 22))
             self._cache[key] = (im, m, hw)
@@ -760,7 +885,7 @@ class StoryOverlay:
         y = 1210 + int((1 - min(1.0, k)) * 700)
         base = im.copy()
         dd = ImageDraw.Draw(base)
-        f_it = _font(FONT_SEMI, 38)
+        f_it = self._f("semi", 38)
         n = max(len(u["left"]), len(u["right"]))
         for side, items in enumerate((u["left"], u["right"])):
             x = m + 20 + side * (hw + 20)
@@ -769,11 +894,10 @@ class StoryOverlay:
                 if tq <= 0:
                     continue
                 yy = m + 150 + j * 112
-                mark = "✕" if side == 0 else "✓"
                 col = self.red if side == 0 else self.green
                 dd.ellipse((x + 10, yy, x + 70, yy + 60), fill=col + (int(255 * min(1, tq)),))
-                dd.text((x + 26 if side else x + 27, yy + 6), mark, font=_font(FONT_BOLD, 40), fill=WHITE + (int(255 * min(1, tq)),))
-                dd.text((x + 88, yy + 8), self._fit(it, f_it, hw - 100), font=f_it, fill=INK + (int(255 * min(1, tq)),))
+                base.alpha_composite(self._glyph("cross" if side == 0 else "check", 40, WHITE), (x + 20, yy + 10))
+                dd.text((x + 88, yy + 8), self._fit(it, f_it, hw - 100), font=f_it, fill=self.ink + (int(255 * min(1, tq)),))
         _paste_rgba(f, base, 60 - m, y - m)
 
     def _checklist(self, f, lt, d, u):
@@ -783,10 +907,10 @@ class StoryOverlay:
         k = ease_out_back((lt - 0.1) / 0.5)
         if k <= 0:
             return
-        im, m = card(cw, ch, 48)
+        im, m = self._card(cw, ch, 48)
         dd = ImageDraw.Draw(im)
-        dd.text((m + 44, m + 34), u["title"].upper(), font=_font(FONT_BOLD, 40), fill=INK + (255,))
-        fi = _font(FONT_SEMI, 38)
+        dd.text((m + 44, m + 34), u["title"].upper(), font=self._f("bold", 40), fill=self.ink + (255,))
+        fi = self._f("semi", 38)
         for j, it in enumerate(items):
             tq = (lt - 0.6 - j * min(0.55, (d - 1.4) / max(1, len(items)))) / 0.3
             yy = m + 120 + j * 104
@@ -797,7 +921,7 @@ class StoryOverlay:
                 pts = [(m + 58, yy + 34), (m + 74, yy + 50), (m + 100, yy + 20)]
                 seg = pts[:2] if q < 0.5 else pts
                 dd.line(seg, fill=WHITE + (255,), width=9, joint="curve")
-            dd.text((m + 136, yy + 12), self._fit(it, fi, cw - 180), font=fi, fill=INK + (255 if tq > 0 else 110,))
+            dd.text((m + 136, yy + 12), self._fit(it, fi, cw - 180), font=fi, fill=self.ink + (255 if tq > 0 else 110,))
         y = 1880 - ch - 60 + int((1 - min(1.0, k)) * 600)
         _paste_rgba(f, im, 70 - m, y - m)
 
@@ -806,25 +930,28 @@ class StoryOverlay:
         if k <= 0:
             return
         cw, ch = W - 140, 360
-        im, m = card(cw, ch, 50)
+        im, m = self._card(cw, ch, 50)
         dd = ImageDraw.Draw(im)
-        dd.text((m + 50, m + 36), u["label"].upper(), font=_font(FONT_SEMI, 34), fill=INK + (140,))
-        ft = _font(FONT_BOLD, 84)
+        dd.text((m + 50, m + 36), u["label"].upper(), font=self._f("semi", 34), fill=self.ink + (140,))
+        ft = self._f("bold", 84)
         q = ease_out_cubic((lt - 0.6) / 0.6)
         x = m + 50
         dd.text((x, m + 100), u["from"], font=ft, fill=self.red + (255,))
         wf = ft.getlength(u["from"])
         if q > 0:
-            dd.line((x - 6, m + 152, x - 6 + (wf + 12) * q, m + 152), fill=INK + (255,), width=9)
+            dd.line((x - 6, m + 152, x - 6 + (wf + 12) * q, m + 152), fill=self.ink + (255,), width=9)
         k2 = ease_out_back((lt - 1.1) / 0.4)
         if k2 > 0:
-            dd.text((x, m + 210), "→ " + u["to"], font=ft, fill=self.green + (int(255 * min(1, k2)),))
+            gl = self._label(u["to"], ft, self.green, "arrow", before=True)
+            if k2 < 1:
+                gl.putalpha(gl.getchannel("A").point(lambda a: int(a * min(1, k2))))
+            im.alpha_composite(gl, (x, m + 210))
         # stopwatch icon
         cx, cy = m + cw - 130, m + 190
-        dd.ellipse((cx - 90, cy - 90, cx + 90, cy + 90), outline=INK + (255,), width=12)
+        dd.ellipse((cx - 90, cy - 90, cx + 90, cy + 90), outline=self.ink + (255,), width=12)
         a = -math.pi / 2 + lt * 6
         dd.line((cx, cy, cx + 70 * math.cos(a), cy + 70 * math.sin(a)), fill=self.accent + (255,), width=10)
-        dd.rectangle((cx - 16, cy - 118, cx + 16, cy - 96), fill=INK + (255,))
+        dd.rectangle((cx - 16, cy - 118, cx + 16, cy - 96), fill=self.ink + (255,))
         y = 1300 + int((1 - min(1.0, k)) * 600)
         _paste_rgba(f, im, 70 - m, y - m)
 
@@ -833,14 +960,14 @@ class StoryOverlay:
         if k <= 0:
             return
         cw, ch = W - 140, 300
-        im, m = card(cw, ch, 48)
+        im, m = self._card(cw, ch, 48)
         dd = ImageDraw.Draw(im)
-        dd.text((m + 50, m + 34), u["label"].upper(), font=_font(FONT_SEMI, 34), fill=INK + (140,))
+        dd.text((m + 50, m + 34), u["label"].upper(), font=self._f("semi", 34), fill=self.ink + (140,))
         q = ease_out_cubic((lt - 0.5) / max(0.8, d - 1.4))
-        dd.text((m + 46, m + 80), str(int(round(u["from"] + (u["to"] - u["from"]) * q))), font=_font(FONT_BOLD, 110), fill=INK + (255,))
+        dd.text((m + 46, m + 80), str(int(round(u["from"] + (u["to"] - u["from"]) * q))), font=self._f("bold", 110), fill=self.ink + (255,))
         pct = int(round((u["to"] - u["from"]) / max(1, u["from"]) * 100 * q))
-        chip = rounded(190, 64, 32, self.green + (255,))
-        ct = text(f"▲ {pct}%", _font(FONT_BOLD, 34), WHITE + (255,))
+        chip = self._rnd(190, 64, 32, self.green + (255,))
+        ct = self._label(f"{pct}%", self._f("bold", 34), WHITE, "up", before=True)
         chip.alpha_composite(ct, ((190 - ct.width) // 2, (64 - ct.height) // 2))
         im.alpha_composite(chip, (m + 50, m + 210))
         for b in range(6):
@@ -851,36 +978,44 @@ class StoryOverlay:
         _paste_rgba(f, im, 70 - m, 1300 + int((1 - min(1.0, k)) * 200) - m, min(1.0, k))
 
     def _endcard_build(self):
-        ew, eh = W - 120, 560
-        self.end, self.end_m = card(ew, eh, 60)
+        ew, eh = W - 120, 640 if self.comment_kw else 560
+        self.end, self.end_m = self._card(ew, eh, 60)
         if self.logo:
             self.end.alpha_composite(self.logo.resize((170, 170), Image.LANCZOS), (self.end_m + (ew - 170) // 2, self.end_m + 34))
-        bt = text(self.brand, _font(FONT_BOLD, 76), INK + (255,))
+        bt = text(self.brand, self._f("bold", 76), self.ink + (255,))
         self.end.alpha_composite(bt, (self.end_m + (ew - bt.width) // 2, self.end_m + 214))
-        ct = text(self.post.get("cta") or "", _font(FONT_MED, 36), INK + (150,))
+        ct = text(self.post.get("cta") or "", self._f("med", 36), self.ink + (150,))
         if ct.width > ew - 60:
             ct = ct.resize((ew - 60, int(ct.height * (ew - 60) / ct.width)), Image.LANCZOS)
         self.end.alpha_composite(ct, (self.end_m + (ew - ct.width) // 2, self.end_m + 312))
-        bf = _font(FONT_BOLD, 46)
-        self.btn, self.btn2 = rounded(470, 112, 56, self.accent + (255,)), rounded(470, 112, 56, INK + (255,))
-        for b, lab in ((self.btn, "Follow  →"), (self.btn2, "Following ✓")):
-            t_ = text(lab, bf, WHITE + (255,))
+        if self.comment_kw:
+            kt = text(f'Comment "{self.comment_kw}" and get {self.offer}', self._f("bold", 40), tuple(self.skin["hl"]) + (255,))
+            if kt.width > ew - 60:
+                kt = kt.resize((ew - 60, int(kt.height * (ew - 60) / kt.width)), Image.LANCZOS)
+            self.end.alpha_composite(kt, (self.end_m + (ew - kt.width) // 2, self.end_m + 372))
+        bf = self._f("bold", 46)
+        self.btn, self.btn2 = self._rnd(470, 112, 56, self.accent + (255,)), self._rnd(470, 112, 56, INK + (255,))
+        for b, lab, gl in ((self.btn, "Follow", "arrow"), (self.btn2, "Following", "check")):
+            t_ = self._label(lab, bf, WHITE, gl)
             b.alpha_composite(t_, ((470 - t_.width) // 2, (112 - t_.height) // 2))
-        self.end_handle = text(self.handle, _font(FONT_SEMI, 32), INK + (130,))
+        self.end_handle = text(self.handle, self._f("semi", 32), self.ink + (130,))
 
     def _end(self, f, lt, d):
         k = ease_out_back((lt - 0.15) / 0.6)
         if k <= 0:
             return
-        y = 1180 + int((1 - min(1.0, k)) * 700)
+        y = 1180 + int((1 - min(1.0, k)) * 700) - (80 if self.comment_kw else 0)
         _paste_rgba(f, self.end, 60 - self.end_m, y - self.end_m)
+        y += 80 if self.comment_kw else 0
         press = 6 if 1.55 < lt < 1.8 else 0
-        bx, by = (W - 470) // 2, y + 400 + press
+        off = 80 if self.comment_kw else 0
+        y -= off
+        bx, by = (W - 470) // 2, y + 400 + off + press
         _paste_rgba(f, self.btn2 if lt > 1.75 else self.btn, bx, by)
-        _paste_rgba(f, self.end_handle, (W - self.end_handle.width) // 2, y + 514)
+        _paste_rgba(f, self.end_handle, (W - self.end_handle.width) // 2, y + 514 + off)
         q = (lt - 1.55) / 0.7
         if 0 <= q < 1:
-            self._ring(f, bx + 330, by + 56, q, 20, 130, INK, 6)
+            self._ring(f, bx + 330, by + 56, q, 20, 130, self.ink, 6)
 
     # ---------------------------------------------------------------- looks + transitions
     def _sepia(self, f, t, night=False):
@@ -928,7 +1063,8 @@ class StoryOverlay:
             z = 1 + 0.18 * (1 - ease_out_cubic(lt / 0.35))
             cw, ch = int(W / z), int(H / z)
             f = np.asarray(img.crop(((W - cw) // 2, (H - ch) // 2, (W + cw) // 2, (H + ch) // 2)).resize((W, H), Image.BILINEAR)).copy()
-        if s["era"] == "past":
+        f = np.array(self.look.apply(f, t, lt))
+        if s["era"] == "past" and self.look_name in ("explainer_3d", "cgi_motion", "lego", "flat_vector", "comic", "ps2"):
             f = self._sepia(f, t, s.get("time") == "night")
         # transitions around the cut into the NEXT shot / from the previous one
         nxt = shots[si + 1] if si + 1 < len(shots) else None
@@ -966,7 +1102,10 @@ class StoryOverlay:
             self._stat(f, lt, d, u)
         elif u["type"] == "endcard":
             self._end(f, lt, d)
-        if not (u["type"] == "endcard" and lt > 1.0) and not (u["type"] == "title" and lt < 1.25):
+        hooking = si == 0 and lt < self.hook_until
+        if hooking:
+            self._hook(f, lt, d)
+        if not hooking and not (u["type"] == "endcard" and lt > 1.0) and not (u["type"] == "title" and lt < 1.25):
             self._caption(f, t, cap_y)
         return f
 
@@ -993,7 +1132,8 @@ def _work(args):
     return _O.compose(i, Path(path))
 
 
-def render_story_reel(post: dict, cfg: dict, out: Path, work: Path, seed: int, vo: dict | None = None) -> Path:
+def render_story_reel(post: dict, cfg: dict, out: Path, work: Path, seed: int, vo: dict | None = None,
+                      look: str = "explainer_3d") -> Path:
     import os
     import subprocess
     from multiprocessing import get_context
@@ -1003,15 +1143,17 @@ def render_story_reel(post: dict, cfg: dict, out: Path, work: Path, seed: int, v
     pal_name, pal = pick_light_palette(cfg, random.Random(seed))
     tl = build_timeline(post, vo)
     sets = sorted({s["set"] for s in post["shots"]})
-    post["_plan"] = {"style": "story", "theme": "light", "palette": pal_name, "business": post["business"],
+    from .looks import RENDER_SCALE, STORY_LOOKS
+    look = look if look in STORY_LOOKS else "explainer_3d"
+    post["_plan"] = {"style": look, "look": look, "theme": "light", "palette": pal_name, "business": post["business"],
                      "story_type": post.get("story_type"), "sets": sets, "names": [c["name"] for c in post["cast"]]}
-    job = {"mode": "reel", "page": "story", "width": W, "height": H, "fps": fps, "seed": seed,
-           "render_scale": cfg["video"].get("render_scale", 0.6667),
+    job = {"mode": "reel", "page": "story", "look": look, "width": W, "height": H, "fps": fps, "seed": seed,
+           "render_scale": RENDER_SCALE.get(look, cfg["video"].get("render_scale", 0.6667)),
            "palette": {k: v for k, v in pal.items() if not k.startswith("_")},
            "story": {"business": post["business"], "business_name": post["business_name"], "services": post.get("services", []),
                      "office_name": post.get("office_name"), "warehouse_name": post.get("warehouse_name"),
                      "cast": post["cast"], "shots": tl["shots"], "total": tl["total"]}}
-    print(f"[story] {post.get('story_type')} | {post['business']} '{post['business_name']}' | sets {sets} | "
+    print(f"[story] look {look} | {post.get('story_type')} | {post['business']} '{post['business_name']}' | sets {sets} | "
           f"{len(tl['shots'])} shots, {tl['total']:.1f}s, palette {pal_name}")
     rdir = work / "3d"
     run_renderer(job, rdir)
@@ -1050,4 +1192,5 @@ if __name__ == "__main__":  # local check: python -m autoposter.story sample.jso
     normalize(post, BUSINESSES, post.get("business", "salon"))
     w = Path(tempfile.mkdtemp())
     vo = make_story_voice(post, cfg, 1, w) if "--voice" in sys.argv else None
-    render_story_reel(post, cfg, Path(sys.argv[2]), w, 7, vo)
+    look = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--look=")), "explainer_3d")
+    render_story_reel(post, cfg, Path(sys.argv[2]), w, 7, vo, look)

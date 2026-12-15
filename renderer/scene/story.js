@@ -6,6 +6,12 @@
 // Every frame is computed from (shot, local time) only, so several browsers can render in parallel.
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { BokehPass } from "three/addons/postprocessing/BokehPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 
 const $ = (id) => document.getElementById(id);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -26,19 +32,31 @@ const chars = [];           // all character rigs
 const CAST = {};            // id -> rig
 const crowd = [];
 const FX = {};              // prop effects
+// visual style -> how the 3D world is rendered (the final look is finished in Python, autoposter/looks.py)
+const LOOK_MODE = { explainer_3d: "std", cgi_motion: "cgi", lego: "lego", ps2: "ps2", pixel_art: "toon", comic: "toon",
+  flat_vector: "toon2", minimal_line: "flat", chalkboard: "flat", glow_sketch: "flat" };
+let MODE = "std", composer = null, bokeh = null, FOCUS = null;
+const movers = [];          // background traffic
+let GRAD3, GRAD2;
+function gradTex(levels) { const d = new Uint8Array(levels.length * 4); levels.forEach((v, i) => d.set([v, v, v, 255], i * 4));
+  const t = new THREE.DataTexture(d, levels.length, 1, THREE.RGBAFormat); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; }
 
 // ------------------------------------------------------------------ helpers
 function mat(c, o = {}) {
-  return new THREE.MeshStandardMaterial({ color: c, roughness: o.r ?? 0.78, metalness: o.m ?? 0,
-    emissive: o.e ?? 0x000000, emissiveIntensity: o.ei ?? 1, transparent: !!o.t, opacity: o.o ?? 1, map: o.map || null,
-    side: o.ds ? THREE.DoubleSide : THREE.FrontSide });
+  const base = { color: c, transparent: !!o.t, opacity: o.o ?? 1, map: o.map || null, side: o.ds ? THREE.DoubleSide : THREE.FrontSide };
+  const emi = { emissive: o.e ?? 0x000000, emissiveIntensity: o.ei ?? 1 };
+  if (MODE === "flat") return new THREE.MeshBasicMaterial({ ...base, color: o.e && (o.ei ?? 1) >= 0.5 && !o.map ? o.e : c });
+  if (MODE === "toon" || MODE === "toon2") return new THREE.MeshToonMaterial({ ...base, ...emi, gradientMap: MODE === "toon" ? GRAD3 : GRAD2 });
+  if (MODE === "ps2") return new THREE.MeshLambertMaterial({ ...base, ...emi, flatShading: true });
+  if (MODE === "lego") return new THREE.MeshPhysicalMaterial({ ...base, ...emi, roughness: o.map ? 0.5 : 0.32, metalness: 0, clearcoat: 0.55, clearcoatRoughness: 0.22 });
+  return new THREE.MeshStandardMaterial({ ...base, ...emi, roughness: o.r ?? 0.78, metalness: o.m ?? 0 });
 }
 function add(parent, geo, m, x = 0, y = 0, z = 0, cast = true) {
   const me = new THREE.Mesh(geo, m); me.position.set(x, y, z); me.castShadow = cast; me.receiveShadow = true; parent.add(me); return me;
 }
-const box = (w, h, d, r = 0.02) => (r > 0 ? new RoundedBoxGeometry(w, h, d, 2, Math.min(r, w / 2.2, h / 2.2, d / 2.2)) : new THREE.BoxGeometry(w, h, d));
-const sph = (r, a = 20, b = 14) => new THREE.SphereGeometry(r, a, b);
-const cyl = (r1, r2, h, s = 20) => new THREE.CylinderGeometry(r1, r2, h, s);
+const box = (w, h, d, r = 0.02) => (r > 0 && MODE !== "ps2" ? new RoundedBoxGeometry(w, h, d, 2, Math.min(r, w / 2.2, h / 2.2, d / 2.2)) : new THREE.BoxGeometry(w, h, d));
+const sph = (r, a = 20, b = 14) => (MODE === "ps2" ? new THREE.SphereGeometry(r, Math.max(6, Math.round(a / 3)), Math.max(4, Math.round(b / 3))) : new THREE.SphereGeometry(r, a, b));
+const cyl = (r1, r2, h, s = 20) => new THREE.CylinderGeometry(r1, r2, h, MODE === "ps2" ? Math.min(s, 7) : s);
 function canvasTex(w, h, draw) {
   const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d"); draw(x, w, h);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
@@ -51,22 +69,32 @@ function sprite(tex, w, h) { const s = new THREE.Sprite(new THREE.SpriteMaterial
 // ------------------------------------------------------------------ setup
 async function setup(job) {
   J = job; W = job.width; H = job.height; R = rng(job.seed || 1);
+  MODE = LOOK_MODE[job.look] || "std"; GRAD3 = gradTex([90, 175, 255]); GRAD2 = gradTex([150, 255]);
   ACC = new THREE.Color(job.palette.accent); ACC_D = ACC.clone().lerp(new THREE.Color(0x0b1a14), 0.55);
   await document.fonts.load("800 64px Inter"); await document.fonts.load("600 32px Inter");
   const sc = job.render_scale || 0.6667;
   const RW = Math.round((W * sc) / 2) * 2, RH = Math.round((H * sc) / 2) * 2;
   const canvas = $("gl"); canvas.width = RW; canvas.height = RH;
-  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: MODE !== "ps2", preserveDrawingBuffer: true });
   renderer.setPixelRatio(1); renderer.setSize(RW, RH, false);
-  renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.0;
+  renderer.toneMapping = MODE === "flat" ? THREE.NoToneMapping : THREE.NeutralToneMapping; renderer.toneMappingExposure = MODE === "cgi" ? 0.92 : 1.0;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.shadowMap.enabled = MODE !== "flat"; renderer.shadowMap.type = THREE.PCFShadowMap;
   scene = new THREE.Scene();
   camera = new THREE.PerspectiveCamera(38, W / H, 0.1, 300);
+  if (MODE === "cgi" || MODE === "lego") { const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = MODE === "cgi" ? 0.18 : 0.3; }
+  if (MODE === "cgi") {
+    composer = new EffectComposer(renderer); composer.setPixelRatio(1); composer.setSize(RW, RH);
+    composer.addPass(new RenderPass(scene, camera));
+    bokeh = new BokehPass(scene, camera, { focus: 7.0, aperture: 0.0006, maxblur: 0.004 }); composer.addPass(bokeh);
+    composer.addPass(new UnrealBloomPass(new THREE.Vector2(RW, RH), 0.1, 0.35, 0.97));
+    composer.addPass(new OutputPass());
+  }
   const S = job.story;
   buildSky(); buildStreet();
   buildShop(S); buildHome(); buildOffice(S); buildWarehouse(S); buildPark(); buildStage();
-  buildNeighbours(); buildFX(); buildCast(S);
+  buildNeighbours(); buildStreetLife(); if (MODE === "lego") buildStuds(); buildFX(); buildCast(S);
+  if (MODE === "ps2") scene.fog = new THREE.Fog(0xc8d8e8, 14, 48);
   return { total: S.total, shots: S.shots };
 }
 
@@ -82,7 +110,7 @@ function buildSky() {
   scene.fog = new THREE.Fog(0xe3f0f8, 26, 90);
   hemi = new THREE.HemisphereLight(0xe6f3ff, 0xdacbb2, 1.35); scene.add(hemi);
   sun = new THREE.DirectionalLight(0xfff1dc, 2.3); sun.castShadow = true;
-  sun.shadow.mapSize.set(1536, 1536); const s = sun.shadow.camera; s.left = -6; s.right = 6; s.top = 6; s.bottom = -4; s.near = 1; s.far = 40;
+  sun.shadow.mapSize.set(MODE === "cgi" || MODE === "lego" ? 2048 : MODE === "ps2" ? 512 : 1536, MODE === "cgi" || MODE === "lego" ? 2048 : MODE === "ps2" ? 512 : 1536); sun.shadow.radius = MODE === "cgi" ? 4 : 2; const s = sun.shadow.camera; s.left = -6; s.right = 6; s.top = 6; s.bottom = -4; s.near = 1; s.far = 40;
   sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.025; scene.add(sun, sun.target);
   const cm = mat(0xffffff, { r: 1, e: 0xffffff, ei: 0.25 });
   for (let i = 0; i < 14; i++) {
@@ -110,9 +138,17 @@ function buildStreet() {
   for (let x = -50; x < 66; x += 1.4) add(scene, new THREE.BoxGeometry(0.7, 0.006, 0.09), dm, x, 0.008, 3.4, false);
 }
 
+let _brick = null;
+function brickTex() {
+  if (_brick) return _brick;
+  _brick = canvasTex(256, 256, (x) => { x.fillStyle = "#ffffff"; x.fillRect(0, 0, 256, 256); x.strokeStyle = "rgba(0,0,0,.16)"; x.lineWidth = 3;
+    for (let r = 0; r < 8; r++) { x.beginPath(); x.moveTo(0, r * 32); x.lineTo(256, r * 32); x.stroke();
+      for (let k = 0; k < 4; k++) { const xx = k * 64 + (r % 2) * 32; x.beginPath(); x.moveTo(xx, r * 32); x.lineTo(xx, r * 32 + 32); x.stroke(); } } });
+  _brick.wrapS = _brick.wrapT = THREE.RepeatWrapping; _brick.repeat.set(4, 4); return _brick;
+}
 function cutaway(x0, w, d, h, wallC, floorTex) {
   const g = group(scene, x0);
-  const wall = mat(wallC);
+  const wall = MODE === "lego" ? mat(wallC, { map: brickTex() }) : mat(wallC);
   add(g, box(w + 0.3, FLOOR, d + 0.2, 0.01), mat(0xd9d2c4), 0, FLOOR / 2, -d / 2 + 0.05);
   const fl = add(g, new THREE.PlaneGeometry(w - 0.1, d), mat(0xffffff, { map: floorTex, r: 0.6 }), 0, FLOOR + 0.002, -d / 2, false); fl.rotation.x = -Math.PI / 2;
   add(g, new THREE.BoxGeometry(w, h, 0.15), wall, 0, FLOOR + h / 2, -d - 0.02);
@@ -455,6 +491,43 @@ function buildStage() {
   const kl = new THREE.PointLight(0xffffff, 1.2, 12, 1.4); kl.position.set(X, 4, 2); scene.add(kl);
 }
 
+function car(x, z, color, dir) {
+  const g = group(scene, x, 0, z); g.rotation.y = dir > 0 ? 0 : Math.PI;
+  add(g, box(1.15, 0.3, 0.52, 0.08), mat(color, { r: 0.35, m: 0.2 }), 0, 0.3, 0);
+  add(g, box(0.62, 0.24, 0.47, 0.07), mat(0x26323f, { r: 0.15, m: 0.3 }), -0.06, 0.55, 0);
+  add(g, box(0.5, 0.04, 0.44, 0.02), mat(color, { r: 0.35, m: 0.2 }), -0.06, 0.68, 0);
+  for (const a of [-0.38, 0.38]) for (const b of [-0.25, 0.25]) add(g, cyl(0.12, 0.12, 0.08, 14), mat(0x1b1b1f, { r: 0.9 }), a, 0.12, b).rotation.x = Math.PI / 2;
+  for (const b of [-0.17, 0.17]) { add(g, box(0.03, 0.06, 0.1, 0.01), mat(0xfff6d8, { e: 0xfff6d8, ei: 0.8 }), 0.58, 0.34, b, false); add(g, box(0.03, 0.06, 0.1, 0.01), mat(0xe0483f, { e: 0xe0483f, ei: 0.6 }), -0.58, 0.34, b, false); }
+  return g;
+}
+function buildStreetLife() {
+  const cols = [0xe0483f, 0x3d7fe0, 0xf2c240, 0xf3f1ec, 0x2f4a7a, 0x3fb07a, 0x8d949c, 0xe86fa3];
+  [-8.6, -4.4, 4.9, 11.3, 19.6, 23.4, 32.2, -18.0].forEach((x, i) => car(x, 1.48, cols[i % cols.length], i % 2 ? 1 : -1));
+  for (let i = 0; i < 3; i++) movers.push({ g: car(0, i === 1 ? 4.35 : 2.6, cols[(i * 3 + 1) % cols.length], i === 1 ? -1 : 1), dir: i === 1 ? -1 : 1, sp: 3.2 + i * 0.9, off: i * 11 });
+  // zebra crossing + traffic light
+  for (let z = 1.35; z < 6.6; z += 0.55) add(scene, new THREE.BoxGeometry(0.95, 0.008, 0.28), mat(0xf4f1ea), 4.05, 0.01, z, false);
+  const tl = group(scene, 3.25, WALK, 0.95);
+  add(tl, cyl(0.035, 0.04, 2.1, 10), mat(0x2f3a36, { m: 0.4 }), 0, 1.05, 0);
+  add(tl, box(0.16, 0.42, 0.14, 0.03), mat(0x1f2428), 0, 2.15, 0);
+  FX.traffic = [0xe0483f, 0xf2c240, 0x3fb07a].map((c, i) => add(tl, sph(0.045, 12, 8), mat(0x333333, { e: c, ei: 0.1 }), 0, 2.29 - i * 0.135, 0.075, false));
+  // bins, hydrants, planters, bushes
+  for (const x of [-2.55, 12.7, 24.1]) { const b = group(scene, x, WALK, 0.72); add(b, cyl(0.15, 0.13, 0.42, 16), mat(0x3e5c4a), 0, 0.21, 0); add(b, cyl(0.16, 0.16, 0.04, 16), mat(0x2f4538), 0, 0.44, 0); }
+  for (const x of [9.9, -7.2]) { const h = group(scene, x, WALK, 0.8); add(h, cyl(0.07, 0.08, 0.3, 12), mat(0xd23b30), 0, 0.15, 0); add(h, sph(0.075, 12, 8), mat(0xd23b30), 0, 0.31, 0); add(h, cyl(0.03, 0.03, 0.2, 8), mat(0xd23b30), 0, 0.2, 0).rotation.z = Math.PI / 2; }
+  for (const x of [2.55, -2.55, 12.0, 16.85, 23.3, 29.7]) { const p = group(scene, x, WALK, 0.18); add(p, box(0.42, 0.26, 0.3, 0.03), mat(0xc96f45), 0, 0.13, 0);
+    for (let k = 0; k < 4; k++) add(p, sph(0.09, 10, 8), mat([0x4f9d57, 0x5daa5a, 0xe86fa3, 0xf2c240][k]), -0.13 + k * 0.09, 0.3 + (k % 2) * 0.05, 0); }
+}
+function buildStuds() {
+  const geo = new THREE.CylinderGeometry(0.062, 0.062, 0.045, 10);
+  const place = (cells, color) => { const im = new THREE.InstancedMesh(geo, mat(color), cells.length); const m = new THREE.Matrix4();
+    cells.forEach(([x, y, z], i) => { m.makeTranslation(x, y, z); im.setMatrixAt(i, m); }); im.receiveShadow = true; im.castShadow = false; scene.add(im); };
+  const light = [], dark = [], green = [];
+  for (let x = -20; x < 34; x += 0.22) { for (let z = 0.12; z < 1.0; z += 0.22) light.push([x, WALK + 0.022, z]); for (let z = 1.3; z < 6.2; z += 0.22) dark.push([x, 0.024, z]); }
+  for (const [cx, w, d] of [[0, 4.2, 2.45], [7.6, 3.6, 2.3], [14.4, 4.8, 2.6], [26.5, 6.0, 3.0]])
+    for (let x = cx - w / 2 + 0.15; x < cx + w / 2 - 0.1; x += 0.22) for (let z = -d + 0.15; z < -0.05; z += 0.22) light.push([x, FLOOR + 0.024, z]);
+  for (let x = -17; x < -10; x += 0.22) for (let z = -4.0; z < -0.2; z += 0.22) green.push([x, 0.034, z]);
+  place(light, 0xe8e4da); place(dark, 0x4a4e57); place(green, 0x6fbf5f);
+}
+
 function buildNeighbours() {
   const win = (c) => canvasTex(256, 512, (x, w, h) => { x.fillStyle = c; x.fillRect(0, 0, w, h);
     for (let r = 0; r < 5; r++) for (let k = 0; k < 3; k++) { x.fillStyle = "#cfe6f2"; x.fillRect(30 + k * 75, 40 + r * 95, 48, 60); x.fillStyle = "rgba(255,255,255,.5)"; x.fillRect(30 + k * 75, 40 + r * 95, 48, 8); } });
@@ -519,24 +592,33 @@ const COLORS = { red: 0xe0483f, blue: 0x3d7fe0, green: 0x3fb07a, yellow: 0xf2c24
 const HAIRS = [0x2a1d17, 0x3b2a1f, 0x14110f, 0x6b4428, 0xb07a45, 0x9a9a9a];
 const STYLES = ["short", "curly", "bun", "long", "bald"];
 
+let _blob = null;
 function makeChar(o) {
+  const LEGO = MODE === "lego";
+  if (LEGO) o = { ...o, skin: 0xf2cd37 };
   const root = new THREE.Group(), body = new THREE.Group(); root.add(body); scene.add(root);
+  if (!_blob) _blob = canvasTex(128, 128, (x) => { const g = x.createRadialGradient(64, 64, 4, 64, 64, 62); g.addColorStop(0, "rgba(20,16,12,.55)"); g.addColorStop(1, "rgba(20,16,12,0)"); x.fillStyle = g; x.fillRect(0, 0, 128, 128); });
+  const blob = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.62), new THREE.MeshBasicMaterial({ map: _blob, transparent: true, depthWrite: false }));
+  blob.rotation.x = -Math.PI / 2; blob.visible = false; scene.add(blob);
   const skin = mat(o.skin, { r: 0.6 }), shirt = mat(o.shirt, { r: 0.85 }), pants = mat(o.pants ?? 0x2f3644), shoe = mat(0x1d1d22, { r: 0.5 }), hairM = mat(o.hair, { r: 0.9 });
   const legs = [];
-  for (const s of [-1, 1]) { const p = group(body, s * 0.075, 0.32, 0); add(p, new THREE.CapsuleGeometry(0.06, 0.16, 4, 10), pants, 0, -0.14, 0); add(p, box(0.11, 0.07, 0.17, 0.03), shoe, 0, -0.29, 0.03); legs.push(p); }
-  const torso = add(body, new THREE.CapsuleGeometry(0.165, 0.13, 6, 16), shirt, 0, 0.5, 0); torso.scale.set(1, 1, 0.8);
+  for (const s of [-1, 1]) { const p = group(body, s * 0.075, 0.32, 0);
+    if (LEGO) { add(p, box(0.135, 0.3, 0.17, 0.015), pants, 0, -0.17, 0.01); } else { add(p, new THREE.CapsuleGeometry(0.06, 0.16, 4, 10), pants, 0, -0.14, 0); add(p, box(0.11, 0.07, 0.17, 0.03), shoe, 0, -0.29, 0.03); }
+    legs.push(p); }
+  if (LEGO) { const tor = add(body, new THREE.CylinderGeometry(0.15, 0.21, 0.34, 4), shirt, 0, 0.5, 0); tor.rotation.y = Math.PI / 4; tor.scale.set(1, 1, 0.62); add(body, box(0.3, 0.05, 0.19, 0.01), pants, 0, 0.32, 0); }
+  else { const torso = add(body, new THREE.CapsuleGeometry(0.165, 0.13, 6, 16), shirt, 0, 0.5, 0); torso.scale.set(1, 1, 0.8); }
   if (o.extra === "apron") add(body, box(0.26, 0.3, 0.03, 0.02), mat(0xf7f7f2), 0, 0.45, 0.125);
   if (o.extra === "tie") { add(body, box(0.05, 0.2, 0.02, 0.01), mat(0xc0392b), 0, 0.52, 0.14); add(body, box(0.18, 0.05, 0.03, 0.01), mat(0xf3f1ec), 0, 0.63, 0.12); }
   const arms = [];
   for (const s of [-1, 1]) { const p = group(body, s * 0.2, 0.6, 0); add(p, new THREE.CapsuleGeometry(0.047, 0.15, 4, 10), shirt, 0, -0.1, 0); add(p, sph(0.052, 12, 10), skin, 0, -0.22, 0); arms.push(p); }
   const head = group(body, 0, 0.86, 0);
-  const headM = skin.clone(); add(head, sph(0.215, 28, 20), headM, 0, 0.02, 0);
-  for (const s of [-1, 1]) add(head, sph(0.05, 10, 8), headM, s * 0.21, 0.0, 0);
-  add(head, sph(0.03, 10, 8), headM, 0, -0.005, 0.212);
+  const headM = skin.clone();
+  if (LEGO) { add(head, new THREE.CylinderGeometry(0.2, 0.2, 0.3, 28), headM, 0, 0.02, 0); add(head, new THREE.CylinderGeometry(0.09, 0.09, 0.07, 20), headM, 0, 0.2, 0); }
+  else { add(head, sph(0.215, 28, 20), headM, 0, 0.02, 0); for (const s of [-1, 1]) add(head, sph(0.05, 10, 8), headM, s * 0.21, 0.0, 0); add(head, sph(0.03, 10, 8), headM, 0, -0.005, 0.212); }
   const eyeM = mat(0x15151a, { r: 0.25 });
   for (const s of [-1, 1]) { add(head, sph(0.03, 12, 10), eyeM, s * 0.078, 0.035, 0.192, false); add(head, sph(0.009, 6, 6), mat(0xffffff, { e: 0xffffff, ei: 0.6 }), s * 0.078 + 0.01, 0.047, 0.218, false); }
   const brows = [-1, 1].map((s) => add(head, box(0.075, 0.018, 0.02, 0.008), hairM, s * 0.078, 0.1, 0.198, false));
-  for (const s of [-1, 1]) add(head, sph(0.032, 10, 8), mat(0xf29a8f, { r: 0.9, t: true, o: 0.55 }), s * 0.12, -0.04, 0.178, false).scale.set(1, 0.6, 0.4);
+  if (!LEGO) for (const s of [-1, 1]) add(head, sph(0.032, 10, 8), mat(0xf29a8f, { r: 0.9, t: true, o: 0.55 }), s * 0.12, -0.04, 0.178, false).scale.set(1, 0.6, 0.4);
   const mouth = add(head, new THREE.TorusGeometry(0.045, 0.012, 8, 18, Math.PI), mat(0x6e2b2b, { r: 0.6 }), 0, -0.075, 0.2, false);
   if (o.style !== "bald") { const cap = add(head, new THREE.SphereGeometry(0.228, 28, 14, 0, Math.PI * 2, 0, 1.3), hairM, 0, 0.03, -0.012); cap.rotation.x = -0.32; }
   else add(head, new THREE.SphereGeometry(0.222, 24, 12, 0, Math.PI * 2, Math.PI * 0.45, 0.5), hairM, 0, 0.02, -0.02).rotation.x = -0.6;
@@ -553,7 +635,7 @@ function makeChar(o) {
   const carry = add(body, box(0.36, 0.28, 0.32, 0.02), mat(0xc89b63, { r: 0.85 }), 0, 0.55, 0.3);
   const bubble = new THREE.Sprite(new THREE.SpriteMaterial({ depthWrite: false, depthTest: false })); bubble.renderOrder = 10; root.add(bubble);
   const say = new THREE.Sprite(new THREE.SpriteMaterial({ depthWrite: false, depthTest: false })); say.renderOrder = 11; root.add(say);
-  const c = { root, body, legs, arms, head, headM, skin: new THREE.Color(o.skin), brows, mouth, phone, pscreen, handset, carry, bubble, say, ph: R() * 6 };
+  const c = { root, body, legs, arms, head, headM, skin: new THREE.Color(o.skin), brows, mouth, phone, pscreen, handset, carry, bubble, say, blob, ph: R() * 6 };
   chars.push(c); return c;
 }
 
@@ -611,6 +693,7 @@ function sayTex(text, think) {
 // ------------------------------------------------------------------ poses
 function put(c, o) {
   c.root.visible = true;
+  c.blob.visible = MODE !== "flat"; c.blob.position.set(o.x, (o.y ?? FLOOR) + 0.006, o.z);
   c.root.position.set(o.x, o.y ?? FLOOR, o.z); c.root.rotation.set(0, o.ry ?? 0, 0); c.root.scale.setScalar(o.scale ?? 1);
   const t = o.t ?? 0, p = o.pose || "stand";
   c.body.position.set(0, 0, 0); c.body.rotation.set(0, 0, 0); c.head.rotation.set(0, 0, 0);
@@ -688,7 +771,7 @@ function setEra(era) { const past = era === "past"; ERA.now.forEach((g) => (g.vi
 function camTo(spec, k, t, pull) {
   const e = eio(k), push = (spec.push ?? 0.7) * (pull ? e : 1 - e);
   camera.position.set(spec.p[0] + Math.sin(t * 0.9) * 0.03, spec.p[1] + Math.sin(t * 1.3) * 0.02 + push * 0.12, spec.p[2] + push);
-  camera.lookAt(spec.l[0], spec.l[1], spec.l[2]);
+  camera.lookAt(spec.l[0], spec.l[1], spec.l[2]); FOCUS = new THREE.Vector3(spec.l[0], spec.l[1], spec.l[2]);
   sun.position.set(camera.position.x + 4, 9, 7); sun.target.position.set(spec.l[0], 0, -1); sun.target.updateMatrixWorld();
 }
 
@@ -810,7 +893,7 @@ function renderShot(shot, lt, d, t) {
 }
 
 function resetFrame(t) {
-  chars.forEach((c) => (c.root.visible = false));
+  chars.forEach((c) => { c.root.visible = false; c.blob.visible = false; });
   FX.bulb.visible = false; FX.floatClock.visible = false;
   for (const k of ["bills", "confetti", "sparks", "msgs"]) FX[k].forEach((m) => (m.visible = false));
   for (const k of ["rain", "papers", "boxes"]) FX[k].visible = false;
@@ -822,7 +905,12 @@ function renderFrame(t) {
   for (const x of S.shots) if (t >= x.start && t < x.start + x.dur) { shot = x; break; }
   resetFrame(t);
   renderShot(shot, t - shot.start, shot.dur, t);
-  renderer.render(scene, camera);
+  const inside = (SETS[shot.set] || {}).interior;
+  for (const m of movers) { const span = 36, k = ((m.off + m.sp * t) % span + span) % span; m.g.visible = !inside && camera.position.z > 10.5;
+    m.g.position.x = m.dir > 0 ? camera.position.x - span / 2 + k : camera.position.x + span / 2 - k; }
+  if (FX.traffic) { const ph = Math.floor(t / 2.5) % 3; FX.traffic.forEach((b, i) => { if (b.material.emissiveIntensity !== undefined) b.material.emissiveIntensity = i === [2, 1, 0][ph] ? 2.2 : 0.08; }); }
+  if (composer) { if (bokeh && FOCUS) bokeh.uniforms.focus.value = camera.position.distanceTo(FOCUS); composer.render(); }
+  else renderer.render(scene, camera);
   return grab();
 }
 

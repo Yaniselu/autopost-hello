@@ -1,7 +1,12 @@
 # Velosyntech Auto-Poster
 
 Postează singur, fără să-ți ții calculatorul pornit, pe **Instagram și pe pagina de Facebook**:
-- **Trei stiluri în mix** (setarea „Mix”): din 5 reels pe zi, 3 sunt **povești animate** (personaje 3D cartoon într-un orășel:
+- **12 stiluri video în rotație** (fiecare postare are alt stil): pixel art, chalkboard, glow sketch, PS2, comic,
+  flat vector, minimal line, CGI motion, LEGO-style, explainer 3D + Cinematic 3D și Liquid Glass. Mai întâi se postează
+  câte unul din fiecare, apoi mai des stilurile care merg (vizualizări, timp de vizionare, salvări, distribuiri).
+- **Maxim 2 postări pe zi** (13:00 și 19:00): o zi 2 reels, o zi 1 reel + 1 carusel. Reels scurte (15–25 s), hook mare pe ecran
+  în prima secundă, limbaj simplu, 2 din 3 postări sunt valoare pură, finalul invită la comentariul „DEMO” (lead-uri).
+- **Trei stiluri în mix** (vechi) (setarea „Mix”): din 5 reels pe zi, 3 sunt **povești animate** (personaje 3D cartoon într-un orășel:
   afacerea are o problemă care crește, Velosyntech o rezolvă, final fericit; un cuvânt pe ecran sincronizat cu vocea, bară de
   iconițe care se umple, notificări, chat AI live pe telefon, card de final cu Follow și buclă perfectă la început),
   iar celelalte alternează Cinematic 3D (iPhone + Mac) și Liquid Glass.

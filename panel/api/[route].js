@@ -8,7 +8,7 @@ const GRAPH = "https://graph.facebook.com/v23.0";
 const DEFAULT_SETTINGS = {
   paused: false,
   timezone: "Europe/Bucharest",
-  times: ["08:00", "10:00", "12:00", "14:00", "16:00", "18:00", "20:00", "22:00"],
+  times: ["13:00", "19:00"],
   language: "English",
   hashtags_count: 8,
   brand: {
@@ -30,11 +30,12 @@ const DEFAULT_SETTINGS = {
     "productivity tools and workflows for tech teams",
     "myths vs facts about AI and software",
   ],
-  video: { theme: "light", style: "rotate", palette: "random", background: "liquid", story_share: "most" },
+  video: { theme: "light", style: "rotate", palette: "random", background: "liquid", styles: null },
+  alternate_carousel: true,
   story: { businesses: ["salon", "cafe", "clinic", "restaurant", "store", "gym"] },
   audio: { music_volume: 0.55, sfx: true },
-  carousel_times: ["13:00"],
-  story_times: ["09:30", "19:30"],
+  carousel_times: [],
+  story_times: [],
   stories_per_slot: 1,
   post_to_facebook: true,
   repost_to_story: true,
@@ -48,6 +49,8 @@ const DEFAULT_SETTINGS = {
 };
 
 const VOICES = ["auto", "en-US-AndrewMultilingualNeural", "en-US-AvaMultilingualNeural", "en-US-BrianMultilingualNeural", "en-US-EmmaMultilingualNeural"];
+const ALL_STYLES = ["pixel_art", "chalkboard", "glow_sketch", "ps2", "comic", "flat_vector", "minimal_line", "cgi_motion", "lego",
+  "explainer_3d", "cinematic", "liquid_glass"];
 const BUSINESSES = ["salon", "cafe", "clinic", "restaurant", "store", "gym"];
 const PALETTES = ["random", "aurora", "sunset", "ocean", "neon", "mint", "cobalt", "tangerine", "emerald", "violet", "coral"];
 const SECRET_NAMES = ["GEMINI_API_KEY", "IG_USER_ID", "IG_ACCESS_TOKEN", "FB_PAGE_ID", "BLOB_READ_WRITE_TOKEN", "PEXELS_API_KEY", "GROQ_API_KEY"];
@@ -140,10 +143,14 @@ function validateSettings(input, current) {
   }
   if (input.video) {
     if (["light", "dark"].includes(input.video.theme)) s.video.theme = input.video.theme;
-    if (["rotate", "story", "cinematic", "liquid_glass", "classic"].includes(input.video.style)) s.video.style = input.video.style;
+    if (["rotate", "story", ...ALL_STYLES, "classic"].includes(input.video.style)) s.video.style = input.video.style;
+    if (Array.isArray(input.video.styles)) {
+      const st = input.video.styles.filter((x) => ALL_STYLES.includes(x));
+      if (!st.length) throw new UserError("Bifează măcar un stil video.");
+      s.video.styles = st;
+    }
     if (PALETTES.includes(input.video.palette)) s.video.palette = input.video.palette;
     if (["liquid", "pexels", "gradient"].includes(input.video.background)) s.video.background = input.video.background;
-    if (["all", "most", "some", "none"].includes(input.video.story_share)) s.video.story_share = input.video.story_share;
   }
   return s;
 }

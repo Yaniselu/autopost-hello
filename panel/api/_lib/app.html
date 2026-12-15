@@ -123,7 +123,7 @@ a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
       <p class="sub" id="nextSub" style="margin-bottom:20px">—</p>
       <div class="row">
         <select id="kind" style="width:auto;min-width:190px">
-          <option value="reel">🎬 Reel (poveste animată)</option><option value="carousel">🗂 Carusel</option>
+          <option value="reel">🎬 Reel (următorul stil din rotație)</option><option value="carousel">🗂 Carusel</option>
           <option value="story">📱 Story</option><option value="comments">💬 Răspunde la comentarii</option></select>
         <button class="primary" id="postNow">🚀 Postează acum</button>
         <button id="testVideo">👁 Previzualizare</button>
@@ -262,7 +262,7 @@ a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
           </div>
           <div class="two">
             <div><label>Stil video</label>
-              <select id="style"><option value="rotate">🔁 Mix: 3 povești animate + Cinematic 3D + Liquid Glass</option><option value="story">🎬 Poveste animată (personaje 3D)</option><option value="cinematic">Cinematic 3D (laptop + telefon)</option><option value="liquid_glass">Liquid Glass (sticlă, bule)</option><option value="classic">Clasic (text simplu)</option></select></div>
+              <select id="style"><option value="rotate">🔁 Rotație: câte unul din fiecare stil bifat, apoi mai des ce merge</option><option value="pixel_art">👾 Pixel art</option><option value="chalkboard">🖍 Chalkboard</option><option value="glow_sketch">✨ Glow sketch</option><option value="ps2">🎮 PS2</option><option value="comic">💥 Comic</option><option value="flat_vector">🟦 Flat vector</option><option value="minimal_line">✏️ Minimal line</option><option value="cgi_motion">🎬 CGI motion</option><option value="lego">🧱 LEGO-style</option><option value="explainer_3d">🏙 Explainer 3D</option><option value="cinematic">📱 Cinematic 3D (iPhone + Mac)</option><option value="liquid_glass">🫧 Liquid Glass</option></select></div>
             <div><label>Culori</label>
               <select id="palette">
                 <option value="random">🎲 Diferite la fiecare video</option><option value="aurora">Aurora (cyan, mov, roz)</option>
@@ -280,9 +280,8 @@ a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
         <div class="c6">
           <h3>🎬 Video și voce</h3>
           <div class="two">
-            <div><label>Câte reels sunt povești animate</label>
-              <select id="storyShare"><option value="all">Toate (5 din 5)</option><option value="most">Majoritatea (3 din 5)</option>
-              <option value="some">Unele (2 din 5)</option><option value="none">Niciunul</option></select></div>
+            <div><label>Carusel în zile alternative</label>
+              <select id="altCar"><option value="1">Da: o zi 2 reels, o zi 1 reel + 1 carusel</option><option value="0">Nu: mereu 2 reels</option></select></div>
             <div><label>Vocea</label>
               <select id="voiceName"><option value="auto">🔁 Alternează vocile</option><option value="en-US-AndrewMultilingualNeural">Andrew (bărbat, cald)</option>
               <option value="en-US-BrianMultilingualNeural">Brian (bărbat, energic)</option><option value="en-US-AvaMultilingualNeural">Ava (femeie, clară)</option>
@@ -296,6 +295,8 @@ a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
           </div>
           <label>Volumul muzicii: <span id="musicVal">55%</span></label>
           <input type="range" id="musicVol" min="0" max="100" step="5">
+          <label>Stiluri video în rotație (fiecare postare are alt stil)</label>
+          <div class="checks" id="styleChecks"></div>
           <label>Tipuri de afaceri în povești (alege din ele, fără să se repete)</label>
           <div class="checks" id="bizChecks"></div>
           <h3>🏷 Brand</h3>
@@ -571,13 +572,19 @@ function fillSettings(s) {
   const v = s.voice || {}; $("voiceName").value = v.voice || "auto"; $("voiceRate").value = v.rate || "+6%";
   const au = s.audio || {}; $("sfxOn").value = au.sfx === false ? "0" : "1";
   $("musicVol").value = Math.round((au.music_volume ?? 0.55) * 100); $("musicVal").textContent = $("musicVol").value + "%";
-  $("storyShare").value = s.video.story_share || "most";
+  $("altCar").value = s.alternate_carousel === false ? "0" : "1";
+  const en = s.video.styles || Object.keys(STYLES_UI);
+  $("styleChecks").replaceChildren(...Object.entries(STYLES_UI).map(([k, n]) => {
+    const c = el("input", { type: "checkbox", value: k }); c.checked = en.includes(k);
+    return el("label", {}, c, n);
+  }));
   const biz = (s.story || {}).businesses || Object.keys(BIZ);
   $("bizChecks").replaceChildren(...Object.entries(BIZ).map(([k, n]) => {
     const c = el("input", { type: "checkbox", value: k }); c.checked = biz.includes(k);
     return el("label", {}, c, n);
   }));
 }
+const STYLES_UI = {"pixel_art": "👾 Pixel art", "chalkboard": "🖍 Chalkboard", "glow_sketch": "✨ Glow sketch", "ps2": "🎮 PS2", "comic": "💥 Comic", "flat_vector": "🟦 Flat vector", "minimal_line": "✏️ Minimal line", "cgi_motion": "🎬 CGI motion", "lego": "🧱 LEGO-style", "explainer_3d": "🏙 Explainer 3D", "cinematic": "📱 Cinematic 3D (iPhone + Mac)", "liquid_glass": "🫧 Liquid Glass"};
 const BIZ = { salon: "💇 Salon", cafe: "☕ Cafenea", clinic: "🩺 Clinică", restaurant: "🍝 Restaurant", store: "🛍 Magazin", gym: "🏋️ Sală de sport" };
 $("musicVol").oninput = () => { $("musicVal").textContent = $("musicVol").value + "%"; };
 $("background").onchange = () => $("pexelsBox").classList.toggle("hidden", $("background").value !== "pexels");
@@ -607,7 +614,9 @@ $("saveSettings").onclick = (e) => withBtn(e.currentTarget, async () => {
     stories_per_slot: $("storiesPer").value, post_to_facebook: $("postFb").value === "1", repost_to_story: $("repost").value === "1",
     comments: { enabled: $("cmEnabled").value === "1", every_hours: $("cmEvery").value, max_per_run: $("cmMax").value, instructions: $("cmInstr").value },
     timezone: $("timezone").value, language: $("language").value, hashtags_count: $("hashtags").value,
-    video: { theme: $("theme").value, style: $("style").value, palette: $("palette").value, background: $("background").value, story_share: $("storyShare").value },
+    video: { theme: $("theme").value, style: $("style").value, palette: $("palette").value, background: $("background").value,
+      styles: [...$("styleChecks").querySelectorAll("input:checked")].map(x => x.value) },
+    alternate_carousel: $("altCar").value === "1",
     brand: { name: $("bName").value, handle: $("bHandle").value, description: $("bDesc").value,
       audience: $("bAudience").value, tone: $("bTone").value, call_to_action: $("bCta").value },
     content_pillars: $("pillars").value.split("\n").map(x => x.trim()).filter(Boolean),
@@ -619,7 +628,7 @@ $("saveSettings").onclick = (e) => withBtn(e.currentTarget, async () => {
 async function installNow() { await api("install", {}); toast("✓ Instalat! Programarea automată e activă."); await load(true); }
 async function runMode(mode, btn) {
   const kind = $("kind").value;
-  const names = { reel: "un Reel (poveste animată)", carousel: "un carusel", story: "stories", comments: "răspunsuri la comentarii" };
+  const names = { reel: "un Reel (următorul stil din rotație)", carousel: "un carusel", story: "stories", comments: "răspunsuri la comentarii" };
   if (kind === "comments") mode = "now";
   if (mode === "now" && !confirm(`Fac ${names[kind]} și îl public acum${S.settings && S.settings.post_to_facebook !== false ? " (Instagram + Facebook)" : ""}?`)) return;
   await withBtn(btn, async () => {

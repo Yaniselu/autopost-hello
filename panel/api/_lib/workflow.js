@@ -68,6 +68,10 @@ ${crons.join("\n")}
         description: "slot programat (completat automat)"
         type: string
         default: ""
+      style:
+        description: "stil video forțat (doar pentru teste manuale)"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -134,7 +138,7 @@ jobs:
           FB_PAGE_ID: \${{ secrets.FB_PAGE_ID }}
           BLOB_READ_WRITE_TOKEN: \${{ secrets.BLOB_READ_WRITE_TOKEN }}
           RUN_URL: \${{ github.server_url }}/\${{ github.repository }}/actions/runs/\${{ github.run_id }}
-        run: python -m autoposter cloud --kind "\${{ steps.due.outputs.kind }}" --mode "\${{ steps.due.outputs.mode }}" --slot "\${{ steps.due.outputs.slot }}"
+        run: python -m autoposter cloud --kind "\${{ steps.due.outputs.kind }}" --mode "\${{ steps.due.outputs.mode }}" --slot "\${{ steps.due.outputs.slot }}" --style "\${{ inputs.style }}"
 
       - if: always() && ${when}
         name: Save history
