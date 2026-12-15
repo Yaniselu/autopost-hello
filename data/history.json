@@ -11783,5 +11783,53 @@
     "fb_id": "1018059957518076"
    }
   ]
+ },
+ {
+  "time": "2026-12-15T10:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-15T10:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/49493195812",
+  "topic": "customer support questions an AI can handle for you",
+  "pillar": "customer support questions an AI can handle for you",
+  "hook": "3 questions *waste* your day",
+  "caption": "Your inbox fills up with the exact same questions every week. Pricing, hours, and basic details take hours away from building your business.\n\nSmart tools can handle these routine messages instantly so you focus on high value tasks.\n\nHow many hours do you spend typing the same replies every day?\n\nComment DEMO and we'll send you a free demo in DM.\n\n#businessautomation #smallbiz #customerservice #productivity #efficiency",
+  "hook_type": "number",
+  "hook_options": [
+   {
+    "text": "3 questions *waste* your day",
+    "type": "number"
+   },
+   {
+    "text": "Stop answering the *same* questions",
+    "type": "bold_claim"
+   },
+   {
+    "text": "Are you stuck in a *loop*?",
+    "type": "question"
+   }
+  ],
+  "style": "cinematic",
+  "voice": "en-US-AvaMultilingualNeural",
+  "plan": {
+   "hook": "rise_turn",
+   "problem": "high_angle",
+   "solution": "phone_focus",
+   "result": "duo_front",
+   "cta": "duo_cta",
+   "bg": "bokeh",
+   "type": "caption",
+   "transition": "whip",
+   "finish_phone": "desert",
+   "finish_laptop": "silver",
+   "theme": "light",
+   "palette": "emerald"
+  },
+  "ig_id": "18097083473198806",
+  "permalink": "https://www.instagram.com/reel/Dg9ky19h_Hm/",
+  "fb_id": "1190749990224057",
+  "fb_link": "https://www.facebook.com/reel/1190749990224057",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
