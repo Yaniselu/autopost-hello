@@ -12478,5 +12478,55 @@
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261215-222915-MZQC9Zs5KyFSi3SpDqFfqaHfIbgwFy.mp4",
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261215-222915-uXcgdtPV0bmxki7bXupDKQrGsEozPF.jpg"
   ]
+ },
+ {
+  "time": "2026-12-16T00:34+02:00",
+  "type": "reel",
+  "mode": "test",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/49664461897",
+  "topic": "simple things a small business can put on autopilot this week, no tech skills",
+  "pillar": "simple things a small business can put on autopilot this week, no tech skills",
+  "hook": "Three simple tasks killing your bookings daily.",
+  "caption": "Three simple tasks are quietly chasing your paying clients away. When customers have to wait hours for basic answers, they book with whoever replies first.\n\nAutomating FAQs and bookings takes zero tech skills and saves you hours every week. How long does a client usually wait for your reply?\n\nComment DEMO and we'll send you a free demo in DM.\n\n#smallbusinessowner #businessgrowth #customerexperience #businesstips #automation",
+  "hook_type": "number",
+  "hook_options": [
+   {
+    "text": "3 simple tasks killing your bookings daily",
+    "type": "number"
+   },
+   {
+    "text": "Why clients leave your website unanswered",
+    "type": "pain"
+   },
+   {
+    "text": "What happens when you reply too late?",
+    "type": "question"
+   }
+  ],
+  "style": "explainer_3d",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "plan": {
+   "style": "explainer_3d",
+   "look": "explainer_3d",
+   "theme": "light",
+   "palette": "coral",
+   "business": "clinic",
+   "story_type": "customer_pov",
+   "sets": [
+    "gym",
+    "kitchen",
+    "shop",
+    "supermarket"
+   ],
+   "names": [
+    "Lucas",
+    "Clara"
+   ]
+  },
+  "status": "test",
+  "previews": [
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261215-223443-yDS3eSwgoRSwa3dpz8EgDkHUgbiVl5.mp4",
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261215-223443-aUZtPAQuIylyonVDyNJmebBHuDXhfM.jpg"
+  ]
  }
 ]
