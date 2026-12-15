@@ -12283,5 +12283,53 @@
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261215-215855-f8NJLVK5Zju186hA1bnqDOa9l5uEic.mp4",
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261215-215855-ecPxhMKlIpcs8Bd0Jv69vdtgoZmSq9.jpg"
   ]
+ },
+ {
+  "time": "2026-12-16T00:04+02:00",
+  "type": "reel",
+  "mode": "test",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/49658664128",
+  "topic": "simple things a small business can put on autopilot this week, no tech skills",
+  "pillar": "simple things a small business can put on autopilot this week, no tech skills",
+  "hook": "Three messages while your hands are full.",
+  "caption": "3 messages while your hands are full.\nPut routine customer questions on autopilot so you can focus on the work that pays.\nComment DEMO and we'll send you a free demo in DM.\n\n#smallbusinessowner #customerservice #automation #businesstips #entrepreneurlife",
+  "hook_type": "number",
+  "hook_options": [
+   {
+    "text": "3 messages while your hands are full",
+    "type": "number"
+   },
+   {
+    "text": "Stop typing the exact same replies",
+    "type": "pain"
+   },
+   {
+    "text": "Can your site handle the rush?",
+    "type": "question"
+   }
+  ],
+  "style": "flat_vector",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "plan": {
+   "style": "flat_vector",
+   "look": "flat_vector",
+   "theme": "light",
+   "palette": "cobalt",
+   "business": "bakery",
+   "story_type": "kitchen_chaos",
+   "sets": [
+    "kitchen",
+    "rooftop"
+   ],
+   "names": [
+    "Sam",
+    "Milo"
+   ]
+  },
+  "status": "test",
+  "previews": [
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261215-220405-ZXIKqaoQNlAddlvKKGTBg4rPkFbbBe.mp4",
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261215-220405-rzvdcHejFjGxl5161k8r7zH1bA7SkN.jpg"
+  ]
  }
 ]
