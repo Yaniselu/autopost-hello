@@ -11972,5 +11972,22 @@
   "fb_link": "https://www.facebook.com/1491182390739007_122118567693546258",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-15T19:33+02:00",
+  "type": "story",
+  "mode": "scheduled",
+  "slot": "story@2026-12-15T19:30:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/49603160220",
+  "topic": "Who answers while you're busy?",
+  "hook": "Who answers while you're busy?",
+  "caption": "Who answers while you're busy? — When a hot prospect asks about pricing during your meetings, who responds? If nobody answers, they contact your competitor.",
+  "status": "posted",
+  "stories": [
+   {
+    "ig_id": "18122809408799064",
+    "fb_id": "2054687018526929"
+   }
+  ]
  }
 ]

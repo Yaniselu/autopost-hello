@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-15T17:01+00:00",
- "posts_measured": 248,
+ "updated": "2026-12-15T17:33+00:00",
+ "posts_measured": 249,
  "basic_only": false,
  "by_type": {
   "reel": {
@@ -8,8 +8,8 @@
    "n": 179
   },
   "carousel": {
-   "avg": 139.3,
-   "n": 69
+   "avg": 138.8,
+   "n": 70
   }
  },
  "by_style": {
@@ -28,8 +28,8 @@
  },
  "by_pillar": {
   "an AI assistant answering website visitors 24/7 (before vs after)": {
-   "avg": 134.2,
-   "n": 20
+   "avg": 133.0,
+   "n": 21
   },
   "losing customers because nobody replies fast enough": {
    "avg": 134.4,
@@ -144,8 +144,8 @@
    "n": 27
   },
   "19:01": {
-   "avg": 140.1,
-   "n": 28
+   "avg": 139.0,
+   "n": 29
   },
   "20:54": {
    "avg": 137.2,
