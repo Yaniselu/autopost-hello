@@ -52,6 +52,7 @@ def load_config() -> dict:
     cfg["voice"] = s.get("voice") or {"enabled": True}
     cfg.setdefault("audio", {}).update({k: v for k, v in (s.get("audio") or {}).items() if v is not None})
     cfg["story"] = s.get("story") or {}
+    cfg["alternate_carousel"] = bool(s.get("alternate_carousel", False))
     cfg["dm"] = s.get("dm") or {}
     cfg["learning"] = s.get("learning") or {"enabled": True}
     cfg["stories_per_slot"] = int(s.get("stories_per_slot", 1) or 1)

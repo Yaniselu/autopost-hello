@@ -293,6 +293,17 @@ def run_cloud(cfg: dict, kind: str, mode: str, slot: str) -> None:
         run_comments(cfg)
         return
 
+    # every other day the first reel slot becomes a carousel (setting "alternate_carousel")
+    if kind == "reel" and mode == "scheduled" and slot and cfg.get("alternate_carousel"):
+        try:
+            when = dt.datetime.fromisoformat(slot.split("@", 1)[1])
+            first = sorted(cfg["schedule"].get("times") or [])[:1]
+            if first and when.strftime("%H:%M") == first[0] and when.date().toordinal() % 2 == 1:
+                kind = "carousel"
+                print("[schedule] alternate day -> carousel instead of the first reel")
+        except (IndexError, ValueError):
+            pass
+
     entry = {"time": dt.datetime.now(ZoneInfo(cfg.get("timezone", "Europe/Bucharest"))).isoformat(timespec="minutes"),
              "type": kind, "mode": mode, "slot": slot or None, "run_url": os.environ.get("RUN_URL")}
     failed = False

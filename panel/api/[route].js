@@ -78,6 +78,7 @@ function validateSettings(input, current) {
   if (input.stories_per_slot !== undefined) s.stories_per_slot = Math.max(1, Math.min(5, parseInt(input.stories_per_slot, 10) || 1));
   if (input.post_to_facebook !== undefined) s.post_to_facebook = !!input.post_to_facebook;
   if (input.repost_to_story !== undefined) s.repost_to_story = !!input.repost_to_story;
+  if (input.alternate_carousel !== undefined) s.alternate_carousel = !!input.alternate_carousel;
   if (input.voice) {
     s.voice = { ...(s.voice || {}), enabled: !!input.voice.enabled };
     if (VOICES.includes(input.voice.voice)) s.voice.voice = input.voice.voice;

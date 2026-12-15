@@ -2,11 +2,8 @@
   "paused": false,
   "timezone": "Europe/Bucharest",
   "times": [
-    "08:00",
-    "10:00",
-    "10:30",
-    "16:00",
-    "20:00"
+    "13:00",
+    "19:00"
   ],
   "language": "English",
   "hashtags_count": 5,
@@ -34,15 +31,8 @@
     "palette": "random",
     "background": "liquid"
   },
-  "carousel_times": [
-    "13:00",
-    "19:00"
-  ],
-  "story_times": [
-    "09:30",
-    "15:30",
-    "19:30"
-  ],
+  "carousel_times": [],
+  "story_times": [],
   "stories_per_slot": 1,
   "post_to_facebook": true,
   "repost_to_story": true,
@@ -67,5 +57,6 @@
     "instructions": "Raspunde in engleza, trimite la dm sau pe velosyntech.com"
   },
   "instagram_username": "velosyntechcom",
-  "facebook_page": "Velosyntech"
+  "facebook_page": "Velosyntech",
+  "alternate_carousel": true
 }
