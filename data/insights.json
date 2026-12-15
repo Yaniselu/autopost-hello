@@ -1,88 +1,88 @@
 {
- "updated": "2026-12-15T21:44+00:00",
- "posts_measured": 249,
+ "updated": "2026-12-15T21:50+00:00",
+ "posts_measured": 250,
  "basic_only": false,
  "by_type": {
   "reel": {
-   "avg": 133.8,
-   "n": 179
+   "avg": 135.7,
+   "n": 180
   },
   "carousel": {
-   "avg": 138.9,
+   "avg": 139.0,
    "n": 70
   }
  },
  "by_style": {
   "cinematic": {
-   "avg": 126.2,
+   "avg": 128.5,
    "n": 39
   },
   "liquid_glass": {
-   "avg": 126.6,
+   "avg": 127.5,
    "n": 35
   },
   "story": {
-   "avg": 138.5,
-   "n": 104
+   "avg": 140.6,
+   "n": 105
   }
  },
  "by_pillar": {
   "an AI assistant answering website visitors 24/7 (before vs after)": {
-   "avg": 136.1,
+   "avg": 136.6,
    "n": 21
   },
   "losing customers because nobody replies fast enough": {
-   "avg": 137.8,
+   "avg": 138.7,
    "n": 40
   },
   "turning website visitors into leads and booked demos": {
-   "avg": 133.4,
+   "avg": 135.5,
    "n": 35
   },
   "answering customers in any language automatically": {
-   "avg": 136.8,
+   "avg": 137.4,
    "n": 57
   },
   "simple n8n automations that save hours every week": {
-   "avg": 135.0,
+   "avg": 136.1,
    "n": 33
   },
   "customer support questions an AI can handle for you": {
-   "avg": 137.2,
+   "avg": 139.2,
    "n": 43
   },
   "myths vs facts about AI chatbots for small businesses": {
-   "avg": 135.0,
-   "n": 10
+   "avg": 134.2,
+   "n": 11
   },
   "what happens after hours when your website gets a question": {
-   "avg": 112.8,
+   "avg": 120.7,
    "n": 10
   }
  },
  "by_hook_type": {
   "pain": {
-   "avg": 133.1,
+   "avg": 135.8,
    "n": 77
   },
   "question": {
-   "avg": 138.6,
-   "n": 58
+   "avg": 138.8,
+   "n": 59
   },
   "bold_claim": {
    "avg": 113.2,
    "n": 6
   },
   "myth": {
-   "avg": 124.6,
+   "avg": 127.7,
    "n": 4
   },
   "number": {
-   "avg": 136.0,
+   "avg": 141.0,
    "n": 18
   },
   "curiosity": {
-   "avg": 122.8,
+   "avg": 124.3,
    "n": 15
   }
  },
@@ -108,19 +108,19 @@
    "n": 2
   },
   "20:01": {
-   "avg": 133.8,
-   "n": 28
+   "avg": 135.2,
+   "n": 29
   },
   "08:01": {
-   "avg": 140.5,
+   "avg": 143.8,
    "n": 30
   },
   "10:01": {
-   "avg": 124.6,
+   "avg": 127.3,
    "n": 33
   },
   "10:31": {
-   "avg": 140.0,
+   "avg": 142.4,
    "n": 28
   },
   "13:01": {
@@ -140,11 +140,11 @@
    "n": 1
   },
   "16:01": {
-   "avg": 123.2,
+   "avg": 124.0,
    "n": 27
   },
   "19:01": {
-   "avg": 139.1,
+   "avg": 139.2,
    "n": 29
   },
   "20:54": {
@@ -188,7 +188,7 @@
    "n": 1
   },
   "17:46": {
-   "avg": 120.2,
+   "avg": 123.8,
    "n": 3
   },
   "19:55": {
@@ -216,7 +216,7 @@
    "n": 2
   },
   "13:02": {
-   "avg": 140.1,
+   "avg": 140.3,
    "n": 3
   },
   "16:04": {
@@ -240,7 +240,7 @@
    "n": 1
   },
   "08:56": {
-   "avg": 133.2,
+   "avg": 147.4,
    "n": 1
   }
  },
@@ -803,6 +803,40 @@
     "saved": 1,
     "shares": 0,
     "total_interactions": 4
+   }
+  },
+  {
+   "hook": "Stop answering the exact same customer question twenty times today.",
+   "type": "reel",
+   "style": "story",
+   "score": 174.85,
+   "permalink": "https://www.instagram.com/reel/Dg4eeaPtlsR/",
+   "metrics": {
+    "views": 287,
+    "reach": 214,
+    "likes": 1,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 1,
+    "avg_watch_s": 8.07
+   }
+  },
+  {
+   "hook": "Midnight orders arrive while you sleep, but nobody is there to answer.",
+   "type": "reel",
+   "style": "story",
+   "score": 168.77,
+   "permalink": "https://www.instagram.com/reel/Dg9W2yqBsAA/",
+   "metrics": {
+    "views": 217,
+    "reach": 151,
+    "likes": 0,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "avg_watch_s": 8.54
    }
   }
  ],
