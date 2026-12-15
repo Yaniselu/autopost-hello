@@ -11766,5 +11766,22 @@
   "fb_link": "https://www.facebook.com/reel/1151232201021411",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-15T09:31+02:00",
+  "type": "story",
+  "mode": "scheduled",
+  "slot": "story@2026-12-15T09:30:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/49488590902",
+  "topic": "3 unexpected sales killers",
+  "hook": "3 unexpected sales killers",
+  "caption": "3 unexpected sales killers — Most online shoppers leave your site forever if you do not reply in under two minutes.",
+  "status": "posted",
+  "stories": [
+   {
+    "ig_id": "18388713220239633",
+    "fb_id": "1018059957518076"
+   }
+  ]
  }
 ]
