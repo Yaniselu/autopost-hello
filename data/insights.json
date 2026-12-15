@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-15T11:01+00:00",
- "posts_measured": 246,
+ "updated": "2026-12-15T13:31+00:00",
+ "posts_measured": 247,
  "basic_only": false,
  "by_type": {
   "reel": {
@@ -8,8 +8,8 @@
    "n": 178
   },
   "carousel": {
-   "avg": 139.4,
-   "n": 68
+   "avg": 139.3,
+   "n": 69
   }
  },
  "by_style": {
@@ -56,8 +56,8 @@
    "n": 10
   },
   "what happens after hours when your website gets a question": {
-   "avg": 100.8,
-   "n": 9
+   "avg": 103.9,
+   "n": 10
   }
  },
  "by_hook_type": {
@@ -124,8 +124,8 @@
    "n": 28
   },
   "13:01": {
-   "avg": 136.5,
-   "n": 29
+   "avg": 136.4,
+   "n": 30
   },
   "18:54": {
    "avg": 147.5,
