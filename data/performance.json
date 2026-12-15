@@ -3851,17 +3851,18 @@
   "permalink": "https://www.instagram.com/p/Dgms46SjOPw/"
  },
  "18660229360061783": {
-  "fetched": "2026-12-15T07:31:39.587819+00:00",
+  "fetched": "2026-12-15T21:44:13.094226+00:00",
   "metrics": {
-   "views": 98,
-   "reach": 47,
+   "views": 99,
+   "reach": 48,
    "likes": 0,
    "comments": 0,
    "saved": 0,
    "shares": 0,
-   "total_interactions": 0
+   "total_interactions": 0,
+   "avg_watch_s": 3.48
   },
-  "score": 114.88,
+  "score": 129.05,
   "type": "reel",
   "style": "liquid_glass",
   "pillar": "simple n8n automations that save hours every week",
@@ -3872,17 +3873,17 @@
   "permalink": "https://www.instagram.com/reel/DgnCAOVTvio/"
  },
  "18118523647864953": {
-  "fetched": "2026-12-15T07:31:39.587819+00:00",
+  "fetched": "2026-12-15T21:44:13.094226+00:00",
   "metrics": {
-   "views": 259,
-   "reach": 55,
+   "views": 263,
+   "reach": 56,
    "likes": 0,
    "comments": 0,
    "saved": 0,
    "shares": 0,
    "total_interactions": 0
   },
-  "score": 139.02,
+  "score": 139.4,
   "type": "carousel",
   "style": null,
   "pillar": "answering customers in any language automatically",
@@ -3893,17 +3894,18 @@
   "permalink": "https://www.instagram.com/p/DgnWFHxDIdF/"
  },
  "18128309170705119": {
-  "fetched": "2026-12-15T07:31:39.587819+00:00",
+  "fetched": "2026-12-15T21:44:13.094226+00:00",
   "metrics": {
-   "views": 125,
-   "reach": 68,
+   "views": 128,
+   "reach": 70,
    "likes": 0,
    "comments": 0,
    "saved": 0,
    "shares": 0,
-   "total_interactions": 0
+   "total_interactions": 0,
+   "avg_watch_s": 2.62
   },
-  "score": 120.91,
+  "score": 131.98,
   "type": "reel",
   "style": "story",
   "pillar": "customer support questions an AI can handle for you",
@@ -3914,7 +3916,7 @@
   "permalink": "https://www.instagram.com/reel/Dgnd2VzivRW/"
  },
  "18147131074612130": {
-  "fetched": "2026-12-15T07:31:39.587819+00:00",
+  "fetched": "2026-12-15T21:44:13.094226+00:00",
   "metrics": {
    "views": 220,
    "reach": 142,
@@ -3922,9 +3924,10 @@
    "comments": 0,
    "saved": 0,
    "shares": 0,
-   "total_interactions": 1
+   "total_interactions": 1,
+   "avg_watch_s": 4.77
   },
-  "score": 135.95,
+  "score": 155.03,
   "type": "reel",
   "style": "story",
   "pillar": "simple n8n automations that save hours every week",
@@ -3935,17 +3938,18 @@
   "permalink": "https://www.instagram.com/reel/DgnfD-uzTRy/"
  },
  "17891965287485291": {
-  "fetched": "2026-12-15T07:31:39.587819+00:00",
+  "fetched": "2026-12-15T21:44:13.094226+00:00",
   "metrics": {
-   "views": 225,
-   "reach": 153,
+   "views": 226,
+   "reach": 154,
    "likes": 2,
    "comments": 0,
    "saved": 0,
    "shares": 0,
-   "total_interactions": 2
+   "total_interactions": 2,
+   "avg_watch_s": 4.44
   },
-  "score": 137.51,
+  "score": 155.38,
   "type": "reel",
   "style": "story",
   "pillar": "answering customers in any language automatically",
@@ -3956,7 +3960,7 @@
   "permalink": "https://www.instagram.com/reel/DgowTkihHtc/"
  },
  "18395533426229185": {
-  "fetched": "2026-12-15T07:31:39.587819+00:00",
+  "fetched": "2026-12-15T21:44:13.094226+00:00",
   "metrics": {
    "views": 139,
    "reach": 78,
@@ -3964,9 +3968,10 @@
    "comments": 0,
    "saved": 0,
    "shares": 0,
-   "total_interactions": 1
+   "total_interactions": 1,
+   "avg_watch_s": 2.48
   },
-  "score": 124.54,
+  "score": 134.46,
   "type": "reel",
   "style": "cinematic",
   "pillar": "an AI assistant answering website visitors 24/7 (before vs after)",
@@ -3977,17 +3982,18 @@
   "permalink": "https://www.instagram.com/reel/Dgo_L30MDQE/"
  },
  "18096127976226585": {
-  "fetched": "2026-12-15T07:31:39.587819+00:00",
+  "fetched": "2026-12-15T21:44:13.094226+00:00",
   "metrics": {
-   "views": 220,
+   "views": 221,
    "reach": 145,
    "likes": 1,
    "comments": 0,
    "saved": 0,
    "shares": 0,
-   "total_interactions": 1
+   "total_interactions": 1,
+   "avg_watch_s": 4.68
   },
-  "score": 135.95,
+  "score": 154.79,
   "type": "reel",
   "style": "story",
   "pillar": "answering customers in any language automatically",
@@ -3998,9 +4004,9 @@
   "permalink": "https://www.instagram.com/reel/DgpBInnB6Mp/"
  },
  "18643593832023207": {
-  "fetched": "2026-12-15T07:31:39.587819+00:00",
+  "fetched": "2026-12-15T21:44:13.094226+00:00",
   "metrics": {
-   "views": 275,
+   "views": 281,
    "reach": 56,
    "likes": 0,
    "comments": 0,
@@ -4008,7 +4014,7 @@
    "shares": 0,
    "total_interactions": 0
   },
-  "score": 140.51,
+  "score": 141.05,
   "type": "carousel",
   "style": null,
   "pillar": "simple n8n automations that save hours every week",
@@ -4019,17 +4025,18 @@
   "permalink": "https://www.instagram.com/p/DgpR9P_FwCS/"
  },
  "18109211401997451": {
-  "fetched": "2026-12-15T07:31:39.587819+00:00",
+  "fetched": "2026-12-15T21:44:13.094226+00:00",
   "metrics": {
-   "views": 126,
-   "reach": 51,
+   "views": 127,
+   "reach": 52,
    "likes": 0,
    "comments": 0,
    "saved": 0,
    "shares": 0,
-   "total_interactions": 0
+   "total_interactions": 0,
+   "avg_watch_s": 2.86
   },
-  "score": 121.1,
+  "score": 132.74,
   "type": "reel",
   "style": "liquid_glass",
   "pillar": "simple n8n automations that save hours every week",
@@ -4040,7 +4047,7 @@
   "permalink": "https://www.instagram.com/reel/DgpmW-lJvTC/"
  },
  "18039904904909337": {
-  "fetched": "2026-12-15T07:31:39.587819+00:00",
+  "fetched": "2026-12-15T21:44:13.094226+00:00",
   "metrics": {
    "views": 275,
    "reach": 62,
@@ -4061,17 +4068,18 @@
   "permalink": "https://www.instagram.com/p/Dgp7Irvke5K/"
  },
  "18150587317606035": {
-  "fetched": "2026-12-15T07:31:39.587819+00:00",
+  "fetched": "2026-12-15T21:44:13.094226+00:00",
   "metrics": {
-   "views": 127,
+   "views": 128,
    "reach": 68,
    "likes": 0,
    "comments": 0,
    "saved": 0,
    "shares": 0,
-   "total_interactions": 0
+   "total_interactions": 0,
+   "avg_watch_s": 3.59
   },
-  "score": 121.3,
+  "score": 135.86,
   "type": "reel",
   "style": "story",
   "pillar": "answering customers in any language automatically",
@@ -4082,17 +4090,18 @@
   "permalink": "https://www.instagram.com/reel/DgqDOmEB1eU/"
  },
  "17920190754548427": {
-  "fetched": "2026-12-15T07:31:39.587819+00:00",
+  "fetched": "2026-12-15T21:44:13.094226+00:00",
   "metrics": {
-   "views": 131,
-   "reach": 55,
+   "views": 133,
+   "reach": 56,
    "likes": 0,
    "comments": 0,
    "saved": 0,
    "shares": 0,
-   "total_interactions": 0
+   "total_interactions": 0,
+   "avg_watch_s": 2.83
   },
-  "score": 122.07,
+  "score": 133.77,
   "type": "reel",
   "style": "story",
   "pillar": "answering customers in any language automatically",
@@ -4103,17 +4112,18 @@
   "permalink": "https://www.instagram.com/reel/DgrVrjDJ0rd/"
  },
  "18123610921961524": {
-  "fetched": "2026-12-15T07:31:39.587819+00:00",
+  "fetched": "2026-12-15T21:44:13.094226+00:00",
   "metrics": {
-   "views": 109,
-   "reach": 61,
+   "views": 110,
+   "reach": 62,
    "likes": 0,
    "comments": 0,
    "saved": 0,
    "shares": 0,
-   "total_interactions": 0
+   "total_interactions": 0,
+   "avg_watch_s": 2.32
   },
-  "score": 117.51,
+  "score": 127.02,
   "type": "reel",
   "style": "cinematic",
   "pillar": "answering customers in any language automatically",
@@ -4124,17 +4134,18 @@
   "permalink": "https://www.instagram.com/reel/DgrjtMVRmd2/"
  },
  "18238980448321354": {
-  "fetched": "2026-12-15T07:31:39.587819+00:00",
+  "fetched": "2026-12-15T21:44:13.094226+00:00",
   "metrics": {
-   "views": 199,
-   "reach": 149,
+   "views": 201,
+   "reach": 150,
    "likes": 2,
    "comments": 0,
    "saved": 0,
    "shares": 0,
-   "total_interactions": 2
+   "total_interactions": 2,
+   "avg_watch_s": 5.14
   },
-  "score": 134.46,
+  "score": 155.27,
   "type": "reel",
   "style": "story",
   "pillar": "customer support questions an AI can handle for you",
@@ -4145,9 +4156,9 @@
   "permalink": "https://www.instagram.com/reel/DgrmauNC77a/"
  },
  "18152874409559342": {
-  "fetched": "2026-12-15T07:31:39.587819+00:00",
+  "fetched": "2026-12-15T21:44:13.094226+00:00",
   "metrics": {
-   "views": 297,
+   "views": 299,
    "reach": 61,
    "likes": 0,
    "comments": 0,
@@ -4155,7 +4166,7 @@
    "shares": 0,
    "total_interactions": 1
   },
-  "score": 142.43,
+  "score": 142.59,
   "type": "carousel",
   "style": null,
   "pillar": "losing customers because nobody replies fast enough",
@@ -4166,17 +4177,18 @@
   "permalink": "https://www.instagram.com/p/Dgr23q1ILBJ/"
  },
  "18117576716579979": {
-  "fetched": "2026-12-15T07:31:39.587819+00:00",
+  "fetched": "2026-12-15T21:44:13.094226+00:00",
   "metrics": {
-   "views": 100,
-   "reach": 54,
+   "views": 101,
+   "reach": 55,
    "likes": 0,
    "comments": 0,
    "saved": 0,
    "shares": 0,
-   "total_interactions": 0
+   "total_interactions": 0,
+   "avg_watch_s": 2.28
   },
-  "score": 115.38,
+  "score": 124.74,
   "type": "reel",
   "style": "liquid_glass",
   "pillar": "losing customers because nobody replies fast enough",
@@ -4187,9 +4199,9 @@
   "permalink": "https://www.instagram.com/reel/DgsLMstRt8g/"
  },
  "18146283937612500": {
-  "fetched": "2026-12-15T07:31:39.587819+00:00",
+  "fetched": "2026-12-15T21:44:13.094226+00:00",
   "metrics": {
-   "views": 291,
+   "views": 292,
    "reach": 61,
    "likes": 0,
    "comments": 0,
@@ -4197,7 +4209,7 @@
    "shares": 0,
    "total_interactions": 1
   },
-  "score": 141.92,
+  "score": 142.0,
   "type": "carousel",
   "style": null,
   "pillar": "answering customers in any language automatically",
@@ -4208,17 +4220,18 @@
   "permalink": "https://www.instagram.com/p/DgsfxIKl2za/"
  },
  "18034033694863522": {
-  "fetched": "2026-12-15T07:31:39.587819+00:00",
+  "fetched": "2026-12-15T21:44:13.094226+00:00",
   "metrics": {
-   "views": 199,
-   "reach": 137,
+   "views": 202,
+   "reach": 139,
    "likes": 1,
    "comments": 0,
    "saved": 0,
    "shares": 0,
-   "total_interactions": 1
+   "total_interactions": 1,
+   "avg_watch_s": 3.72
   },
-  "score": 133.46,
+  "score": 148.71,
   "type": "reel",
   "style": "story",
   "pillar": "answering customers in any language automatically",
@@ -4229,17 +4242,18 @@
   "permalink": "https://www.instagram.com/reel/DgsnvuzAl8r/"
  },
  "17959098987039813": {
-  "fetched": "2026-12-15T07:31:39.587819+00:00",
+  "fetched": "2026-12-15T21:44:13.094226+00:00",
   "metrics": {
-   "views": 178,
-   "reach": 141,
+   "views": 181,
+   "reach": 142,
    "likes": 0,
    "comments": 0,
    "saved": 0,
    "shares": 0,
-   "total_interactions": 0
+   "total_interactions": 0,
+   "avg_watch_s": 6.48
   },
-  "score": 129.68,
+  "score": 156.02,
   "type": "reel",
   "style": "story",
   "pillar": "answering customers in any language automatically",
@@ -4250,17 +4264,18 @@
   "permalink": "https://www.instagram.com/reel/Dgt6s-OBQ0E/"
  },
  "17900806494420970": {
-  "fetched": "2026-12-15T07:31:39.587819+00:00",
+  "fetched": "2026-12-15T21:44:13.094226+00:00",
   "metrics": {
-   "views": 123,
-   "reach": 78,
+   "views": 124,
+   "reach": 79,
    "likes": 0,
    "comments": 0,
    "saved": 0,
    "shares": 0,
-   "total_interactions": 0
+   "total_interactions": 0,
+   "avg_watch_s": 2.41
   },
-  "score": 120.51,
+  "score": 130.35,
   "type": "reel",
   "style": "cinematic",
   "pillar": "simple n8n automations that save hours every week",
@@ -4271,17 +4286,18 @@
   "permalink": "https://www.instagram.com/reel/DguIjOhJWAK/"
  },
  "18090151868708741": {
-  "fetched": "2026-12-15T07:31:39.587819+00:00",
+  "fetched": "2026-12-15T21:44:13.094226+00:00",
   "metrics": {
    "views": 79,
-   "reach": 44,
+   "reach": 45,
    "likes": 0,
    "comments": 0,
    "saved": 0,
    "shares": 0,
-   "total_interactions": 0
+   "total_interactions": 0,
+   "avg_watch_s": 12.26
   },
-  "score": 109.55,
+  "score": 158.59,
   "type": "reel",
   "style": "story",
   "pillar": "answering customers in any language automatically",
@@ -4292,17 +4308,17 @@
   "permalink": "https://www.instagram.com/reel/DguK93fObez/"
  },
  "18141481562506929": {
-  "fetched": "2026-12-15T07:31:39.587819+00:00",
+  "fetched": "2026-12-15T21:44:13.094226+00:00",
   "metrics": {
-   "views": 264,
-   "reach": 58,
+   "views": 267,
+   "reach": 59,
    "likes": 0,
    "comments": 0,
    "saved": 0,
    "shares": 0,
    "total_interactions": 0
   },
-  "score": 139.49,
+  "score": 139.77,
   "type": "carousel",
   "style": null,
   "pillar": "answering customers in any language automatically",
@@ -4313,17 +4329,18 @@
   "permalink": "https://www.instagram.com/p/DgubeGgj563/"
  },
  "17997742386111549": {
-  "fetched": "2026-12-15T07:31:39.587819+00:00",
+  "fetched": "2026-12-15T21:44:13.094226+00:00",
   "metrics": {
-   "views": 93,
-   "reach": 50,
+   "views": 95,
+   "reach": 53,
    "likes": 0,
    "comments": 0,
    "saved": 0,
    "shares": 0,
-   "total_interactions": 0
+   "total_interactions": 0,
+   "avg_watch_s": 1.98
   },
-  "score": 113.58,
+  "score": 122.03,
   "type": "reel",
   "style": "liquid_glass",
   "pillar": "customer support questions an AI can handle for you",
@@ -4334,17 +4351,17 @@
   "permalink": "https://www.instagram.com/reel/DguwEQCqGrn/"
  },
  "18100639187665530": {
-  "fetched": "2026-12-15T07:31:39.587819+00:00",
+  "fetched": "2026-12-15T21:44:13.094226+00:00",
   "metrics": {
-   "views": 262,
-   "reach": 63,
+   "views": 267,
+   "reach": 65,
    "likes": 1,
    "comments": 0,
    "saved": 0,
    "shares": 0,
    "total_interactions": 2
   },
-  "score": 140.3,
+  "score": 140.77,
   "type": "carousel",
   "style": null,
   "pillar": "answering customers in any language automatically",
@@ -4355,17 +4372,18 @@
   "permalink": "https://www.instagram.com/p/DgvEr7KGJD1/"
  },
  "17900658057419180": {
-  "fetched": "2026-12-15T07:31:39.587819+00:00",
+  "fetched": "2026-12-15T21:44:13.094226+00:00",
   "metrics": {
-   "views": 188,
-   "reach": 116,
+   "views": 192,
+   "reach": 119,
    "likes": 1,
    "comments": 0,
    "saved": 0,
    "shares": 0,
-   "total_interactions": 2
+   "total_interactions": 2,
+   "avg_watch_s": 3.06
   },
-  "score": 132.04,
+  "score": 144.81,
   "type": "reel",
   "style": "story",
   "pillar": "simple n8n automations that save hours every week",
@@ -4376,17 +4394,18 @@
   "permalink": "https://www.instagram.com/reel/DgvM1xsh5mX/"
  },
  "17927059347452247": {
-  "fetched": "2026-12-15T07:31:39.587819+00:00",
+  "fetched": "2026-12-15T21:44:13.094226+00:00",
   "metrics": {
-   "views": 103,
-   "reach": 54,
+   "views": 107,
+   "reach": 55,
    "likes": 0,
    "comments": 0,
    "saved": 0,
    "shares": 0,
-   "total_interactions": 0
+   "total_interactions": 0,
+   "avg_watch_s": 4.24
   },
-  "score": 116.11,
+  "score": 134.01,
   "type": "reel",
   "style": "story",
   "pillar": "customer support questions an AI can handle for you",
@@ -4397,17 +4416,18 @@
   "permalink": "https://www.instagram.com/reel/DgwepiQS4jJ/"
  },
  "18417595984094952": {
-  "fetched": "2026-12-15T07:31:39.587819+00:00",
+  "fetched": "2026-12-15T21:44:13.094226+00:00",
   "metrics": {
-   "views": 113,
-   "reach": 59,
+   "views": 114,
+   "reach": 60,
    "likes": 0,
    "comments": 0,
    "saved": 0,
    "shares": 0,
-   "total_interactions": 0
+   "total_interactions": 0,
+   "avg_watch_s": 2.77
   },
-  "score": 118.4,
+  "score": 129.7,
   "type": "reel",
   "style": "cinematic",
   "pillar": "answering customers in any language automatically",
@@ -4418,17 +4438,18 @@
   "permalink": "https://www.instagram.com/reel/DgwtJHqhqy-/"
  },
  "18122335580082972": {
-  "fetched": "2026-12-15T07:31:39.587819+00:00",
+  "fetched": "2026-12-15T21:44:13.094226+00:00",
   "metrics": {
-   "views": 189,
-   "reach": 144,
+   "views": 194,
+   "reach": 145,
    "likes": 1,
    "comments": 0,
    "saved": 0,
    "shares": 0,
-   "total_interactions": 1
+   "total_interactions": 1,
+   "avg_watch_s": 4.49
   },
-  "score": 132.18,
+  "score": 150.78,
   "type": "reel",
   "style": "story",
   "pillar": "answering customers in any language automatically",
@@ -4439,7 +4460,7 @@
   "permalink": "https://www.instagram.com/reel/DgwvjvOhQJQ/"
  },
  "18222942280349218": {
-  "fetched": "2026-12-15T07:31:39.587819+00:00",
+  "fetched": "2026-12-15T21:44:13.094226+00:00",
   "metrics": {
    "views": 229,
    "reach": 54,
@@ -4460,17 +4481,18 @@
   "permalink": "https://www.instagram.com/p/DgxAGR5DYTV/"
  },
  "17983029129137270": {
-  "fetched": "2026-12-15T07:31:39.587819+00:00",
+  "fetched": "2026-12-15T21:44:13.094226+00:00",
   "metrics": {
-   "views": 94,
-   "reach": 49,
+   "views": 95,
+   "reach": 50,
    "likes": 0,
    "comments": 0,
    "saved": 0,
    "shares": 0,
-   "total_interactions": 0
+   "total_interactions": 0,
+   "avg_watch_s": 1.89
   },
-  "score": 113.85,
+  "score": 121.67,
   "type": "reel",
   "style": "liquid_glass",
   "pillar": "myths vs facts about AI chatbots for small businesses",
@@ -4481,17 +4503,17 @@
   "permalink": "https://www.instagram.com/reel/DgxU2WzxFZ6/"
  },
  "18133797721845695": {
-  "fetched": "2026-12-15T07:31:39.587819+00:00",
+  "fetched": "2026-12-15T21:44:13.094226+00:00",
   "metrics": {
-   "views": 263,
-   "reach": 50,
+   "views": 268,
+   "reach": 51,
    "likes": 0,
    "comments": 0,
    "saved": 0,
    "shares": 0,
    "total_interactions": 0
   },
-  "score": 139.4,
+  "score": 139.87,
   "type": "carousel",
   "style": null,
   "pillar": "myths vs facts about AI chatbots for small businesses",
@@ -4502,17 +4524,18 @@
   "permalink": "https://www.instagram.com/p/Dgxpayuodu8/"
  },
  "18084524156385116": {
-  "fetched": "2026-12-15T07:31:39.587819+00:00",
+  "fetched": "2026-12-15T21:44:13.094226+00:00",
   "metrics": {
-   "views": 209,
-   "reach": 155,
+   "views": 212,
+   "reach": 156,
    "likes": 0,
    "comments": 0,
    "saved": 0,
    "shares": 0,
-   "total_interactions": 0
+   "total_interactions": 0,
+   "avg_watch_s": 6.08
   },
-  "score": 133.68,
+  "score": 158.35,
   "type": "reel",
   "style": "story",
   "pillar": "what happens after hours when your website gets a question",
@@ -4523,17 +4546,18 @@
   "permalink": "https://www.instagram.com/reel/DgxxTGYtiOS/"
  },
  "18183967504445273": {
-  "fetched": "2026-12-15T07:31:39.587819+00:00",
+  "fetched": "2026-12-15T21:44:13.094226+00:00",
   "metrics": {
-   "views": 201,
-   "reach": 155,
+   "views": 202,
+   "reach": 156,
    "likes": 0,
    "comments": 0,
    "saved": 0,
    "shares": 0,
-   "total_interactions": 0
+   "total_interactions": 0,
+   "avg_watch_s": 5.87
   },
-  "score": 132.71,
+  "score": 156.31,
   "type": "reel",
   "style": "story",
   "pillar": "an AI assistant answering website visitors 24/7 (before vs after)",
@@ -4544,17 +4568,18 @@
   "permalink": "https://www.instagram.com/reel/DgzDtHrop3o/"
  },
  "17988798651104893": {
-  "fetched": "2026-12-15T08:01:25.670288+00:00",
+  "fetched": "2026-12-15T21:44:13.094226+00:00",
   "metrics": {
-   "views": 96,
-   "reach": 52,
+   "views": 99,
+   "reach": 55,
    "likes": 0,
    "comments": 0,
    "saved": 0,
    "shares": 0,
-   "total_interactions": 0
+   "total_interactions": 0,
+   "avg_watch_s": 2.52
   },
-  "score": 114.37,
+  "score": 125.21,
   "type": "reel",
   "style": "story",
   "pillar": "answering customers in any language automatically",
@@ -4565,7 +4590,7 @@
   "permalink": "https://www.instagram.com/reel/DgzEWvEpluM/"
  },
  "18440166112198826": {
-  "fetched": "2026-12-15T08:01:25.670288+00:00",
+  "fetched": "2026-12-15T21:44:13.094226+00:00",
   "metrics": {
    "views": 127,
    "reach": 73,
@@ -4573,9 +4598,10 @@
    "comments": 0,
    "saved": 0,
    "shares": 0,
-   "total_interactions": 0
+   "total_interactions": 0,
+   "avg_watch_s": 7.93
   },
-  "score": 121.3,
+  "score": 153.02,
   "type": "reel",
   "style": "cinematic",
   "pillar": "simple n8n automations that save hours every week",
@@ -4586,17 +4612,18 @@
   "permalink": "https://www.instagram.com/reel/DgzST3ohc51/"
  },
  "18082506110764293": {
-  "fetched": "2026-12-15T08:01:25.670288+00:00",
+  "fetched": "2026-12-15T21:44:13.094226+00:00",
   "metrics": {
-   "views": 90,
-   "reach": 47,
+   "views": 93,
+   "reach": 49,
    "likes": 0,
    "comments": 0,
    "saved": 0,
    "shares": 0,
-   "total_interactions": 0
+   "total_interactions": 0,
+   "avg_watch_s": 3.24
   },
-  "score": 112.77,
+  "score": 126.54,
   "type": "reel",
   "style": "story",
   "pillar": "answering customers in any language automatically",
@@ -4607,17 +4634,17 @@
   "permalink": "https://www.instagram.com/reel/DgzUwiEo0ly/"
  },
  "17923543560536126": {
-  "fetched": "2026-12-15T08:01:25.670288+00:00",
+  "fetched": "2026-12-15T21:44:13.094226+00:00",
   "metrics": {
-   "views": 282,
-   "reach": 61,
+   "views": 285,
+   "reach": 62,
    "likes": 1,
    "comments": 0,
    "saved": 0,
    "shares": 0,
    "total_interactions": 2
   },
-  "score": 142.14,
+  "score": 142.4,
   "type": "carousel",
   "style": null,
   "pillar": "losing customers because nobody replies fast enough",
@@ -4628,17 +4655,18 @@
   "permalink": "https://www.instagram.com/p/Dgzk_u4DdrF/"
  },
  "18006647888808386": {
-  "fetched": "2026-12-15T08:01:25.670288+00:00",
+  "fetched": "2026-12-15T21:44:13.094226+00:00",
   "metrics": {
-   "views": 129,
-   "reach": 76,
+   "views": 130,
+   "reach": 77,
    "likes": 0,
    "comments": 0,
    "saved": 0,
    "shares": 0,
-   "total_interactions": 0
+   "total_interactions": 0,
+   "avg_watch_s": 2.76
   },
-  "score": 121.69,
+  "score": 132.92,
   "type": "reel",
   "style": "liquid_glass",
   "pillar": "answering customers in any language automatically",
@@ -4649,17 +4677,17 @@
   "permalink": "https://www.instagram.com/reel/Dgz5rhWBrvC/"
  },
  "18081816113456790": {
-  "fetched": "2026-12-15T08:01:25.670288+00:00",
+  "fetched": "2026-12-15T21:44:13.094226+00:00",
   "metrics": {
-   "views": 276,
-   "reach": 64,
+   "views": 280,
+   "reach": 66,
    "likes": 0,
    "comments": 0,
    "saved": 0,
    "shares": 0,
    "total_interactions": 1
   },
-  "score": 140.6,
+  "score": 140.96,
   "type": "carousel",
   "style": null,
   "pillar": "customer support questions an AI can handle for you",
@@ -4670,7 +4698,7 @@
   "permalink": "https://www.instagram.com/p/Dg0OSNWDxPN/"
  },
  "18094412906254786": {
-  "fetched": "2026-12-15T08:01:25.670288+00:00",
+  "fetched": "2026-12-15T21:44:13.094226+00:00",
   "metrics": {
    "views": 228,
    "reach": 153,
@@ -4678,9 +4706,10 @@
    "comments": 0,
    "saved": 0,
    "shares": 0,
-   "total_interactions": 0
+   "total_interactions": 0,
+   "avg_watch_s": 6.14
   },
-  "score": 135.84,
+  "score": 160.4,
   "type": "reel",
   "style": "story",
   "pillar": "what happens after hours when your website gets a question",

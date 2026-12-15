@@ -12089,5 +12089,53 @@
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261215-213952-Tv42mKXGX8Swnl621AkygXq25DCmZJ.mp4",
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261215-213952-fKsTDxIhuk0KiThIeXjwejSNUlLqqP.jpg"
   ]
+ },
+ {
+  "time": "2026-12-15T23:44+02:00",
+  "type": "reel",
+  "mode": "test",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/49654729067",
+  "topic": "simple things a small business can put on autopilot this week, no tech skills",
+  "pillar": "simple things a small business can put on autopilot this week, no tech skills",
+  "hook": "Why is her restaurant always calm?",
+  "caption": "Why is her restaurant always calm while tables stay full? You do not need code or a tech team to put bookings and repetitive questions on autopilot. Which routine task takes up most of your day? Comment DEMO and we'll send you a free demo in DM.\n\n#restaurantowner #smallbiztips #businessgrowth #customersupport #automation",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Why is her restaurant always calm?",
+    "type": "question"
+   },
+   {
+    "text": "How this busy restaurant stays stress free",
+    "type": "curiosity"
+   },
+   {
+    "text": "Three things to automate this week",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "chalkboard",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "plan": {
+   "style": "chalkboard",
+   "look": "chalkboard",
+   "theme": "light",
+   "palette": "cobalt",
+   "business": "restaurant",
+   "story_type": "secret",
+   "sets": [
+    "shop",
+    "street"
+   ],
+   "names": [
+    "Victor",
+    "Chloe"
+   ]
+  },
+  "status": "test",
+  "previews": [
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261215-214447-t536aMqm3Qz2xQQd6SobbDcSabPX1N.mp4",
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261215-214447-tLR0uUk1wejPT0rEqyoSE1jiXxxsIl.jpg"
+  ]
  }
 ]
