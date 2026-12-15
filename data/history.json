@@ -11955,5 +11955,22 @@
   "fb_link": "https://www.facebook.com/reel/1629641991807650",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-15T19:01+02:00",
+  "type": "carousel",
+  "mode": "scheduled",
+  "slot": "carousel@2026-12-15T19:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/49596680124",
+  "topic": "an AI assistant answering website visitors 24/7 (before vs after)",
+  "pillar": "an AI assistant answering website visitors 24/7 (before vs after)",
+  "hook": "Your website *before* and *after* AI",
+  "caption": "Running a business means you cannot be online every minute. But your website visitors expect immediate answers, no matter what time zone they are in.\n\nSwitching from manual form replies to a 24/7 website assistant changes everything. You stop losing high-intent leads to fast-replying competitors while you sleep.\n\nComment DEMO and we'll send you a free demo in DM. 🤖\n\nHow many website inquiries did your business miss last weekend?\n\n#leadgeneration #businessautomation #customerengagement #n8n #aichatbot",
+  "ig_id": "17923497366498116",
+  "permalink": "https://www.instagram.com/p/Dg-hkThlybQ/",
+  "fb_id": "1491182390739007_122118567693546258",
+  "fb_link": "https://www.facebook.com/1491182390739007_122118567693546258",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
