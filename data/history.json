@@ -12331,5 +12331,53 @@
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261215-220405-ZXIKqaoQNlAddlvKKGTBg4rPkFbbBe.mp4",
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261215-220405-rzvdcHejFjGxl5161k8r7zH1bA7SkN.jpg"
   ]
+ },
+ {
+  "time": "2026-12-16T00:12+02:00",
+  "type": "reel",
+  "mode": "test",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/49660184952",
+  "topic": "simple things a small business can put on autopilot this week, no tech skills",
+  "pillar": "simple things a small business can put on autopilot this week, no tech skills",
+  "hook": "Why is this supermarket always calm?",
+  "caption": "Why is this shop always so calm?\nPut your repetitive customer questions on autopilot.\nComment DEMO and we'll send you a free demo in DM.\n\n#smallbusiness #automation #customorservice #efficiency #businessowner",
+  "hook_type": "curiosity",
+  "hook_options": [
+   {
+    "text": "Why is this supermarket always calm?",
+    "type": "curiosity"
+   },
+   {
+    "text": "Stop answering the same questions all day.",
+    "type": "pain"
+   },
+   {
+    "text": "Put your customer chat on autopilot.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "minimal_line",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "plan": {
+   "style": "minimal_line",
+   "look": "minimal_line",
+   "theme": "light",
+   "palette": "tangerine",
+   "business": "store",
+   "story_type": "secret",
+   "sets": [
+    "phone",
+    "supermarket"
+   ],
+   "names": [
+    "Liam",
+    "Zoe"
+   ]
+  },
+  "status": "test",
+  "previews": [
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261215-221224-UlqHqAYQc1MqqzAJbqr40QIyQKiJLm.mp4",
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261215-221224-m7Y0wnl11A14ejNsNxjo3WOX2vGJeu.jpg"
+  ]
  }
 ]
