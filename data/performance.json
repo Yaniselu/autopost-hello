@@ -5502,5 +5502,27 @@
   "hour": "11:54",
   "time": "2026-12-16T11:54+02:00",
   "permalink": "https://www.instagram.com/reel/DhAVECbNClV/"
+ },
+ "17983705290169310": {
+  "fetched": "2026-12-16T09:59:51.085797+00:00",
+  "metrics": {
+   "views": 0,
+   "reach": 0,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 0,
+   "avg_watch_s": 0.0
+  },
+  "score": 0.0,
+  "type": "reel",
+  "style": "lego",
+  "pillar": "simple things a small business can put on autopilot this week, no tech skills",
+  "hook_type": "number",
+  "hook": "3 basic tasks to put on autopilot today",
+  "hour": "11:57",
+  "time": "2026-12-16T11:57+02:00",
+  "permalink": "https://www.instagram.com/reel/DhAVZkWAlF-/"
  }
 }

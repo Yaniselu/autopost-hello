@@ -12974,5 +12974,56 @@
   "fb_link": "https://www.facebook.com/reel/2955608718151267",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-16T11:59+02:00",
+  "type": "reel",
+  "mode": "now",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/49769773552",
+  "topic": "simple things a small business can put on autopilot this week, no tech skills",
+  "pillar": "simple things a small business can put on autopilot this week, no tech skills",
+  "hook": "Three simple tasks killing your bookings daily.",
+  "hook_type": "number",
+  "hook_options": [
+   {
+    "text": "3 simple tasks killing your bookings daily",
+    "type": "number"
+   },
+   {
+    "text": "Why clients leave your website unanswered",
+    "type": "pain"
+   },
+   {
+    "text": "What happens when you reply too late?",
+    "type": "question"
+   }
+  ],
+  "style": "explainer_3d",
+  "plan": {
+   "style": "explainer_3d",
+   "look": "explainer_3d",
+   "theme": "light",
+   "palette": "coral",
+   "business": "clinic",
+   "story_type": "customer_pov",
+   "sets": [
+    "gym",
+    "kitchen",
+    "shop",
+    "supermarket"
+   ],
+   "names": [
+    "Lucas",
+    "Clara"
+   ]
+  },
+  "voice": "en-US-EmmaMultilingualNeural",
+  "caption": "Three simple tasks are quietly chasing your paying clients away. When customers have to wait hours for basic answers, they book with whoever replies first.\n\nAutomating FAQs and bookings takes zero tech skills and saves you hours every week. How long does a client usually wait for your reply?\n\nComment DEMO and we'll send you a free demo in DM.\n\n#smallbusinessowner #businessgrowth #customerexperience #businesstips #automation",
+  "ig_id": "18111904220646047",
+  "permalink": "https://www.instagram.com/reel/DhAVsU7IENT/",
+  "fb_id": "1125980926925289",
+  "fb_link": "https://www.facebook.com/reel/1125980926925289",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
