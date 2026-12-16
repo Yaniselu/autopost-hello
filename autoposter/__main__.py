@@ -170,7 +170,24 @@ def run_job(cfg: dict, kind: str, mode: str) -> dict:
     work = Path(tempfile.mkdtemp(prefix=f"{kind}-"))
     entry = {"type": kind}
     try:
-        if kind == "reel":
+        if kind == "reel" and cfg.get("_preview_url"):
+            # publish a reel that was already rendered as a test preview (exactly the video that was reviewed)
+            import requests
+            src = next((h for h in reversed(history) if cfg["_preview_url"] in (h.get("previews") or [])), None)
+            if not src:
+                raise RuntimeError("preview not found in history")
+            video = OUTPUT / f"reel-{stamp}.mp4"
+            r = requests.get(cfg["_preview_url"], timeout=120)
+            r.raise_for_status()
+            video.write_bytes(r.content)
+            caption = src.get("caption") or ""
+            entry.update({k: src.get(k) for k in ("topic", "pillar", "hook", "hook_type", "hook_options", "style", "plan", "voice")})
+            entry["caption"] = caption
+            pal = (src.get("plan") or {}).get("palette")
+            entry.update(pub.both(lambda: pub.ig_reel(video, caption, cfg), lambda: pub.fb_reel(video, caption, cfg), cfg))
+            entry["status"] = "posted"
+            entry.update(_repost("reel", video, cfg, work, True, pal, src.get("hook", "")))
+        elif kind == "reel":
             style = pick_style(cfg, history)
             print(f"[reel] style: {style}")
             if style == "story" or style in STORY_LOOKS:
@@ -412,6 +429,8 @@ def main():
     cfg = load_config()
     try:
         if args.cmd == "cloud":
+            if args.style.startswith("preview:") and args.mode == "now":
+                cfg["_preview_url"] = args.style.split(":", 1)[1]
             if args.style in ALL_STYLES and args.mode != "scheduled":
                 cfg["_force_style"] = args.style
             run_cloud(cfg, args.kind, args.mode, args.slot)
