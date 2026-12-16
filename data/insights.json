@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-16T09:37+00:00",
- "posts_measured": 250,
+ "updated": "2026-12-16T09:39+00:00",
+ "posts_measured": 251,
  "basic_only": false,
  "by_type": {
   "reel": {
-   "avg": 135.9,
-   "n": 180
+   "avg": 135.2,
+   "n": 181
   },
   "carousel": {
    "avg": 139.5,
@@ -24,6 +24,10 @@
   "story": {
    "avg": 140.8,
    "n": 105
+  },
+  "pixel_art": {
+   "avg": 0.0,
+   "n": 1
   }
  },
  "by_pillar": {
@@ -58,6 +62,10 @@
   "what happens after hours when your website gets a question": {
    "avg": 121.4,
    "n": 10
+  },
+  "simple things a small business can put on autopilot this week, no tech skills": {
+   "avg": 0.0,
+   "n": 1
   }
  },
  "by_hook_type": {
@@ -66,8 +74,8 @@
    "n": 77
   },
   "question": {
-   "avg": 139.5,
-   "n": 59
+   "avg": 137.2,
+   "n": 60
   },
   "bold_claim": {
    "avg": 113.2,
@@ -241,6 +249,10 @@
   },
   "08:56": {
    "avg": 147.4,
+   "n": 1
+  },
+  "11:37": {
+   "avg": 0.0,
    "n": 1
   }
  },

@@ -12577,5 +12577,54 @@
   "fb_link": "https://www.facebook.com/reel/1849361716197371",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-16T11:39+02:00",
+  "type": "reel",
+  "mode": "now",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/49766057950",
+  "topic": "simple things a small business can put on autopilot this week, no tech skills",
+  "pillar": "simple things a small business can put on autopilot this week, no tech skills",
+  "hook": "Why is her restaurant always calm?",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Why is her restaurant always calm?",
+    "type": "question"
+   },
+   {
+    "text": "How this busy restaurant stays stress free",
+    "type": "curiosity"
+   },
+   {
+    "text": "Three things to automate this week",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "chalkboard",
+  "plan": {
+   "style": "chalkboard",
+   "look": "chalkboard",
+   "theme": "light",
+   "palette": "cobalt",
+   "business": "restaurant",
+   "story_type": "secret",
+   "sets": [
+    "shop",
+    "street"
+   ],
+   "names": [
+    "Victor",
+    "Chloe"
+   ]
+  },
+  "voice": "en-US-AndrewMultilingualNeural",
+  "caption": "Why is her restaurant always calm while tables stay full? You do not need code or a tech team to put bookings and repetitive questions on autopilot. Which routine task takes up most of your day? Comment DEMO and we'll send you a free demo in DM.\n\n#restaurantowner #smallbiztips #businessgrowth #customersupport #automation",
+  "ig_id": "18158960971545792",
+  "permalink": "https://www.instagram.com/reel/DhATTShN9qX/",
+  "fb_id": "1519046853413461",
+  "fb_link": "https://www.facebook.com/reel/1519046853413461",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
