@@ -13025,5 +13025,53 @@
   "fb_link": "https://www.facebook.com/reel/1125980926925289",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-16T13:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-16T13:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/49780960088",
+  "topic": "what to do when you get too many messages to answer",
+  "pillar": "what to do when you get too many messages to answer",
+  "hook": "Drowning in *customer messages* today?",
+  "caption": "Too many customer messages piling up? 📩\nSave your top 5 replies as phone shortcuts to answer in seconds.\nHow do you handle inbox overload?\nComment DEMO and we'll send you a free demo in DM.\n\n#smallbusiness #businessowner #timemanagement #customerservice #growthtips",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Drowning in *customer messages* today?",
+    "type": "question"
+   },
+   {
+    "text": "Too many *inquiries* to reply?",
+    "type": "pain"
+   },
+   {
+    "text": "Do *this* when inbox explodes.",
+    "type": "curiosity"
+   }
+  ],
+  "style": "cinematic",
+  "voice": "en-US-BrianMultilingualNeural",
+  "plan": {
+   "hook": "lid_open",
+   "problem": "screen_push",
+   "solution": "orbit_right",
+   "result": "low_hero",
+   "cta": "duo_cta",
+   "bg": "spot",
+   "type": "caption",
+   "transition": "flash",
+   "finish_phone": "black",
+   "finish_laptop": "silver",
+   "theme": "light",
+   "palette": "emerald"
+  },
+  "ig_id": "18120129836028657",
+  "permalink": "https://www.instagram.com/reel/DhAd1iXiz8T/",
+  "fb_id": "1202446276075429",
+  "fb_link": "https://www.facebook.com/reel/1202446276075429",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
