@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-16T11:01+00:00",
- "posts_measured": 260,
+ "updated": "2026-12-16T17:01+00:00",
+ "posts_measured": 261,
  "basic_only": false,
  "by_type": {
   "reel": {
    "avg": 129.6,
-   "n": 190
+   "n": 191
   },
   "carousel": {
    "avg": 139.5,
@@ -14,8 +14,8 @@
  },
  "by_style": {
   "cinematic": {
-   "avg": 128.6,
-   "n": 39
+   "avg": 128.5,
+   "n": 40
   },
   "liquid_glass": {
    "avg": 128.0,
@@ -102,6 +102,10 @@
   "simple things a small business can put on autopilot this week, no tech skills": {
    "avg": 15.2,
    "n": 10
+  },
+  "what to do when you get too many messages to answer": {
+   "avg": 124.3,
+   "n": 1
   }
  },
  "by_hook_type": {
@@ -110,8 +114,8 @@
    "n": 78
   },
   "question": {
-   "avg": 135.0,
-   "n": 61
+   "avg": 134.9,
+   "n": 62
   },
   "bold_claim": {
    "avg": 113.2,
@@ -168,8 +172,8 @@
    "n": 28
   },
   "13:01": {
-   "avg": 136.8,
-   "n": 30
+   "avg": 136.4,
+   "n": 31
   },
   "18:54": {
    "avg": 147.5,

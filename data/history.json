@@ -13073,5 +13073,44 @@
   "fb_link": "https://www.facebook.com/reel/1202446276075429",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-16T19:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-16T19:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/49853383089",
+  "topic": "Customer service stories with a twist ending",
+  "pillar": "customer service stories with a twist ending",
+  "hook": "Can an *angry refund* become big profit?",
+  "caption": "An angry customer wanted a full refund. Ten minutes later, he bought the upgrade.\n\nWhen people complain, they often just picked the wrong option. Ask before you refund.\n\nWhat is your wild customer service story? Comment DEMO and we'll send you a free demo in DM. 💬\n\n#customerservice #smallbiztips #businessgrowth #customerretention #ecommercehelp",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Can an *angry refund* become big profit?",
+    "type": "question"
+   },
+   {
+    "text": "He demanded a *refund*, then bought twice.",
+    "type": "curiosity"
+   },
+   {
+    "text": "One bad review almost *ruined* everything.",
+    "type": "pain"
+   }
+  ],
+  "style": "liquid_glass",
+  "voice": "en-US-AvaMultilingualNeural",
+  "plan": {
+   "style": "liquid_glass",
+   "theme": "light",
+   "palette": "emerald"
+  },
+  "ig_id": "18344385562258047",
+  "permalink": "https://www.instagram.com/reel/DhBGYbNzXuQ/",
+  "fb_id": "2211114646444099",
+  "fb_link": "https://www.facebook.com/reel/2211114646444099",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
