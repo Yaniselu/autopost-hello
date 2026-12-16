@@ -12626,5 +12626,54 @@
   "fb_link": "https://www.facebook.com/reel/1519046853413461",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-16T11:41+02:00",
+  "type": "reel",
+  "mode": "now",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/49766462869",
+  "topic": "simple things a small business can put on autopilot this week, no tech skills",
+  "pillar": "simple things a small business can put on autopilot this week, no tech skills",
+  "hook": "POV: a customer texts you at 11 PM",
+  "hook_type": "curiosity",
+  "hook_options": [
+   {
+    "text": "POV: a customer texts you at 11 PM",
+    "type": "curiosity"
+   },
+   {
+    "text": "Stop replying to this message by hand",
+    "type": "bold_claim"
+   },
+   {
+    "text": "Your website is losing you money here",
+    "type": "pain"
+   }
+  ],
+  "style": "glow_sketch",
+  "plan": {
+   "style": "glow_sketch",
+   "look": "glow_sketch",
+   "theme": "light",
+   "palette": "tangerine",
+   "business": "salon",
+   "story_type": "customer_pov",
+   "sets": [
+    "airport",
+    "space"
+   ],
+   "names": [
+    "Finn",
+    "Sora"
+   ]
+  },
+  "voice": "en-US-EmmaMultilingualNeural",
+  "caption": "Late night messages shouldn't wait until morning.\nLet your website answer instantly while you sleep.\nComment DEMO and we'll send a free demo in DM.\n\n#smallbusiness #automation #businessowner #productivity #customer",
+  "ig_id": "18428903899153890",
+  "permalink": "https://www.instagram.com/reel/DhATpT5OhGn/",
+  "fb_id": "1528916515802203",
+  "fb_link": "https://www.facebook.com/reel/1528916515802203",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
