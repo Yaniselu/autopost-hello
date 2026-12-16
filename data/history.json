@@ -12923,5 +12923,56 @@
   "fb_link": "https://www.facebook.com/reel/1180730657792780",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-16T11:57+02:00",
+  "type": "reel",
+  "mode": "now",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/49769241822",
+  "topic": "simple things a small business can put on autopilot this week, no tech skills",
+  "pillar": "simple things a small business can put on autopilot this week, no tech skills",
+  "hook": "3 basic tasks to put on autopilot today",
+  "hook_type": "number",
+  "hook_options": [
+   {
+    "text": "What happens when messages flood in at night?",
+    "type": "pain"
+   },
+   {
+    "text": "3 basic tasks to put on autopilot today",
+    "type": "number"
+   },
+   {
+    "text": "Stop answering the same website question by hand",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "lego",
+  "plan": {
+   "style": "lego",
+   "look": "lego",
+   "theme": "light",
+   "palette": "tangerine",
+   "business": "cafe",
+   "story_type": "inside_the_dms",
+   "sets": [
+    "beach",
+    "phone",
+    "space"
+   ],
+   "names": [
+    "Leo",
+    "Nina",
+    "Kai"
+   ]
+  },
+  "voice": "en-US-AndrewMultilingualNeural",
+  "caption": "What happens when messages flood in at night?\nPut basic website questions on autopilot so you never lose a buyer after hours.\nComment DEMO and we'll send you a free demo in DM.\n\n#smallbusiness #businessautomation #customertech #leadgeneration #websiteai",
+  "ig_id": "17983705290169310",
+  "permalink": "https://www.instagram.com/reel/DhAVZkWAlF-/",
+  "fb_id": "2955608718151267",
+  "fb_link": "https://www.facebook.com/reel/2955608718151267",
+  "status": "posted",
+  "repost": "ok"
  }
 ]

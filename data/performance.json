@@ -5480,5 +5480,27 @@
   "hour": "11:52",
   "time": "2026-12-16T11:52+02:00",
   "permalink": "https://www.instagram.com/reel/DhAUzQjhwDj/"
+ },
+ "18427341352155757": {
+  "fetched": "2026-12-16T09:57:03.333014+00:00",
+  "metrics": {
+   "views": 0,
+   "reach": 0,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 0,
+   "avg_watch_s": 0.0
+  },
+  "score": 0.0,
+  "type": "reel",
+  "style": "cgi_motion",
+  "pillar": "simple things a small business can put on autopilot this week, no tech skills",
+  "hook_type": "number",
+  "hook": "3 simple tasks costing you your entire weekend.",
+  "hour": "11:54",
+  "time": "2026-12-16T11:54+02:00",
+  "permalink": "https://www.instagram.com/reel/DhAVECbNClV/"
  }
 }
