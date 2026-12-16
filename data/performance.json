@@ -5370,5 +5370,49 @@
   "hour": "11:39",
   "time": "2026-12-16T11:39+02:00",
   "permalink": "https://www.instagram.com/reel/DhATTShN9qX/"
+ },
+ "18428903899153890": {
+  "fetched": "2026-12-16T09:47:43.535380+00:00",
+  "metrics": {
+   "views": 1,
+   "reach": 0,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 0,
+   "avg_watch_s": 0.0
+  },
+  "score": 17.33,
+  "type": "reel",
+  "style": "glow_sketch",
+  "pillar": "simple things a small business can put on autopilot this week, no tech skills",
+  "hook_type": "curiosity",
+  "hook": "POV: a customer texts you at 11 PM",
+  "hour": "11:41",
+  "time": "2026-12-16T11:41+02:00",
+  "permalink": "https://www.instagram.com/reel/DhATpT5OhGn/"
+ },
+ "18098874536187096": {
+  "fetched": "2026-12-16T09:47:43.535380+00:00",
+  "metrics": {
+   "views": 0,
+   "reach": 0,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 0,
+   "avg_watch_s": 0.0
+  },
+  "score": 0.0,
+  "type": "reel",
+  "style": "ps2",
+  "pillar": "simple things a small business can put on autopilot this week, no tech skills",
+  "hook_type": "pain",
+  "hook": "Running a gym means never stopping.",
+  "hour": "11:44",
+  "time": "2026-12-16T11:44+02:00",
+  "permalink": "https://www.instagram.com/reel/DhAUCu2s_1X/"
  }
 }

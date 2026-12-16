@@ -12724,5 +12724,56 @@
   "fb_link": "https://www.facebook.com/reel/1341825771415131",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-16T11:47+02:00",
+  "type": "reel",
+  "mode": "now",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/49767612516",
+  "topic": "simple things a small business can put on autopilot this week, no tech skills",
+  "pillar": "simple things a small business can put on autopilot this week, no tech skills",
+  "hook": "Three simple tasks you can automate this week.",
+  "hook_type": "number",
+  "hook_options": [
+   {
+    "text": "3 simple tasks to automate this week",
+    "type": "number"
+   },
+   {
+    "text": "Stop answering the exact same text",
+    "type": "pain"
+   },
+   {
+    "text": "Can your website book clients alone?",
+    "type": "question"
+   }
+  ],
+  "style": "comic",
+  "plan": {
+   "style": "comic",
+   "look": "comic",
+   "theme": "light",
+   "palette": "emerald",
+   "business": "clinic",
+   "story_type": "road_trip",
+   "sets": [
+    "car",
+    "market",
+    "rooftop"
+   ],
+   "names": [
+    "Maya",
+    "Dani",
+    "Elena"
+   ]
+  },
+  "voice": "en-US-BrianMultilingualNeural",
+  "caption": "3 simple tasks to automate this week.\nStop losing time answering basic questions while on the go. Put bookings and instant replies on autopilot without writing code.\nWhich task steals most of your day? Comment DEMO and we'll send you a free demo in DM.\n\n#smallbizowner #clinicowner #customerhelper #automate #growyourbusiness",
+  "ig_id": "17996275647077746",
+  "permalink": "https://www.instagram.com/reel/DhAURf3uFpA/",
+  "fb_id": "986863224289272",
+  "fb_link": "https://www.facebook.com/reel/986863224289272",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
