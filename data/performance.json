@@ -5220,17 +5220,18 @@
   "permalink": "https://www.instagram.com/reel/Dg9ky19h_Hm/"
  },
  "18172770946471205": {
-  "fetched": "2026-12-15T11:01:56.760759+00:00",
+  "fetched": "2026-12-16T09:37:07.964008+00:00",
   "metrics": {
-   "views": 189,
-   "reach": 115,
+   "views": 218,
+   "reach": 151,
    "likes": 1,
    "comments": 0,
    "saved": 0,
    "shares": 0,
-   "total_interactions": 1
+   "total_interactions": 1,
+   "avg_watch_s": 6.01
   },
-  "score": 132.18,
+  "score": 159.77,
   "type": "reel",
   "style": "story",
   "pillar": "losing customers because nobody replies fast enough",
@@ -5241,17 +5242,17 @@
   "permalink": "https://www.instagram.com/reel/Dg9n-uiz7lY/"
  },
  "18187323778436447": {
-  "fetched": "2026-12-15T13:31:16.114515+00:00",
+  "fetched": "2026-12-16T09:37:07.964008+00:00",
   "metrics": {
-   "views": 191,
-   "reach": 43,
+   "views": 251,
+   "reach": 58,
    "likes": 0,
    "comments": 0,
    "saved": 0,
    "shares": 0,
    "total_interactions": 0
   },
-  "score": 131.44,
+  "score": 138.24,
   "type": "carousel",
   "style": null,
   "pillar": "what happens after hours when your website gets a question",
@@ -5262,17 +5263,18 @@
   "permalink": "https://www.instagram.com/p/Dg94EYLD0XF/"
  },
  "18110855471334539": {
-  "fetched": "2026-12-15T17:01:18.906811+00:00",
+  "fetched": "2026-12-16T09:37:07.964008+00:00",
   "metrics": {
-   "views": 94,
-   "reach": 47,
+   "views": 112,
+   "reach": 59,
    "likes": 0,
    "comments": 0,
    "saved": 0,
    "shares": 0,
-   "total_interactions": 0
+   "total_interactions": 0,
+   "avg_watch_s": 3.56
   },
-  "score": 113.85,
+  "score": 132.42,
   "type": "reel",
   "style": "liquid_glass",
   "pillar": "answering customers in any language automatically",
@@ -5283,17 +5285,17 @@
   "permalink": "https://www.instagram.com/reel/Dg-M5Y3JVeO/"
  },
  "17923497366498116": {
-  "fetched": "2026-12-15T17:33:47.828983+00:00",
+  "fetched": "2026-12-16T09:37:07.964008+00:00",
   "metrics": {
-   "views": 75,
-   "reach": 9,
+   "views": 254,
+   "reach": 51,
    "likes": 0,
    "comments": 0,
    "saved": 0,
    "shares": 0,
    "total_interactions": 0
   },
-  "score": 108.27,
+  "score": 138.53,
   "type": "carousel",
   "style": null,
   "pillar": "an AI assistant answering website visitors 24/7 (before vs after)",

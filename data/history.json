@@ -12528,5 +12528,54 @@
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261215-223443-yDS3eSwgoRSwa3dpz8EgDkHUgbiVl5.mp4",
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261215-223443-aUZtPAQuIylyonVDyNJmebBHuDXhfM.jpg"
   ]
+ },
+ {
+  "time": "2026-12-16T11:37+02:00",
+  "type": "reel",
+  "mode": "now",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/49765553908",
+  "topic": "simple things a small business can put on autopilot this week, no tech skills",
+  "pillar": "simple things a small business can put on autopilot this week, no tech skills",
+  "hook": "Remember when paper forms ran your day?",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Remember when paper forms ran your day?",
+    "type": "question"
+   },
+   {
+    "text": "Stop answering the same questions by hand.",
+    "type": "pain"
+   },
+   {
+    "text": "Your website can work while you sleep.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "pixel_art",
+  "plan": {
+   "style": "pixel_art",
+   "look": "pixel_art",
+   "theme": "light",
+   "palette": "violet",
+   "business": "store",
+   "story_type": "time_travel",
+   "sets": [
+    "home",
+    "shop",
+    "stage"
+   ],
+   "names": [
+    "Toby"
+   ]
+  },
+  "voice": "en-US-BrianMultilingualNeural",
+  "caption": "Remember when handling website questions meant endless manual work? Put your replies on autopilot this week.\n\nComment DEMO and we'll send you a free demo in DM.\n\n#smallbiz #automation #webtools #aiassistant #productivity",
+  "ig_id": "18145226998756208",
+  "permalink": "https://www.instagram.com/reel/DhATEPZPk69/",
+  "fb_id": "1849361716197371",
+  "fb_link": "https://www.facebook.com/reel/1849361716197371",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
