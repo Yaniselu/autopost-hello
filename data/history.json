@@ -12824,5 +12824,54 @@
   "fb_link": "https://www.facebook.com/reel/2245048549558799",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-16T11:52+02:00",
+  "type": "reel",
+  "mode": "now",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/49768379412",
+  "topic": "simple things a small business can put on autopilot this week, no tech skills",
+  "pillar": "simple things a small business can put on autopilot this week, no tech skills",
+  "hook": "Why is this supermarket always calm?",
+  "hook_type": "curiosity",
+  "hook_options": [
+   {
+    "text": "Why is this supermarket always calm?",
+    "type": "curiosity"
+   },
+   {
+    "text": "Stop answering the same questions all day.",
+    "type": "pain"
+   },
+   {
+    "text": "Put your customer chat on autopilot.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "minimal_line",
+  "plan": {
+   "style": "minimal_line",
+   "look": "minimal_line",
+   "theme": "light",
+   "palette": "tangerine",
+   "business": "store",
+   "story_type": "secret",
+   "sets": [
+    "phone",
+    "supermarket"
+   ],
+   "names": [
+    "Liam",
+    "Zoe"
+   ]
+  },
+  "voice": "en-US-EmmaMultilingualNeural",
+  "caption": "Why is this shop always so calm?\nPut your repetitive customer questions on autopilot.\nComment DEMO and we'll send you a free demo in DM.\n\n#smallbusiness #automation #customorservice #efficiency #businessowner",
+  "ig_id": "18095384570243634",
+  "permalink": "https://www.instagram.com/reel/DhAUzQjhwDj/",
+  "fb_id": "2232008140772070",
+  "fb_link": "https://www.facebook.com/reel/2232008140772070",
+  "status": "posted",
+  "repost": "ok"
  }
 ]

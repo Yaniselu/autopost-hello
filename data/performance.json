@@ -5436,5 +5436,27 @@
   "hour": "11:47",
   "time": "2026-12-16T11:47+02:00",
   "permalink": "https://www.instagram.com/reel/DhAURf3uFpA/"
+ },
+ "18037036619707407": {
+  "fetched": "2026-12-16T09:52:09.831393+00:00",
+  "metrics": {
+   "views": 1,
+   "reach": 0,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 0,
+   "avg_watch_s": 0.0
+  },
+  "score": 17.33,
+  "type": "reel",
+  "style": "flat_vector",
+  "pillar": "simple things a small business can put on autopilot this week, no tech skills",
+  "hook_type": "number",
+  "hook": "Three messages while your hands are full.",
+  "hour": "11:49",
+  "time": "2026-12-16T11:49+02:00",
+  "permalink": "https://www.instagram.com/reel/DhAUjaPC8hu/"
  }
 }
