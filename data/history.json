@@ -12873,5 +12873,55 @@
   "fb_link": "https://www.facebook.com/reel/2232008140772070",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-16T11:54+02:00",
+  "type": "reel",
+  "mode": "now",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/49768833415",
+  "topic": "simple things a small business can put on autopilot this week, no tech skills",
+  "pillar": "simple things a small business can put on autopilot this week, no tech skills",
+  "hook": "3 simple tasks costing you your entire weekend.",
+  "hook_type": "number",
+  "hook_options": [
+   {
+    "text": "3 simple tasks costing you your weekend",
+    "type": "number"
+   },
+   {
+    "text": "Stop answering the same question every weekend",
+    "type": "pain"
+   },
+   {
+    "text": "Your website can book appointments while away",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "cgi_motion",
+  "plan": {
+   "style": "cgi_motion",
+   "look": "cgi_motion",
+   "theme": "light",
+   "palette": "coral",
+   "business": "salon",
+   "story_type": "rivals",
+   "sets": [
+    "cabin",
+    "car",
+    "office"
+   ],
+   "names": [
+    "Tariq",
+    "Sonia"
+   ]
+  },
+  "voice": "en-US-BrianMultilingualNeural",
+  "caption": "3 simple tasks costing you your entire weekend.\nPut your basic booking questions and hours on autopilot this week.\nHow many hours did you spend answering messages this weekend?\n\nComment DEMO and we'll send you a free demo in DM.\n\n#smallbusinessowners #businessautomation #customerservicetips #salonbusiness #timesavingtips",
+  "ig_id": "18427341352155757",
+  "permalink": "https://www.instagram.com/reel/DhAVECbNClV/",
+  "fb_id": "1180730657792780",
+  "fb_link": "https://www.facebook.com/reel/1180730657792780",
+  "status": "posted",
+  "repost": "ok"
  }
 ]

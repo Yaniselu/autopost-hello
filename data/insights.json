@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-16T09:52+00:00",
- "posts_measured": 256,
+ "updated": "2026-12-16T09:54+00:00",
+ "posts_measured": 257,
  "basic_only": false,
  "by_type": {
   "reel": {
-   "avg": 131.9,
-   "n": 186
+   "avg": 131.2,
+   "n": 187
   },
   "carousel": {
    "avg": 139.5,
@@ -48,6 +48,10 @@
   "flat_vector": {
    "avg": 17.3,
    "n": 1
+  },
+  "minimal_line": {
+   "avg": 0.0,
+   "n": 1
   }
  },
  "by_pillar": {
@@ -84,8 +88,8 @@
    "n": 10
   },
   "simple things a small business can put on autopilot this week, no tech skills": {
-   "avg": 8.7,
-   "n": 6
+   "avg": 7.4,
+   "n": 7
   }
  },
  "by_hook_type": {
@@ -110,8 +114,8 @@
    "n": 20
   },
   "curiosity": {
-   "avg": 117.6,
-   "n": 16
+   "avg": 110.7,
+   "n": 17
   }
  },
  "by_hour": {
@@ -293,6 +297,10 @@
   },
   "11:49": {
    "avg": 17.3,
+   "n": 1
+  },
+  "11:52": {
+   "avg": 0.0,
    "n": 1
   }
  },

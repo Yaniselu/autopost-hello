@@ -5458,5 +5458,27 @@
   "hour": "11:49",
   "time": "2026-12-16T11:49+02:00",
   "permalink": "https://www.instagram.com/reel/DhAUjaPC8hu/"
+ },
+ "18095384570243634": {
+  "fetched": "2026-12-16T09:54:33.046861+00:00",
+  "metrics": {
+   "views": 0,
+   "reach": 0,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 0,
+   "avg_watch_s": 0.0
+  },
+  "score": 0.0,
+  "type": "reel",
+  "style": "minimal_line",
+  "pillar": "simple things a small business can put on autopilot this week, no tech skills",
+  "hook_type": "curiosity",
+  "hook": "Why is this supermarket always calm?",
+  "hour": "11:52",
+  "time": "2026-12-16T11:52+02:00",
+  "permalink": "https://www.instagram.com/reel/DhAUzQjhwDj/"
  }
 }
