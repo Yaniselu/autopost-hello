@@ -12675,5 +12675,54 @@
   "fb_link": "https://www.facebook.com/reel/1528916515802203",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-16T11:44+02:00",
+  "type": "reel",
+  "mode": "now",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/49766964824",
+  "topic": "simple things a small business can put on autopilot this week, no tech skills",
+  "pillar": "simple things a small business can put on autopilot this week, no tech skills",
+  "hook": "Running a gym means never stopping.",
+  "hook_type": "pain",
+  "hook_options": [
+   {
+    "text": "Running a gym means never stopping.",
+    "type": "pain"
+   },
+   {
+    "text": "Tired of answering the same questions?",
+    "type": "question"
+   },
+   {
+    "text": "Put your website chat on autopilot.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "ps2",
+  "plan": {
+   "style": "ps2",
+   "look": "ps2",
+   "theme": "light",
+   "palette": "tangerine",
+   "business": "gym",
+   "story_type": "day_in_life",
+   "sets": [
+    "car",
+    "gym",
+    "phone"
+   ],
+   "names": [
+    "Jules"
+   ]
+  },
+  "voice": "en-US-AndrewMultilingualNeural",
+  "caption": "Stop spending hours answering the same website questions every day. Put it on autopilot instead.\n\nComment DEMO and we'll send you a free demo in DM.\n\n#smallbusiness #automation #gymowner #customerservice #businesstips",
+  "ig_id": "18098874536187096",
+  "permalink": "https://www.instagram.com/reel/DhAUCu2s_1X/",
+  "fb_id": "1341825771415131",
+  "fb_link": "https://www.facebook.com/reel/1341825771415131",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
