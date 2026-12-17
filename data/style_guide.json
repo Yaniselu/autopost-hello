@@ -1,11 +1,11 @@
 {
- "time": "2026-12-13T18:02:21.644371+00:00",
+ "time": "2026-12-17T17:03:38.592720+00:00",
  "media_count": 30,
  "guide": {
-  "what_they_sell": "Custom 24/7 multilingual AI website chatbots and lead-qualification workflows built on n8n.",
-  "audience": "Small-to-medium business owners, e-commerce brands, service providers, and digital agency founders losing leads after hours or in international markets.",
+  "what_they_sell": "Custom 24/7 multilingual AI website chatbots and workflow automation built on n8n to handle customer inquiries, FAQs, and bookings.",
+  "audience": "Small business owners, service providers, and local shop owners overwhelmed by repetitive customer inquiries and missing late-night leads.",
   "language": "English",
-  "tone": "Direct, professional, conversion-focused, empathetic to operational bottlenecks, and authoritative without hype.",
+  "tone": "Empathetic, practical, reassuring, and conversion-focused.",
   "recurring_topics": [
    "Slow website response times losing leads",
    "The cost of manual data entry and busywork",
@@ -51,7 +51,12 @@
    "Multilingual website conversion and breaking language barriers",
    "Speed-to-lead and replacing slow contact forms",
    "Automating repetitive inbox FAQ tasks",
-   "B2B workflow efficiency with n8n"
+   "B2B workflow efficiency with n8n",
+   "Losing leads and sales to slow replies or after-hours messages",
+   "Burnout from answering the same repetitive customer FAQs",
+   "Multilingual support barriers turning away international buyers",
+   "Replacing friction-heavy contact forms with instant automated booking",
+   "Running customer support on autopilot without coding or technical complexity"
   ],
   "best_performing_patterns": [
    "Event coverage and community engagement (e.g., Craiova Hackathon posts)",
@@ -90,7 +95,11 @@
    "Gamified/animated micro-storytelling (retro 2D/3D cartoon office scenes contrasting bad manual handling vs. automated systems)",
    "Clean SaaS product mockups highlighting high-contrast headlines with orange/coral accent pills ('SWIPE ->', highlighted text)",
    "Immediate problem statement in the first 5 words highlighting lost money or lost buyers",
-   "Before vs. After narrative structures showcasing the pain of delayed email replies"
+   "Before vs. After narrative structures showcasing the pain of delayed email replies",
+   "Relatable narrative hooks about daily shop operations or inbox overwhelm",
+   "Animated 3D miniature dioramas and retro pixel-art shop environments depicting calm vs. overwhelmed business owners",
+   "Clear contrast between manual delay and instant automated resolution",
+   "Direct, single-action comment-to-DM lead magnet CTAs"
   ],
   "hook_examples": [
    "Most website visitors leave if they do not get an immediate answer.",
@@ -129,10 +138,14 @@
    "Nighttime visitors are often your highest-intent prospects.",
    "International buyers land on your website ready to spend money, but language friction quietly kills the sale.",
    "A 5-minute delay can lose an interested buyer forever.",
-   "Thirty years ago, customer inquiries stopped when you locked the front door."
+   "Thirty years ago, customer inquiries stopped when you locked the front door.",
+   "Why is this shop always so calm while orders keep rolling in?",
+   "3 simple tasks quietly chasing away your paying clients.",
+   "What happens when messages flood your website at 2 AM?",
+   "Too many customer messages piling up while your hands are full?"
   ],
-  "cta_style": "Soft, direct conversion push inviting prospects to experience automated demos or request an n8n setup ('Request a demo', 'Link in bio', or visual 'SWIPE ->' badge).",
-  "visual_notes": "Blend of minimalist pastel/off-white SaaS mockup cards (laptop + mobile mockup displaying dark UI dash with orange line chart) and cartoonish, low-poly 3D animated store/office scenes (night/day retro storefronts with signage like 'APEX FITNESS' or 'APEX LOGIC'). Prominent dark black bold typography paired with vibrant orange/coral buttons and badge tags '@velosyntechcom'.",
+  "cta_style": "High-intent automated keyword DM prompt ('Comment DEMO and we'll send you a free demo in DM') paired with a relatable reflection question.",
+  "visual_notes": "Clean 3D low-poly miniature dioramas (storefronts, clinics, street benches) and retro 2D pixel-art interiors with soft pastel tones, expressive cartoon characters, and minimal tech mockups.",
   "do": [
    "Focus heavily on the pain of delayed responses and lost revenue",
    "Keep text overlays clear and easy to read on mobile",
@@ -169,7 +182,11 @@
    "Emphasize the cost of slow response times ('speed to lead')",
    "Mention n8n-powered custom AI solutions and real-time site assistants",
    "Pair clean SaaS dashboards or narrative cartoon scenes with strong, legible typography",
-   "Keep caption formatting clean with single-thought paragraphs separated by line breaks"
+   "Keep caption formatting clean with single-thought paragraphs separated by line breaks",
+   "Frame AI chat as a direct cure for business owner burnout and missed revenue",
+   "Emphasize speed-to-lead and 24/7 availability over complex technical architecture",
+   "Prompt the keyword 'DEMO' in captions to fuel direct message automations",
+   "Use narrative-driven visual scenarios (e.g., local clinic, repair shop, cafe)"
   ],
   "dont": [
    "Use overly technical jargon without explaining the business benefit",
@@ -204,7 +221,11 @@
    "Don't use generic AI buzzwords or unrealistic get-rich-quick claims",
    "Don't use cluttered or overly complex text overlays on imagery",
    "Don't sound pushy or aggressive; focus on practical operational relief and missed revenue",
-   "Don't bury the problem statement below the fold"
+   "Don't bury the problem statement below the fold",
+   "Get bogged down in technical jargon about webhooks, APIs, or complex n8n nodes",
+   "Post generic stock footage or corporate headshots that break the playful cartoon visual identity",
+   "Write captions without an interactive question or clear next step",
+   "Overcomplicate the setup process—keep it positioned as zero-stress and code-free"
   ]
  }
 }

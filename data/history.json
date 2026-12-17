@@ -13129,5 +13129,56 @@
   "fb_link": "https://www.facebook.com/1491182390739007_122119019829546258",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-17T19:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-17T19:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/50108107385",
+  "topic": "kitchen_chaos",
+  "pillar": "funny, relatable moments of running a small business (customers, messages, late replies)",
+  "hook": "POV: dinner rush hit and your phone exploded.",
+  "caption": "When you are busy cooking, answering website questions costs you time and burnt food. Let your site handle FAQs and bookings automatically.\n\nComment DEMO and we'll send you a free demo in DM. 🍳💬\n\n#restaurantowner #smallbusinessowner #customerchat #businessautomation #velosyntech",
+  "hook_type": "pain",
+  "hook_options": [
+   {
+    "text": "POV: dinner rush hit and your phone exploded.",
+    "type": "pain"
+   },
+   {
+    "text": "Stop answering website questions during dinner rush.",
+    "type": "bold_claim"
+   },
+   {
+    "text": "What happens when kitchen orders and texts mix?",
+    "type": "curiosity"
+   }
+  ],
+  "style": "pixel_art",
+  "voice": "en-US-BrianMultilingualNeural",
+  "plan": {
+   "style": "pixel_art",
+   "look": "pixel_art",
+   "theme": "light",
+   "palette": "violet",
+   "business": "restaurant",
+   "story_type": "kitchen_chaos",
+   "sets": [
+    "kitchen",
+    "rooftop"
+   ],
+   "names": [
+    "Mateo",
+    "Maya",
+    "Ben"
+   ]
+  },
+  "ig_id": "18391367878239303",
+  "permalink": "https://www.instagram.com/reel/DhDrxpOOh-Y/",
+  "fb_id": "4524321107878515",
+  "fb_link": "https://www.facebook.com/reel/4524321107878515",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
