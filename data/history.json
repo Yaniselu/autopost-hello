@@ -13180,5 +13180,56 @@
   "fb_link": "https://www.facebook.com/reel/4524321107878515",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-18T13:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-18T13:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/50281339345",
+  "topic": "one quick tip to turn more Instagram DMs and comments into customers",
+  "pillar": "one quick tip to turn more Instagram DMs and comments into customers",
+  "hook": "Lost a sale because you replied late?",
+  "caption": "Three hidden mistakes lose online sales every single day.\nStop missing buyers while you sleep.\nComment DEMO and we'll send you a free demo in DM.\n\n#smallbusiness #automation #businessowner #customercare #growth",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Lost a sale because you replied late?",
+    "type": "question"
+   },
+   {
+    "text": "Three mistakes costing you paying clients daily.",
+    "type": "pain"
+   },
+   {
+    "text": "Your website is silent when customers buy.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "chalkboard",
+  "voice": "en-US-AvaMultilingualNeural",
+  "plan": {
+   "style": "chalkboard",
+   "look": "chalkboard",
+   "theme": "light",
+   "palette": "emerald",
+   "business": "bakery",
+   "story_type": "countdown",
+   "sets": [
+    "cabin",
+    "market",
+    "office"
+   ],
+   "names": [
+    "Evan",
+    "Finn"
+   ]
+  },
+  "ig_id": "18144426676635210",
+  "permalink": "https://www.instagram.com/reel/DhFmplQtKwU/",
+  "fb_id": "1189013540319804",
+  "fb_link": "https://www.facebook.com/reel/1189013540319804",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
