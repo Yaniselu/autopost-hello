@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-18T11:01+00:00",
+ "updated": "2026-12-18T17:01+00:00",
  "posts_measured": 261,
  "basic_only": false,
  "by_type": {
   "reel": {
-   "avg": 129.6,
+   "avg": 129.7,
    "n": 191
   },
   "carousel": {
-   "avg": 139.7,
+   "avg": 139.8,
    "n": 70
   }
  },
  "by_style": {
   "cinematic": {
-   "avg": 128.5,
+   "avg": 128.6,
    "n": 40
   },
   "liquid_glass": {
@@ -22,7 +22,7 @@
    "n": 35
   },
   "story": {
-   "avg": 140.9,
+   "avg": 141.0,
    "n": 105
   },
   "pixel_art": {
@@ -80,7 +80,7 @@
    "n": 35
   },
   "answering customers in any language automatically": {
-   "avg": 137.9,
+   "avg": 138.0,
    "n": 57
   },
   "simple n8n automations that save hours every week": {
@@ -122,7 +122,7 @@
    "n": 6
   },
   "myth": {
-   "avg": 127.7,
+   "avg": 127.9,
    "n": 4
   },
   "number": {
@@ -164,11 +164,11 @@
    "n": 30
   },
   "10:01": {
-   "avg": 127.4,
+   "avg": 127.5,
    "n": 33
   },
   "10:31": {
-   "avg": 143.4,
+   "avg": 143.5,
    "n": 28
   },
   "13:01": {
@@ -264,7 +264,7 @@
    "n": 2
   },
   "13:02": {
-   "avg": 140.5,
+   "avg": 140.6,
    "n": 3
   },
   "16:04": {
@@ -288,7 +288,7 @@
    "n": 1
   },
   "08:56": {
-   "avg": 147.4,
+   "avg": 147.7,
    "n": 1
   },
   "11:37": {
@@ -959,6 +959,23 @@
     "shares": 0,
     "total_interactions": 1,
     "avg_watch_s": 7.98
+   }
+  },
+  {
+   "hook": "Stop answering the exact same customer question twenty times today.",
+   "type": "reel",
+   "style": "story",
+   "score": 175.31,
+   "permalink": "https://www.instagram.com/reel/Dg4eeaPtlsR/",
+   "metrics": {
+    "views": 299,
+    "reach": 218,
+    "likes": 1,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 1,
+    "avg_watch_s": 7.93
    }
   }
  ],

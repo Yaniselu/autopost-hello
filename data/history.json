@@ -13231,5 +13231,55 @@
   "fb_link": "https://www.facebook.com/reel/1189013540319804",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-18T19:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-18T19:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/50344375604",
+  "topic": "what customers really think when a business replies late",
+  "pillar": "what customers really think when a business replies late (simple psychology)",
+  "hook": "Why is this gym always full?",
+  "caption": "Late replies make customers walk away to your competitors.\nLet your website answer questions and book clients 24/7.\nComment DEMO and we'll send you a free demo in DM.\n\n#smallbiz #automation #businessowner #growth #aisupport",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Why is this gym always full?",
+    "type": "question"
+   },
+   {
+    "text": "Slow replies cost you paying customers.",
+    "type": "bold_claim"
+   },
+   {
+    "text": "POV: a customer texts you at 11 PM",
+    "type": "pain"
+   }
+  ],
+  "style": "glow_sketch",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "plan": {
+   "style": "glow_sketch",
+   "look": "glow_sketch",
+   "theme": "light",
+   "palette": "cobalt",
+   "business": "salon",
+   "story_type": "secret",
+   "sets": [
+    "gym",
+    "phone"
+   ],
+   "names": [
+    "Zoe",
+    "Jax"
+   ]
+  },
+  "ig_id": "18085444211438556",
+  "permalink": "https://www.instagram.com/reel/DhGP_lrxoRj/",
+  "fb_id": "1474528404853327",
+  "fb_link": "https://www.facebook.com/reel/1474528404853327",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
