@@ -1,28 +1,28 @@
 {
- "updated": "2026-12-19T11:01+00:00",
+ "updated": "2026-12-19T17:01+00:00",
  "posts_measured": 261,
  "basic_only": false,
  "by_type": {
   "reel": {
-   "avg": 129.7,
+   "avg": 129.8,
    "n": 191
   },
   "carousel": {
-   "avg": 139.8,
+   "avg": 139.9,
    "n": 70
   }
  },
  "by_style": {
   "cinematic": {
-   "avg": 128.6,
+   "avg": 128.8,
    "n": 40
   },
   "liquid_glass": {
-   "avg": 128.1,
+   "avg": 128.3,
    "n": 35
   },
   "story": {
-   "avg": 141.0,
+   "avg": 141.1,
    "n": 105
   },
   "pixel_art": {
@@ -68,7 +68,7 @@
  },
  "by_pillar": {
   "an AI assistant answering website visitors 24/7 (before vs after)": {
-   "avg": 138.1,
+   "avg": 138.2,
    "n": 21
   },
   "losing customers because nobody replies fast enough": {
@@ -76,11 +76,11 @@
    "n": 40
   },
   "turning website visitors into leads and booked demos": {
-   "avg": 135.7,
+   "avg": 136.0,
    "n": 35
   },
   "answering customers in any language automatically": {
-   "avg": 138.0,
+   "avg": 138.3,
    "n": 57
   },
   "simple n8n automations that save hours every week": {
@@ -92,11 +92,11 @@
    "n": 43
   },
   "myths vs facts about AI chatbots for small businesses": {
-   "avg": 134.7,
+   "avg": 134.8,
    "n": 11
   },
   "what happens after hours when your website gets a question": {
-   "avg": 121.4,
+   "avg": 121.8,
    "n": 10
   },
   "simple things a small business can put on autopilot this week, no tech skills": {
@@ -110,11 +110,11 @@
  },
  "by_hook_type": {
   "pain": {
-   "avg": 134.1,
+   "avg": 134.3,
    "n": 78
   },
   "question": {
-   "avg": 135.0,
+   "avg": 135.1,
    "n": 62
   },
   "bold_claim": {
@@ -126,7 +126,7 @@
    "n": 4
   },
   "number": {
-   "avg": 116.3,
+   "avg": 116.5,
    "n": 23
   },
   "curiosity": {
@@ -156,23 +156,23 @@
    "n": 2
   },
   "20:01": {
-   "avg": 135.4,
+   "avg": 135.5,
    "n": 29
   },
   "08:01": {
-   "avg": 144.0,
+   "avg": 144.1,
    "n": 30
   },
   "10:01": {
-   "avg": 127.5,
+   "avg": 127.7,
    "n": 33
   },
   "10:31": {
-   "avg": 143.5,
+   "avg": 143.6,
    "n": 28
   },
   "13:01": {
-   "avg": 136.7,
+   "avg": 136.8,
    "n": 31
   },
   "18:54": {
@@ -192,7 +192,7 @@
    "n": 27
   },
   "19:01": {
-   "avg": 140.6,
+   "avg": 140.7,
    "n": 29
   },
   "20:54": {
@@ -208,7 +208,7 @@
    "n": 2
   },
   "20:04": {
-   "avg": 150.7,
+   "avg": 150.9,
    "n": 3
   },
   "10:04": {
@@ -236,7 +236,7 @@
    "n": 1
   },
   "17:46": {
-   "avg": 123.8,
+   "avg": 125.0,
    "n": 3
   },
   "19:55": {
@@ -264,7 +264,7 @@
    "n": 2
   },
   "13:02": {
-   "avg": 140.7,
+   "avg": 140.8,
    "n": 3
   },
   "16:04": {
@@ -284,11 +284,11 @@
    "n": 1
   },
   "08:09": {
-   "avg": 125.3,
+   "avg": 127.8,
    "n": 1
   },
   "08:56": {
-   "avg": 147.7,
+   "avg": 149.5,
    "n": 1
   },
   "11:37": {
@@ -976,6 +976,23 @@
     "shares": 0,
     "total_interactions": 1,
     "avg_watch_s": 7.93
+   }
+  },
+  {
+   "hook": "Midnight orders arrive while you sleep, but nobody is there to answer.",
+   "type": "reel",
+   "style": "story",
+   "score": 168.51,
+   "permalink": "https://www.instagram.com/reel/Dg9W2yqBsAA/",
+   "metrics": {
+    "views": 220,
+    "reach": 155,
+    "likes": 0,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "avg_watch_s": 8.39
    }
   }
  ],

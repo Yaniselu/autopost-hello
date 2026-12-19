@@ -13298,5 +13298,56 @@
   "fb_link": "https://www.facebook.com/1491182390739007_122119711383546258",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-19T19:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-19T19:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/50514421688",
+  "topic": "Running your business on manual control vs smart autopilot",
+  "pillar": "a small business day with vs without an assistant that answers for you",
+  "hook": "Still steering your entire business by hand?",
+  "caption": "Still steering your entire business by hand? 🚀\nWhen routine questions answer themselves, you finally get your focus back.\nHow much time do you spend answering basic inquiries?\nComment DEMO and we'll send you a free demo in DM.\n\n#smallbiztips #agencylife #customerservice #businessgrowth #savehours",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Still steering your business by hand?",
+    "type": "question"
+   },
+   {
+    "text": "POV: You answer every lead manually.",
+    "type": "pain"
+   },
+   {
+    "text": "Stop replying to leads while driving.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "ps2",
+  "voice": "en-US-AvaMultilingualNeural",
+  "plan": {
+   "style": "ps2",
+   "look": "ps2",
+   "theme": "light",
+   "palette": "emerald",
+   "business": "agency",
+   "story_type": "mission_control",
+   "sets": [
+    "car",
+    "kitchen",
+    "space"
+   ],
+   "names": [
+    "Toby",
+    "Mila"
+   ]
+  },
+  "ig_id": "17959474095036465",
+  "permalink": "https://www.instagram.com/reel/DhI0yA2Ik60/",
+  "fb_id": "1059321733868908",
+  "fb_link": "https://www.facebook.com/reel/1059321733868908",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
