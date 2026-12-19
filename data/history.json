@@ -13281,5 +13281,22 @@
   "fb_link": "https://www.facebook.com/reel/1474528404853327",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-19T13:01+02:00",
+  "type": "carousel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-19T13:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/50479194311",
+  "topic": "How to stop losing customers on evenings and weekends",
+  "pillar": "how to stop losing customers on evenings and weekends",
+  "hook": "Losing customers every *single weekend*?",
+  "caption": "Most people browse your website when you are off the clock.\nComment DEMO and we will send you a free demo in DM.\nSave this for later. What is your biggest weekend question?\n\n#smallbusinessowner #customerservice #businesstips #leadgeneration #entrepreneurship",
+  "ig_id": "17923542237466075",
+  "permalink": "https://www.instagram.com/p/DhILT1njWLw/",
+  "fb_id": "1491182390739007_122119711383546258",
+  "fb_link": "https://www.facebook.com/1491182390739007_122119711383546258",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
