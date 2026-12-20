@@ -13400,5 +13400,56 @@
   "fb_link": "https://www.facebook.com/reel/2998132807232433",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-20T19:02+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-20T19:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/50653779429",
+  "topic": "small website mistakes that make visitors leave without asking",
+  "pillar": "small website mistakes that make visitors leave without asking",
+  "hook": "Why do visitors leave without buying?",
+  "caption": "Why do visitors leave your website without saying a word? If finding simple info takes a 5-field contact form, people bounce to your competitor. Comment DEMO and we'll send you a free demo in DM.\n\n#smallbizowner #websitetips #leadcapture #customerexperience #growyourbusiness",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Why do visitors leave without buying?",
+    "type": "question"
+   },
+   {
+    "text": "Your contact form is chasing customers away.",
+    "type": "pain"
+   },
+   {
+    "text": "Stop hiding simple answers behind forms.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "flat_vector",
+  "voice": "en-US-BrianMultilingualNeural",
+  "plan": {
+   "style": "flat_vector",
+   "look": "flat_vector",
+   "theme": "light",
+   "palette": "emerald",
+   "business": "store",
+   "story_type": "disaster",
+   "sets": [
+    "cabin",
+    "gym",
+    "rooftop"
+   ],
+   "names": [
+    "Hugo",
+    "Nina"
+   ]
+  },
+  "ig_id": "18365323291217779",
+  "permalink": "https://www.instagram.com/reel/DhLZnq8u4wO/",
+  "fb_id": "3755930277893794",
+  "fb_link": "https://www.facebook.com/reel/3755930277893794",
+  "status": "posted",
+  "repost": "ok"
  }
 ]

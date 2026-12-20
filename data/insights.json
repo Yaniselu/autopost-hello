@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-20T11:01+00:00",
+ "updated": "2026-12-20T17:02+00:00",
  "posts_measured": 261,
  "basic_only": false,
  "by_type": {
   "reel": {
-   "avg": 129.9,
+   "avg": 132.9,
    "n": 191
   },
   "carousel": {
-   "avg": 140.0,
+   "avg": 140.1,
    "n": 70
   }
  },
@@ -18,27 +18,27 @@
    "n": 40
   },
   "liquid_glass": {
-   "avg": 128.3,
+   "avg": 128.4,
    "n": 35
   },
   "story": {
-   "avg": 141.1,
+   "avg": 141.2,
    "n": 105
   },
   "pixel_art": {
-   "avg": 0.0,
+   "avg": 148.9,
    "n": 1
   },
   "chalkboard": {
-   "avg": 0.0,
+   "avg": 152.0,
    "n": 1
   },
   "glow_sketch": {
-   "avg": 17.3,
+   "avg": 157.4,
    "n": 1
   },
   "ps2": {
-   "avg": 0.0,
+   "avg": 129.4,
    "n": 1
   },
   "comic": {
@@ -68,15 +68,15 @@
  },
  "by_pillar": {
   "an AI assistant answering website visitors 24/7 (before vs after)": {
-   "avg": 138.2,
+   "avg": 138.4,
    "n": 21
   },
   "losing customers because nobody replies fast enough": {
-   "avg": 139.6,
+   "avg": 139.7,
    "n": 40
   },
   "turning website visitors into leads and booked demos": {
-   "avg": 136.0,
+   "avg": 136.1,
    "n": 35
   },
   "answering customers in any language automatically": {
@@ -92,15 +92,15 @@
    "n": 43
   },
   "myths vs facts about AI chatbots for small businesses": {
-   "avg": 135.0,
+   "avg": 135.5,
    "n": 11
   },
   "what happens after hours when your website gets a question": {
-   "avg": 121.8,
+   "avg": 121.9,
    "n": 10
   },
   "simple things a small business can put on autopilot this week, no tech skills": {
-   "avg": 15.2,
+   "avg": 72.2,
    "n": 10
   },
   "what to do when you get too many messages to answer": {
@@ -110,11 +110,11 @@
  },
  "by_hook_type": {
   "pain": {
-   "avg": 134.3,
+   "avg": 136.1,
    "n": 78
   },
   "question": {
-   "avg": 135.1,
+   "avg": 140.1,
    "n": 62
   },
   "bold_claim": {
@@ -122,15 +122,15 @@
    "n": 6
   },
   "myth": {
-   "avg": 127.9,
+   "avg": 128.0,
    "n": 4
   },
   "number": {
-   "avg": 116.5,
+   "avg": 116.6,
    "n": 23
   },
   "curiosity": {
-   "avg": 110.8,
+   "avg": 119.2,
    "n": 17
   }
  },
@@ -156,11 +156,11 @@
    "n": 2
   },
   "20:01": {
-   "avg": 135.6,
+   "avg": 135.8,
    "n": 29
   },
   "08:01": {
-   "avg": 144.1,
+   "avg": 144.2,
    "n": 30
   },
   "10:01": {
@@ -188,11 +188,11 @@
    "n": 1
   },
   "16:01": {
-   "avg": 124.9,
+   "avg": 125.0,
    "n": 27
   },
   "19:01": {
-   "avg": 140.8,
+   "avg": 141.0,
    "n": 29
   },
   "20:54": {
@@ -236,7 +236,7 @@
    "n": 1
   },
   "17:46": {
-   "avg": 125.0,
+   "avg": 125.4,
    "n": 3
   },
   "19:55": {
@@ -264,7 +264,7 @@
    "n": 2
   },
   "13:02": {
-   "avg": 140.8,
+   "avg": 140.9,
    "n": 3
   },
   "16:04": {
@@ -284,7 +284,7 @@
    "n": 1
   },
   "08:09": {
-   "avg": 127.8,
+   "avg": 128.4,
    "n": 1
   },
   "08:56": {
@@ -292,19 +292,19 @@
    "n": 1
   },
   "11:37": {
-   "avg": 0.0,
+   "avg": 148.9,
    "n": 1
   },
   "11:39": {
-   "avg": 0.0,
+   "avg": 152.0,
    "n": 1
   },
   "11:41": {
-   "avg": 17.3,
+   "avg": 157.4,
    "n": 1
   },
   "11:44": {
-   "avg": 0.0,
+   "avg": 129.4,
    "n": 1
   },
   "11:47": {
@@ -993,6 +993,40 @@
     "shares": 0,
     "total_interactions": 0,
     "avg_watch_s": 8.39
+   }
+  },
+  {
+   "hook": "Stop answering the exact same customer question twenty times today.",
+   "type": "reel",
+   "style": "story",
+   "score": 175.28,
+   "permalink": "https://www.instagram.com/reel/Dg4eeaPtlsR/",
+   "metrics": {
+    "views": 300,
+    "reach": 219,
+    "likes": 1,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 1,
+    "avg_watch_s": 7.9
+   }
+  },
+  {
+   "hook": "Midnight orders arrive while you sleep, but nobody is there to answer.",
+   "type": "reel",
+   "style": "story",
+   "score": 168.79,
+   "permalink": "https://www.instagram.com/reel/Dg9W2yqBsAA/",
+   "metrics": {
+    "views": 229,
+    "reach": 159,
+    "likes": 0,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "avg_watch_s": 8.21
    }
   }
  ],
