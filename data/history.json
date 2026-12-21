@@ -13468,5 +13468,57 @@
   "fb_link": "https://www.facebook.com/1491182390739007_122120241417546258",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-21T19:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-21T19:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/50852601465",
+  "topic": "how to answer the same customer questions once and never again",
+  "pillar": "how to answer the same customer questions once and never again",
+  "hook": "40 customers asked the exact same question.",
+  "caption": "40 people asked the exact same question today.\nTeach your website the answer once, and never type it again.\nHow many hours do you spend answering basic questions? Comment DEMO and we'll send you a free demo in DM.\n\n#restaurantowner #smallbusinesstips #businesstips #customerservice #savehours",
+  "hook_type": "number",
+  "hook_options": [
+   {
+    "text": "40 customers asked the exact same question.",
+    "type": "number"
+   },
+   {
+    "text": "Stop answering this question by hand.",
+    "type": "pain"
+   },
+   {
+    "text": "How to answer basic questions only once.",
+    "type": "curiosity"
+   }
+  ],
+  "style": "minimal_line",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "plan": {
+   "style": "minimal_line",
+   "look": "minimal_line",
+   "theme": "light",
+   "palette": "coral",
+   "business": "restaurant",
+   "story_type": "time_travel",
+   "sets": [
+    "airport",
+    "kitchen",
+    "supermarket"
+   ],
+   "names": [
+    "Liam",
+    "Chloe",
+    "Dan"
+   ]
+  },
+  "ig_id": "18027979442943862",
+  "permalink": "https://www.instagram.com/reel/DhN-YdBuMg8/",
+  "fb_id": "1725381212364077",
+  "fb_link": "https://www.facebook.com/reel/1725381212364077",
+  "status": "posted",
+  "repost": "ok"
  }
 ]

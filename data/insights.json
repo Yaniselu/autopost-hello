@@ -1,25 +1,25 @@
 {
- "updated": "2026-12-21T11:03+00:00",
- "posts_measured": 261,
+ "updated": "2026-12-21T17:01+00:00",
+ "posts_measured": 262,
  "basic_only": false,
  "by_type": {
   "reel": {
-   "avg": 132.9,
-   "n": 191
+   "avg": 136.9,
+   "n": 192
   },
   "carousel": {
-   "avg": 140.1,
+   "avg": 140.2,
    "n": 70
   }
  },
  "by_style": {
   "cinematic": {
-   "avg": 128.8,
+   "avg": 129.0,
    "n": 40
   },
   "liquid_glass": {
-   "avg": 128.5,
-   "n": 35
+   "avg": 128.9,
+   "n": 36
   },
   "story": {
    "avg": 141.2,
@@ -34,35 +34,35 @@
    "n": 1
   },
   "glow_sketch": {
-   "avg": 157.4,
+   "avg": 157.5,
    "n": 1
   },
   "ps2": {
-   "avg": 129.4,
+   "avg": 129.6,
    "n": 1
   },
   "comic": {
-   "avg": 17.3,
+   "avg": 148.8,
    "n": 1
   },
   "flat_vector": {
-   "avg": 17.3,
+   "avg": 156.3,
    "n": 1
   },
   "minimal_line": {
-   "avg": 0.0,
+   "avg": 164.9,
    "n": 1
   },
   "cgi_motion": {
-   "avg": 0.0,
+   "avg": 155.0,
    "n": 1
   },
   "lego": {
-   "avg": 0.0,
+   "avg": 123.6,
    "n": 1
   },
   "explainer_3d": {
-   "avg": 100.1,
+   "avg": 128.0,
    "n": 1
   }
  },
@@ -96,15 +96,19 @@
    "n": 11
   },
   "what happens after hours when your website gets a question": {
-   "avg": 121.9,
+   "avg": 122.0,
    "n": 10
   },
   "simple things a small business can put on autopilot this week, no tech skills": {
-   "avg": 72.2,
+   "avg": 146.4,
    "n": 10
   },
   "what to do when you get too many messages to answer": {
-   "avg": 124.3,
+   "avg": 129.5,
+   "n": 1
+  },
+  "customer service stories with a twist ending": {
+   "avg": 143.0,
    "n": 1
   }
  },
@@ -114,8 +118,8 @@
    "n": 78
   },
   "question": {
-   "avg": 140.1,
-   "n": 62
+   "avg": 140.2,
+   "n": 63
   },
   "bold_claim": {
    "avg": 113.3,
@@ -126,11 +130,11 @@
    "n": 4
   },
   "number": {
-   "avg": 116.6,
+   "avg": 141.7,
    "n": 23
   },
   "curiosity": {
-   "avg": 119.2,
+   "avg": 128.9,
    "n": 17
   }
  },
@@ -172,7 +176,7 @@
    "n": 28
   },
   "13:01": {
-   "avg": 136.9,
+   "avg": 137.1,
    "n": 31
   },
   "18:54": {
@@ -192,8 +196,8 @@
    "n": 27
   },
   "19:01": {
-   "avg": 141.0,
-   "n": 29
+   "avg": 141.1,
+   "n": 30
   },
   "20:54": {
    "avg": 137.2,
@@ -264,7 +268,7 @@
    "n": 2
   },
   "13:02": {
-   "avg": 140.9,
+   "avg": 141.0,
    "n": 3
   },
   "16:04": {
@@ -288,7 +292,7 @@
    "n": 1
   },
   "08:56": {
-   "avg": 149.5,
+   "avg": 149.7,
    "n": 1
   },
   "11:37": {
@@ -300,35 +304,35 @@
    "n": 1
   },
   "11:41": {
-   "avg": 157.4,
+   "avg": 157.5,
    "n": 1
   },
   "11:44": {
-   "avg": 129.4,
+   "avg": 129.6,
    "n": 1
   },
   "11:47": {
-   "avg": 17.3,
+   "avg": 148.8,
    "n": 1
   },
   "11:49": {
-   "avg": 17.3,
+   "avg": 156.3,
    "n": 1
   },
   "11:52": {
-   "avg": 0.0,
+   "avg": 164.9,
    "n": 1
   },
   "11:54": {
-   "avg": 0.0,
+   "avg": 155.0,
    "n": 1
   },
   "11:57": {
-   "avg": 0.0,
+   "avg": 123.6,
    "n": 1
   },
   "11:59": {
-   "avg": 100.1,
+   "avg": 128.0,
    "n": 1
   }
  },
@@ -1027,6 +1031,23 @@
     "shares": 0,
     "total_interactions": 0,
     "avg_watch_s": 8.21
+   }
+  },
+  {
+   "hook": "Midnight orders arrive while you sleep, but nobody is there to answer.",
+   "type": "reel",
+   "style": "story",
+   "score": 168.7,
+   "permalink": "https://www.instagram.com/reel/Dg9W2yqBsAA/",
+   "metrics": {
+    "views": 230,
+    "reach": 161,
+    "likes": 0,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "avg_watch_s": 8.16
    }
   }
  ],
