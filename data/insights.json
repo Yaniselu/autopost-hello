@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T17:02+00:00",
+ "updated": "2026-12-21T11:03+00:00",
  "posts_measured": 261,
  "basic_only": false,
  "by_type": {
@@ -18,7 +18,7 @@
    "n": 40
   },
   "liquid_glass": {
-   "avg": 128.4,
+   "avg": 128.5,
    "n": 35
   },
   "story": {
@@ -80,7 +80,7 @@
    "n": 35
   },
   "answering customers in any language automatically": {
-   "avg": 138.3,
+   "avg": 138.4,
    "n": 57
   },
   "simple n8n automations that save hours every week": {
@@ -118,7 +118,7 @@
    "n": 62
   },
   "bold_claim": {
-   "avg": 113.2,
+   "avg": 113.3,
    "n": 6
   },
   "myth": {
@@ -284,7 +284,7 @@
    "n": 1
   },
   "08:09": {
-   "avg": 128.4,
+   "avg": 128.8,
    "n": 1
   },
   "08:56": {

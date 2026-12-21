@@ -13451,5 +13451,22 @@
   "fb_link": "https://www.facebook.com/reel/3755930277893794",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-21T13:01+02:00",
+  "type": "carousel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-21T13:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/50785788441",
+  "topic": "Why showing prices and answers upfront gets more sales",
+  "pillar": "why showing prices and answers upfront gets more sales",
+  "hook": "Stop hiding your *prices* online",
+  "caption": "When people have to ask for basic info, they usually just leave for a competitor.\nClear answers make it easy for new customers to trust you and buy today.\nSave this for later. Do you show your prices upfront? Comment DEMO and we'll send you a free demo in DM.\n\n#smallbusinessadvice #websitetips #growyourbusiness #businesstips #customerexperience",
+  "ig_id": "17920828485591582",
+  "permalink": "https://www.instagram.com/p/DhNVIoLJAVN/",
+  "fb_id": "1491182390739007_122120241417546258",
+  "fb_link": "https://www.facebook.com/1491182390739007_122120241417546258",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
