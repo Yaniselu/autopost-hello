@@ -13571,5 +13571,58 @@
   "fb_link": "https://www.facebook.com/reel/2488354778642419",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-22T19:03+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-22T19:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/51116926759",
+  "topic": "tiny habits that make customers come back",
+  "pillar": "tiny habits that make customers come back",
+  "hook": "Stuck at airport with an urgent question?",
+  "caption": "When plans change fast, slow replies lose customers instantly.\n\nAnswering website visitors in seconds builds immediate trust and brings them back every time. ⚡\n\nHow fast does your website reply right now?\n\n#smallbusiness #customerservice #automation #speedtolead #businessgrowth",
+  "hook_type": "pain",
+  "hook_options": [
+   {
+    "text": "Stuck at airport with an urgent question?",
+    "type": "pain"
+   },
+   {
+    "text": "3 seconds to turn delayed travelers into buyers",
+    "type": "number"
+   },
+   {
+    "text": "Why stuck customers abandon slow businesses",
+    "type": "curiosity"
+   }
+  ],
+  "style": "flat_vector",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "plan": {
+   "style": "flat_vector",
+   "look": "flat_vector",
+   "theme": "light",
+   "palette": "cobalt",
+   "business": "cafe",
+   "story_type": "travel_delay",
+   "sets": [
+    "airport",
+    "car",
+    "phone",
+    "shop"
+   ],
+   "names": [
+    "Max",
+    "Emma",
+    "Eli"
+   ]
+  },
+  "ig_id": "18104340773208804",
+  "permalink": "https://www.instagram.com/reel/DhQkdfkpbmJ/",
+  "fb_id": "1889557032180274",
+  "fb_link": "https://www.facebook.com/reel/1889557032180274",
+  "status": "posted",
+  "repost": "ok"
  }
 ]

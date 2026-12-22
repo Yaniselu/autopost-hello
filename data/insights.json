@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-22T11:01+00:00",
- "posts_measured": 262,
+ "updated": "2026-12-22T17:04+00:00",
+ "posts_measured": 270,
  "basic_only": false,
  "by_type": {
   "reel": {
-   "avg": 137.0,
-   "n": 192
+   "avg": 137.5,
+   "n": 198
   },
   "carousel": {
-   "avg": 140.2,
-   "n": 70
+   "avg": 140.3,
+   "n": 72
   }
  },
  "by_style": {
@@ -26,31 +26,31 @@
    "n": 105
   },
   "pixel_art": {
-   "avg": 148.9,
-   "n": 1
+   "avg": 147.7,
+   "n": 2
   },
   "chalkboard": {
-   "avg": 152.0,
-   "n": 1
+   "avg": 151.6,
+   "n": 2
   },
   "glow_sketch": {
-   "avg": 157.5,
-   "n": 1
+   "avg": 157.1,
+   "n": 2
   },
   "ps2": {
-   "avg": 129.6,
-   "n": 1
+   "avg": 141.2,
+   "n": 2
   },
   "comic": {
-   "avg": 148.8,
-   "n": 1
+   "avg": 148.4,
+   "n": 2
   },
   "flat_vector": {
-   "avg": 156.3,
-   "n": 1
+   "avg": 160.9,
+   "n": 2
   },
   "minimal_line": {
-   "avg": 164.9,
+   "avg": 166.1,
    "n": 1
   },
   "cgi_motion": {
@@ -100,8 +100,8 @@
    "n": 10
   },
   "simple things a small business can put on autopilot this week, no tech skills": {
-   "avg": 146.4,
-   "n": 10
+   "avg": 146.8,
+   "n": 11
   },
   "what to do when you get too many messages to answer": {
    "avg": 129.5,
@@ -110,16 +110,44 @@
   "customer service stories with a twist ending": {
    "avg": 143.0,
    "n": 1
+  },
+  "what happens behind the scenes when an AI assistant answers a customer": {
+   "avg": 147.2,
+   "n": 1
+  },
+  "funny, relatable moments of running a small business (customers, messages, late replies)": {
+   "avg": 145.6,
+   "n": 1
+  },
+  "one quick tip to turn more Instagram DMs and comments into customers": {
+   "avg": 151.2,
+   "n": 1
+  },
+  "what customers really think when a business replies late (simple psychology)": {
+   "avg": 156.7,
+   "n": 1
+  },
+  "how to stop losing customers on evenings and weekends": {
+   "avg": 143.3,
+   "n": 1
+  },
+  "a small business day with vs without an assistant that answers for you": {
+   "avg": 152.9,
+   "n": 1
+  },
+  "small website mistakes that make visitors leave without asking": {
+   "avg": 165.4,
+   "n": 1
   }
  },
  "by_hook_type": {
   "pain": {
-   "avg": 136.1,
-   "n": 78
+   "avg": 136.2,
+   "n": 79
   },
   "question": {
-   "avg": 140.4,
-   "n": 63
+   "avg": 141.5,
+   "n": 68
   },
   "bold_claim": {
    "avg": 113.3,
@@ -156,8 +184,8 @@
    "n": 1
   },
   "19:02": {
-   "avg": 148.8,
-   "n": 2
+   "avg": 154.3,
+   "n": 3
   },
   "20:01": {
    "avg": 135.8,
@@ -168,7 +196,7 @@
    "n": 30
   },
   "10:01": {
-   "avg": 127.7,
+   "avg": 127.8,
    "n": 33
   },
   "10:31": {
@@ -176,8 +204,8 @@
    "n": 28
   },
   "13:01": {
-   "avg": 137.1,
-   "n": 31
+   "avg": 138.3,
+   "n": 35
   },
   "18:54": {
    "avg": 147.5,
@@ -196,8 +224,8 @@
    "n": 27
   },
   "19:01": {
-   "avg": 141.2,
-   "n": 30
+   "avg": 142.1,
+   "n": 33
   },
   "20:54": {
    "avg": 137.2,
@@ -296,7 +324,7 @@
    "n": 1
   },
   "11:37": {
-   "avg": 148.9,
+   "avg": 149.8,
    "n": 1
   },
   "11:39": {
@@ -312,7 +340,7 @@
    "n": 1
   },
   "11:47": {
-   "avg": 148.8,
+   "avg": 149.0,
    "n": 1
   },
   "11:49": {
@@ -320,7 +348,7 @@
    "n": 1
   },
   "11:52": {
-   "avg": 164.9,
+   "avg": 166.1,
    "n": 1
   },
   "11:54": {
