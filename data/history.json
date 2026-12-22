@@ -13520,5 +13520,56 @@
   "fb_link": "https://www.facebook.com/reel/1725381212364077",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-22T13:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-22T13:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/51040413785",
+  "topic": "myths about AI for small businesses, explained like to a friend",
+  "pillar": "myths about AI for small businesses, explained like to a friend",
+  "hook": "Think AI is too hard to use?",
+  "caption": "Think AI is too hard for your small business?\nHere is why you do not need any tech skills to get started.\nComment DEMO and we'll send you a free demo in DM.\n\n#smallbusiness #automation #businessowner #customercare #entrepreneur",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Think AI is too hard to use?",
+    "type": "question"
+   },
+   {
+    "text": "Three myths about website AI for business",
+    "type": "bold_claim"
+   },
+   {
+    "text": "Stop believing these common AI myths",
+    "type": "myth"
+   }
+  ],
+  "style": "cgi_motion",
+  "voice": "en-US-BrianMultilingualNeural",
+  "plan": {
+   "style": "cgi_motion",
+   "look": "cgi_motion",
+   "theme": "light",
+   "palette": "violet",
+   "business": "salon",
+   "story_type": "countdown",
+   "sets": [
+    "beach",
+    "car",
+    "market"
+   ],
+   "names": [
+    "Owen",
+    "Mia"
+   ]
+  },
+  "ig_id": "17924174028494457",
+  "permalink": "https://www.instagram.com/reel/DhP7EkwAegL/",
+  "fb_id": "2488354778642419",
+  "fb_link": "https://www.facebook.com/reel/2488354778642419",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
