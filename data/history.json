@@ -13641,5 +13641,57 @@
   "fb_link": "https://www.facebook.com/1491182390739007_122120777163546258",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-23T19:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-23T19:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/51388667791",
+  "topic": "what happens behind the scenes when an AI assistant answers a customer",
+  "pillar": "what happens behind the scenes when an AI assistant answers a customer",
+  "hook": "POV: a customer texts you at 11 PM",
+  "caption": "Late night messages shouldn't wait until morning. Let your website answer and book clients 24/7.\nComment DEMO and we'll send you a free demo in DM.\n\n#smallbusiness #automation #ai #entrepreneur #productivity",
+  "hook_type": "pain",
+  "hook_options": [
+   {
+    "text": "POV: a customer texts you at 11 PM",
+    "type": "pain"
+   },
+   {
+    "text": "Your website is losing you money here",
+    "type": "bold_claim"
+   },
+   {
+    "text": "Stop replying to this message by hand",
+    "type": "curiosity"
+   }
+  ],
+  "style": "lego",
+  "voice": "en-US-AvaMultilingualNeural",
+  "plan": {
+   "style": "lego",
+   "look": "lego",
+   "theme": "light",
+   "palette": "tangerine",
+   "business": "clinic",
+   "story_type": "inside_the_dms",
+   "sets": [
+    "home",
+    "phone",
+    "space",
+    "stage"
+   ],
+   "names": [
+    "Ben",
+    "Zara"
+   ]
+  },
+  "ig_id": "18655698055031037",
+  "permalink": "https://www.instagram.com/reel/DhTID4oirdC/",
+  "fb_id": "1855153059128831",
+  "fb_link": "https://www.facebook.com/reel/1855153059128831",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
