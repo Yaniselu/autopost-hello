@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-23T17:02+00:00",
+ "updated": "2026-12-24T11:01+00:00",
  "posts_measured": 275,
  "basic_only": false,
  "by_type": {
   "reel": {
-   "avg": 137.7,
+   "avg": 137.8,
    "n": 201
   },
   "carousel": {
-   "avg": 140.4,
+   "avg": 140.5,
    "n": 74
   }
  },
  "by_style": {
   "cinematic": {
-   "avg": 129.0,
+   "avg": 129.1,
    "n": 40
   },
   "liquid_glass": {
@@ -68,7 +68,7 @@
  },
  "by_pillar": {
   "an AI assistant answering website visitors 24/7 (before vs after)": {
-   "avg": 138.5,
+   "avg": 138.6,
    "n": 21
   },
   "losing customers because nobody replies fast enough": {
@@ -76,11 +76,11 @@
    "n": 40
   },
   "turning website visitors into leads and booked demos": {
-   "avg": 136.2,
+   "avg": 136.3,
    "n": 35
   },
   "answering customers in any language automatically": {
-   "avg": 138.4,
+   "avg": 138.5,
    "n": 57
   },
   "simple n8n automations that save hours every week": {
@@ -88,11 +88,11 @@
    "n": 33
   },
   "customer support questions an AI can handle for you": {
-   "avg": 139.5,
+   "avg": 139.6,
    "n": 43
   },
   "myths vs facts about AI chatbots for small businesses": {
-   "avg": 136.6,
+   "avg": 136.9,
    "n": 11
   },
   "what happens after hours when your website gets a question": {
@@ -166,7 +166,7 @@
    "n": 80
   },
   "question": {
-   "avg": 141.9,
+   "avg": 142.0,
    "n": 69
   },
   "bold_claim": {
@@ -178,7 +178,7 @@
    "n": 4
   },
   "number": {
-   "avg": 141.5,
+   "avg": 141.6,
    "n": 24
   },
   "curiosity": {
@@ -216,15 +216,15 @@
    "n": 30
   },
   "10:01": {
-   "avg": 127.8,
+   "avg": 127.9,
    "n": 33
   },
   "10:31": {
-   "avg": 143.6,
+   "avg": 143.7,
    "n": 28
   },
   "13:01": {
-   "avg": 139.3,
+   "avg": 139.4,
    "n": 38
   },
   "18:54": {
@@ -240,11 +240,11 @@
    "n": 1
   },
   "16:01": {
-   "avg": 125.5,
+   "avg": 125.6,
    "n": 27
   },
   "19:01": {
-   "avg": 142.0,
+   "avg": 142.1,
    "n": 34
   },
   "20:54": {
@@ -288,7 +288,7 @@
    "n": 1
   },
   "17:46": {
-   "avg": 125.9,
+   "avg": 126.0,
    "n": 3
   },
   "19:55": {
@@ -316,7 +316,7 @@
    "n": 2
   },
   "13:02": {
-   "avg": 141.3,
+   "avg": 141.4,
    "n": 3
   },
   "16:04": {
