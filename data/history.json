@@ -13745,5 +13745,55 @@
   "fb_link": "https://www.facebook.com/reel/1647404509957210",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-24T19:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-24T19:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/51630039759",
+  "topic": "why showing prices and answers upfront gets more sales",
+  "pillar": "why showing prices and answers upfront gets more sales",
+  "hook": "Why does hiding your prices cost sales?",
+  "caption": "Hiding your prices makes buyers leave before they even click. Show the details upfront and watch sales flow.\n\nComment DEMO and we'll send you a free demo in DM.\n\nWhat stops you from showing prices online? 🥐\n\n#smallbiz #automation #websitedesign #businessgrowth #entrepreneur",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Why does hiding your prices cost sales?",
+    "type": "question"
+   },
+   {
+    "text": "Stop making customers guess your prices.",
+    "type": "bold_claim"
+   },
+   {
+    "text": "Your website is losing sales right now.",
+    "type": "pain"
+   }
+  ],
+  "style": "explainer_3d",
+  "voice": "en-US-BrianMultilingualNeural",
+  "plan": {
+   "style": "explainer_3d",
+   "look": "explainer_3d",
+   "theme": "light",
+   "palette": "coral",
+   "business": "bakery",
+   "story_type": "mission_control",
+   "sets": [
+    "beach",
+    "space"
+   ],
+   "names": [
+    "Cleo",
+    "Sam"
+   ]
+  },
+  "ig_id": "18404865130160423",
+  "permalink": "https://www.instagram.com/reel/DhVstX4hGI3/",
+  "fb_id": "2480921115984954",
+  "fb_link": "https://www.facebook.com/reel/2480921115984954",
+  "status": "posted",
+  "repost": "ok"
  }
 ]

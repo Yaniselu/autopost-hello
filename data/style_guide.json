@@ -1,11 +1,11 @@
 {
- "time": "2026-12-21T11:02:23.071013+00:00",
+ "time": "2026-12-24T17:02:55.930747+00:00",
  "media_count": 30,
  "guide": {
-  "what_they_sell": "24/7 multilingual AI website chatbots and workflow automation built on n8n that instantly handle FAQs, inquiries, and customer bookings.",
-  "audience": "Small business owners, solo entrepreneurs, gym/restaurant owners, and service providers losing leads to slow response times.",
+  "what_they_sell": "An AI chatbot built on n8n that responds to website customers 24/7 in any language.",
+  "audience": "Small business owners, local service providers, entrepreneurs, and solo founders who lose clients due to slow response times.",
   "language": "English",
-  "tone": "Direct, empathetic, practical, and solution-oriented with an emphasis on calm productivity over burnout.",
+  "tone": "Direct, helpful, empathetic, solution-oriented, and conversational.",
   "recurring_topics": [
    "Slow website response times losing leads",
    "The cost of manual data entry and busywork",
@@ -61,7 +61,11 @@
    "Putting repetitive customer service FAQs on autopilot",
    "Handling after-hours, weekend, and late-night inquiries without working 24/7",
    "Speed to lead and zero-code setup on websites",
-   "Reclaiming time spent answering basic manual messages"
+   "Reclaiming time spent answering basic manual messages",
+   "After-hours missed customer messages",
+   "Automating repetitive FAQs and bookings",
+   "Saving weekends and personal time for small business owners",
+   "Eliminating friction on websites so visitors don't bounce to competitors"
   ],
   "best_performing_patterns": [
    "Event coverage and community engagement (e.g., Craiova Hackathon posts)",
@@ -108,7 +112,10 @@
    "Hooking with relatable founder friction points (busy hands, driving, steering manually, inbox overwhelm)",
    "Short, punchy problem-solution reels using colorful 3D animated character vignettes",
    "Direct engagement questions paired with a clear, automated lead magnet CTA ('Comment DEMO')",
-   "Clean minimalist slide design or mockups comparing manual pain vs automated calm"
+   "Clean minimalist slide design or mockups comparing manual pain vs automated calm",
+   "Relatable micro-scenarios where business owners are busy or off the clock while clients message",
+   "Clear call to action asking followers to comment 'DEMO' to receive a free demo in DMs",
+   "Engaging questions at the end of captions to drive community interaction"
   ],
   "hook_examples": [
    "Most website visitors leave if they do not get an immediate answer.",
@@ -154,10 +161,13 @@
    "Too many customer messages piling up while your hands are full?",
    "Still steering your entire business by hand?",
    "Why do visitors leave your website without saying a word?",
-   "Losing customers every single weekend?"
+   "Losing customers every single weekend?",
+   "Most customers browse your business when you are off the clock.",
+   "Late night messages shouldn't wait until morning.",
+   "Stop spending hours answering the same website questions every day."
   ],
-  "cta_style": "Consistent two-step call to action: an open reflective question ('Which question steals most of your day?') followed immediately by 'Comment DEMO and we'll send you a free demo in DM.'",
-  "visual_notes": "Cartoony low-poly 3D animated character scenes depicting relatable scenarios (driving in a red car, park bench, supermarket, gym) mixed with minimalist mockups on clean off-white/light backgrounds; bold sans-serif text overlays in black, white, and purple accent chips ('SWIPE ->', '@velosyntechcom').",
+  "cta_style": "Always prompt the user to comment 'DEMO' to receive a free demo in their DMs, alongside an engaging conversational question.",
+  "visual_notes": "3D animated short scenario reels illustrating everyday business friction points, clean modern tech branding with pastel/neutral backgrounds.",
   "do": [
    "Focus heavily on the pain of delayed responses and lost revenue",
    "Keep text overlays clear and easy to read on mobile",
@@ -202,7 +212,10 @@
    "Lead with clear, urgent pain points like lost revenue or wasted weekend hours",
    "Always include the exact CTA trigger word: 'Comment DEMO'",
    "Address everyday small business owners who lack tech or coding skills",
-   "Keep caption text crisp, skimmable, and focused on speed-to-lead and peace of mind"
+   "Keep caption text crisp, skimmable, and focused on speed-to-lead and peace of mind",
+   "Focus heavily on the pain points of missed messages and lost weekend time",
+   "Keep hooks punchy and instantly relatable to small business owners",
+   "Always include the 'Comment DEMO' call to action"
   ],
   "dont": [
    "Use overly technical jargon without explaining the business benefit",
@@ -245,7 +258,10 @@
    "Avoid overly dense technical jargon about APIs or n8n workflow specifics in hooks",
    "Don't write long wall-of-text captions without clear line breaks",
    "Don't forget to include a discussion question before the DM call-to-action",
-   "Don't portray AI as complex, expensive, or robotic—frame it as an effortless autopilot assistant"
+   "Don't portray AI as complex, expensive, or robotic—frame it as an effortless autopilot assistant",
+   "Use overly complex tech jargon or code references",
+   "Make captions overly long or academic",
+   "Forget to ask an engagement question at the end of the post"
   ]
  }
 }
