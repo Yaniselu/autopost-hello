@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T22:56+00:00",
+ "updated": "2026-12-25T23:03+00:00",
  "posts_measured": 280,
  "basic_only": false,
  "by_type": {
@@ -244,7 +244,7 @@
    "n": 27
   },
   "19:01": {
-   "avg": 142.1,
+   "avg": 142.2,
    "n": 37
   },
   "20:54": {
@@ -340,11 +340,11 @@
    "n": 1
   },
   "08:56": {
-   "avg": 149.7,
+   "avg": 149.8,
    "n": 1
   },
   "11:37": {
-   "avg": 149.8,
+   "avg": 149.9,
    "n": 1
   },
   "11:39": {
@@ -1151,6 +1151,23 @@
     "shares": 1,
     "total_interactions": 8,
     "avg_watch_s": 3.47
+   }
+  },
+  {
+   "hook": "Stop answering the exact same customer question twenty times today.",
+   "type": "reel",
+   "style": "story",
+   "score": 175.32,
+   "permalink": "https://www.instagram.com/reel/Dg4eeaPtlsR/",
+   "metrics": {
+    "views": 301,
+    "reach": 220,
+    "likes": 1,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 1,
+    "avg_watch_s": 7.89
    }
   }
  ],

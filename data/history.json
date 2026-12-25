@@ -14619,5 +14619,82 @@
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261225-225646-zMxwpwvJCrnom5kfABU3vwNveXdFoL.mp4",
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261225-225646-xCtcRxhGDmEuackrIABAuc2cHPAkn6.jpg"
   ]
+ },
+ {
+  "time": "2026-12-26T01:03+02:00",
+  "type": "reel",
+  "mode": "test",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/51861358870",
+  "topic": "simple things a small business can put on autopilot this week, no tech skills",
+  "pillar": "simple things a small business can put on autopilot this week, no tech skills",
+  "hook": "Is your shop still doing this manually?",
+  "caption": "You do not need extra staff to answer basic customer questions. A quiet website assistant can take care of sizing, stock checks, and hours around the clock. Comment DEMO and we will send you a free demo in DM.\n\n#retailbusiness #smallbusinessowner #customerservice #boutiqueshop #businessautomation",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Is your shop still doing this manually?",
+    "type": "question"
+   },
+   {
+    "text": "Three tasks your boutique shouldn't do manually",
+    "type": "pain"
+   },
+   {
+    "text": "Stop answering these three questions by hand",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "real_footage",
+  "voice": "en-US-AvaMultilingualNeural",
+  "plan": {
+   "style": "real_footage",
+   "look": "real_footage",
+   "theme": "light",
+   "palette": "tangerine",
+   "business": "clothing store",
+   "story_type": "three_signs",
+   "clips": [
+    {
+     "id": "pixabay-138498",
+     "url": "https://pixabay.com/videos/id-138498/",
+     "by": "Matthias_Groeneveld"
+    },
+    {
+     "id": "pixabay-163116",
+     "url": "https://pixabay.com/videos/id-163116/",
+     "by": "livesmart"
+    },
+    {
+     "id": "pixabay-138501",
+     "url": "https://pixabay.com/videos/id-138501/",
+     "by": "Matthias_Groeneveld"
+    },
+    {
+     "id": "pixabay-163117",
+     "url": "https://pixabay.com/videos/id-163117/",
+     "by": "livesmart"
+    },
+    {
+     "id": "pixabay-138499",
+     "url": "https://pixabay.com/videos/id-138499/",
+     "by": "Matthias_Groeneveld"
+    },
+    {
+     "id": "pixabay-138500",
+     "url": "https://pixabay.com/videos/id-138500/",
+     "by": "Matthias_Groeneveld"
+    },
+    {
+     "id": "pixabay-138496",
+     "url": "https://pixabay.com/videos/id-138496/",
+     "by": "Matthias_Groeneveld"
+    }
+   ]
+  },
+  "status": "test",
+  "previews": [
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261225-230344-1FBOKKtyQKVWM9JZ5oDRgpJwztsPly.mp4",
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261225-230344-urvACaxan9LuX9nwwClvasj0Bplr8j.jpg"
+  ]
  }
 ]
