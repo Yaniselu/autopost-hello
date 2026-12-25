@@ -252,7 +252,7 @@ class FilmOverlay:
         ms = [(self._bubble(m["text"], m["from"] == "ai"), m["from"] == "ai") for m in u["messages"][:4]]
         h = 106 + sum(b.height + 16 for b, _ in ms) + 22
         k, dy = self._enter(lt, d)
-        y = CARD_BOTTOM - h + dy
+        y = self.cb - h + dy
         self.glass(f, X, y, CARD_W, h, k)
         self._head(f, X + 40, y + 34, f"{self.brand} AI", "Online", k)
         step = min(0.95, max(0.5, (d - 1.5) / max(1, len(ms))))
@@ -272,7 +272,7 @@ class FilmOverlay:
     def _notes(self, f, lt, d, u):
         items = [str(x) for x in u["items"][:3]]
         h, gap = 142, 16
-        y0 = CARD_BOTTOM - len(items) * h - (len(items) - 1) * gap
+        y0 = self.cb - len(items) * h - (len(items) - 1) * gap
         for i, txt in enumerate(items):
             k, dy = self._enter(lt, d, 0.25 + i * 0.38)
             y = y0 + i * (h + gap) + dy
@@ -293,7 +293,7 @@ class FilmOverlay:
         items = [str(x) for x in u["items"][:4]]
         h = 118 + 78 * len(items) + 14
         k, dy = self._enter(lt, d)
-        y = CARD_BOTTOM - h + dy
+        y = self.cb - h + dy
         self.glass(f, X, y, CARD_W, h, k)
         self._head(f, X + 40, y + 36, str(u.get("title") or ""), None, k)
         for i, it in enumerate(items):
@@ -320,7 +320,7 @@ class FilmOverlay:
         sw = _smooth((lt - d * 0.40) / 0.45)
         lab = self.text(str(u.get("label") or "Reply time").capitalize(), "semi", 34, alpha=200)
         big, small = (self.text(str(u[n]), "bold", s, track=-0.03) for n, s in (("to", 190), ("from", 190)))
-        y = CARD_BOTTOM - 210 + dy
+        y = self.cb - 210 + dy
         self.put(f, lab, X, y - 40 - 92 * sw, k)
         s = 1 - 0.62 * sw   # the old value shrinks to a footnote above the new one
         im = small.resize((max(1, int(small.width * s)), max(1, int(small.height * s))), Image.LANCZOS) if sw > 0 else small
@@ -379,6 +379,8 @@ class FilmOverlay:
         z = 1 / (1.0 + 0.055 * (p if si % 2 == 0 else 1 - p))
         ox, oy = img.width * (1 - z) / 2, img.height * (1 - z) * 0.42
         img = img.transform((W, H), Image.AFFINE, (z * img.width / W, 0, ox, 0, z * img.height / H, oy), Image.BICUBIC)
+        rows = self.phrases[si]
+        self.cb = min(CARD_BOTTOM, rows[0][1] - 34) if rows else CARD_BOTTOM   # cards sit on the caption, however long it is
         u = s["ui"]["type"]
         hook = si == 0
         f = (np.asarray(img, np.float32) * (self.scrim_hook if hook else self.scrim_soft)).astype(np.uint8)

@@ -33,7 +33,7 @@ def available() -> bool:
 
 SCRIPT = """
 Write ONE live-action Instagram Reel about: "{pillar}". It is edited from REAL filmed stock clips plus a voiceover.
-18-24 seconds. The standard is a brand film by a large technology company (think of the calm films of Apple, Google, Stripe or Shopify):
+17-22 seconds. The standard is a brand film by a large technology company (think of the calm films of Apple, Google, Stripe or Shopify):
 one clear idea, real people at work, few words, total confidence. No hype, no slang, no jokes, no exclamation marks, no "Stop scrolling".
 VOICE: short, precise, complete sentences that connect to each other and read as ONE thought from first to last line. Concrete nouns and
 verbs. Correct punctuation and sentence case. Every line must make sense to someone who has never heard of the product.
@@ -41,19 +41,19 @@ Structure: a true observation about the viewer's customers -> why it happens -> 
 STORY SHAPE for this reel: {shape}
 Recent topics/businesses to avoid: {avoid}
 
-SHOTS: 6 to 8, each one clip. Per shot:
+SHOTS: 6 or 7, each one clip. Per shot:
  {{"query": 2-5 plain English words describing what the camera SEES (e.g. "barista making coffee closeup",
    "woman typing phone night bed", "tired man laptop office"),
   "alt": a second, simpler query for the same moment,
-  "line": what the narrator says (5-11 words, simple spoken English),
+  "line": what the narrator says (4-9 words, simple spoken English),
   "mood": bad|good|neutral, "ui": one on-screen moment or {{"type":"none"}}}}
 - Only things that are really easy to find filmed: people, hands, phones, laptops, shops, cafes, kitchens, streets, faces.
   Never ask for logos, brand names, text on screens, celebrities, drawings, 3D or robots.
 - Stock clips show different people, so do NOT follow one named hero. Speak to the viewer ("you") or about "a customer".
 - Queries describe an ACTION in a real workplace or home ("barista handing coffee to customer", "hairdresser cutting hair salon",
   "florist wrapping flowers shop"), not a feeling or a portrait ("happy man", "successful businesswoman").
-- ONE WORLD: choose one kind of business and set EVERY shot in it (e.g. all in a bakery, all in a gym, all in a hair salon), as if one crew
-  filmed there for one day. Name the place in every query. At most 1 shot may be a phone or laptop close-up.
+- ONE WORLD: the whole film is set in one {world}, as if one crew filmed there for a day. Every query shows something that happens
+  in a {world}. Lines must fit pictures of people simply doing their work there: do not describe a specific visible event in the voiceover.
 - Vary the framing: close-up of hands, a face, a wide place, over the shoulder. Two shots in a row must not look alike.
 - The clips are illustrations. Never present the people in them as our clients, and no testimonials or fake results.
 - ui (exactly 2 shots have one, one of them "chat"; its text is written with the same care: full, polite, specific): {{"type":"notifications","items":["max 6 words",...]}} |
@@ -66,7 +66,7 @@ SHOTS: 6 to 8, each one clip. Per shot:
 
 Never promise results or how fast they come (no "overnight", "double your sales", "more clients guaranteed"): describe what the tool does.
 hooks: 3 alternative FIRST lines {{"text": max 8 words, "type": question|bold_claim|number|pain|curiosity|myth, "spoken": the same line said naturally}};
-"best_hook": 0-2. business: one word for the kind of business shown (e.g. salon, cafe, bakery; never "service"). cta: max 7 words.
+"best_hook": 0-2. business: "{world}". cta: max 7 words.
 Caption: 2-3 short lines in the same calm voice: the idea, the one lesson, a real question. No emojis. hashtags: exactly {hashtags_count}.
 Return ONLY JSON: {{"topic","business","shots","hooks","best_hook","cta","caption","hashtags"}}
 """
@@ -126,8 +126,9 @@ def generate_footage_story(cfg: dict, history: list) -> dict:
     plans = [h.get("plan") or {} for h in history if (h.get("plan") or {}).get("look") == LOOK]
     used = [p.get("story_type") for p in plans[-3:]]
     shape = random.choice([k for k in SHAPES if k not in used])
+    world, pool = pick_world(history)
     dm = cfg.get("dm") or {}
-    ctx.update(shape=f"{shape} - {SHAPES[shape]}", avoid=json.dumps([p.get("business") for p in plans[-4:]]),
+    ctx.update(world=world, shape=f"{shape} - {SHAPES[shape]}", avoid=json.dumps([p.get("business") for p in plans[-4:]]),
                cta_rule=(f'tell people to comment "{dm["keyword"]}" to get {dm.get("offer") or "a free demo"} (max 10 words)'
                          if dm.get("enabled") and dm.get("keyword") else f'"Follow {ctx["name"]} for more."'))
 
@@ -147,8 +148,69 @@ def generate_footage_story(cfg: dict, history: list) -> dict:
         o["cta"] = _short(o.get("cta") or cfg["brand"]["call_to_action"], 60)
 
     post = generate(BRAND.format(**ctx) + SCRIPT.format(**ctx), cfg, validate=check)
-    post["pillar"] = ctx["pillar"]
+    post["pillar"], post["business"], post["_pool"] = ctx["pillar"], world, pool
     return post
+
+
+# Businesses that stock libraries really have good, plentiful footage of: (words a clip must be tagged with, searches)
+WORLDS = {
+    "coffee shop": ("coffee barista cafe espresso cappuccino latte", ("barista coffee shop", "coffee machine espresso", "barista pouring latte", "cafe customer coffee", "coffee shop counter")),
+    "gym": ("gym fitness workout training dumbbell trainer", ("gym training", "personal trainer gym", "fitness workout gym", "gym dumbbells man", "gym woman exercise")),
+    "barber shop": ("barber hairdresser haircut beard salon shave", ("barber shop", "barber cutting hair", "beard trimming barber", "haircut scissors", "hairdresser salon")),
+    "restaurant": ("chef restaurant kitchen cook cooking waiter plate", ("chef cooking restaurant", "restaurant kitchen", "chef plating food", "waiter restaurant", "restaurant table food")),
+    "bakery": ("bakery baker bread dough pastry flour", ("bakery baker", "baker dough hands", "bread oven bakery", "pastry chef", "fresh bread")),
+    "flower shop": ("florist flower flowers bouquet", ("florist flower shop", "florist bouquet", "flower arrangement hands", "woman flowers shop", "wrapping bouquet")),
+    "workshop": ("carpenter wood workshop woodworking craftsman carpentry", ("carpenter workshop", "woodworking craftsman", "carpenter hands wood", "wood workshop tools", "sanding wood")),
+    "car garage": ("mechanic garage car repair engine", ("car mechanic garage", "mechanic repairing car", "auto repair workshop", "mechanic hands engine", "car service")),
+    "yoga studio": ("yoga pilates stretching meditation", ("yoga studio", "yoga class", "woman yoga mat", "yoga instructor", "stretching yoga")),
+    "design studio": ("office team meeting coworking business laptop startup", ("office team meeting", "coworking office", "business team laptop", "startup office people", "colleagues discussing office")),
+    "clothing store": ("clothes clothing fashion shopping boutique store", ("clothing store shopping", "woman shopping clothes", "boutique clothes rack", "clothes shop", "fashion store")),
+}
+
+
+def pick_world(history: list) -> tuple[str, list]:
+    """Chooses the kind of business from what can really be filmed well now, and returns its clips."""
+    recent = {c.get("id") for h in (history or [])[-60:] for c in ((h.get("plan") or {}).get("clips") or [])}
+    used = [(h.get("plan") or {}).get("business") for h in (history or []) if (h.get("plan") or {}).get("look") == LOOK][-5:]
+    names = [n for n in WORLDS if n not in used]
+    random.shuffle(names)
+    best = ("", [])
+    for n in names[:4]:
+        pool = world_pool(n, recent)
+        print(f"[footage] {n}: {len(pool)} clips, {_shoot_size(pool)} from the largest shoot")
+        if len(pool) >= 14 and _shoot_size(pool) >= 5:
+            return n, pool
+        if len(pool) > len(best[1]):
+            best = (n, pool)
+    if len(best[1]) < 9:
+        raise FootageError("not enough filmed clips for one coherent film")
+    return best
+
+
+def _shoot_size(pool: list) -> int:
+    names = [_author(v) for v in pool]
+    return max((names.count(a) for a in set(names)), default=0)
+
+
+def world_pool(name: str, recent: set, size: int = 24) -> list:
+    must, queries = WORLDS[name]
+    must, found = _words(must), {}
+    for k, q in enumerate(queries):
+        for v in _search(q, "portrait"):
+            if v["id"] in recent or v["id"] in found or (v.get("duration") or 0) < 5 or not _best_file(v):
+                continue
+            hit = len(must & _words(_match(v, q) and v["tags"]))
+            if hit:
+                found[v["id"]] = {**v, "fit": hit + _match(v, q)}
+    names = [_author(v) for v in found.values()]
+    # clips by one author are usually one shoot: the same people, light and place
+    ranked = sorted(found.values(), key=lambda v: -(min(names.count(_author(v)), 8) * 1.2 + v["fit"]))
+    out = []
+    for v in ranked[: size + 16]:
+        im = _thumb(v)
+        if im is not None and not _studio(im) and np.asarray(im.resize((32, 32)), np.float32).mean() > 26:
+            out.append(v)
+    return out[:size]
 
 
 # ====================================================================== finding clips
@@ -358,8 +420,66 @@ def _choose(post: dict, cands: list, cfg: dict) -> list:
     return picks
 
 
+def _pool_sheet(pool: list) -> bytes:
+    from PIL import Image, ImageDraw, ImageFont
+    from .render import FONT_BOLD
+    font, cols = ImageFont.truetype(str(FONT_BOLD), 40), 8
+    im = Image.new("RGB", (cols * 206, -(-len(pool) // cols) * 366), (0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for i, v in enumerate(pool):
+        t = _thumb(v)
+        k = max(200 / t.width, 356 / t.height)
+        t = t.resize((round(t.width * k), round(t.height * k)))
+        x, y = (t.width - 200) // 2, (t.height - 356) // 2
+        ox, oy = i % cols * 206 + 3, i // cols * 366 + 5
+        im.paste(t.crop((x, y, x + 200, y + 356)), (ox, oy))
+        d.rectangle((ox, oy, ox + 62, oy + 50), fill=(0, 0, 0))
+        d.text((ox + 6, oy + 2), str(i + 1), font=font, fill=(255, 255, 255))
+    b = io.BytesIO()
+    im.save(b, "JPEG", quality=88)
+    return b.getvalue()
+
+
+def _cast_pool(post: dict, tl: dict, cfg: dict, pool: list) -> list:
+    """One clip per shot from the shared pool, chosen together so the film looks like one shoot."""
+    n = len(post["shots"])
+    order = []
+    try:
+        from .llm import generate
+        lines = "\n".join(f'{i + 1}. voice: "{s["line"]}" | idea for the picture: {s["query"]}' for i, s in enumerate(post["shots"]))
+        shoots = {}
+        for i, v in enumerate(pool):
+            shoots.setdefault(_author(v), []).append(i + 1)
+        same = "; ".join(str(x) for x in shoots.values() if len(x) > 1)
+        ans = generate(
+            f"You are the editor of a brand film for a large technology company. The image shows {len(pool)} numbered clips filmed in a {post['business']}. "
+            f"The film has {n} shots:\n{lines}\nClips from the same shoot: {same}\n"
+            f"Choose {n} DIFFERENT clips, in shot order. Rules, most important first: 1) it must look like one crew filmed one place on one day: use "
+            "one shoot for as many shots as possible, and only add others with matching light and colours; 2) leave out anything that is not clearly this kind of "
+            "business, landscapes, animals, visible brand names, very dark or blurred pictures, people posing for the camera; 3) shot 1 is the "
+            "strongest picture: a person, clear action; 4) alternate close-ups and wider views; 5) last shot: calm and pleasant.\n"
+            f'Return ONLY JSON: {{"picks": [{n} clip numbers]}}',
+            cfg, kind="light", images=[_pool_sheet(pool)], attempts=4,
+            validate=lambda o: [int(x) for x in o["picks"]][n // 2])
+        order = [int(x) - 1 for x in ans["picks"] if 0 < int(x) <= len(pool)]
+    except Exception as e:  # noqa: BLE001 - the pool is already sorted by shoot
+        print(f"[footage] visual pick skipped ({type(e).__name__})")
+    order = list(dict.fromkeys(order + list(range(len(pool)))))
+    out = []
+    for ts in tl["shots"]:
+        k = next((k for k in order if (pool[k].get("duration") or 0) >= ts["dur"] + 0.3), None)
+        if k is None:
+            raise FootageError("not enough long clips")
+        order.remove(k)
+        out.append([pool[k]])
+    return out
+
+
 def find_clips(post: dict, tl: dict, cfg: dict, work: Path, recent: set) -> list[Path]:
     """Downloads one clip per shot. Each clip is used once and not again in later reels."""
+    if post.get("_pool"):
+        cands = _cast_pool(post, tl, cfg, post.pop("_pool"))
+        return _download(post, cands, [0] * len(cands), work)
     cands = []
     for s, ts in zip(post["shots"], tl["shots"]):
         c = _candidates(s, ts["dur"], recent) or _candidates(s, ts["dur"], set())
@@ -367,7 +487,11 @@ def find_clips(post: dict, tl: dict, cfg: dict, work: Path, recent: set) -> list
             raise FootageError(f"no usable clip for '{s['query']}'")
         cands.append(([v for v in c if not _studio(_thumb(v))] or c)[:8])
     cands = _one_shoot(cands)
-    picks, taken, paths, credits = _choose(post, cands, cfg), set(), [], []
+    return _download(post, cands, _choose(post, cands, cfg), work)
+
+
+def _download(post: dict, cands: list, picks: list, work: Path) -> list[Path]:
+    taken, paths, credits = set(), [], []
     for i, c in enumerate(cands):
         order = [c[picks[i]]] + [v for k, v in enumerate(c) if k != picks[i]]
         v = next((v for v in order if v["id"] not in taken), None)
