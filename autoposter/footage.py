@@ -160,8 +160,6 @@ WORLDS = {
     "restaurant": ("chef restaurant kitchen cook cooking waiter plate", ("chef cooking restaurant", "restaurant kitchen", "chef plating food", "waiter restaurant", "restaurant table food")),
     "bakery": ("bakery baker bread dough pastry flour", ("bakery baker", "baker dough hands", "bread oven bakery", "pastry chef", "fresh bread")),
     "flower shop": ("florist flower flowers bouquet", ("florist flower shop", "florist bouquet", "flower arrangement hands", "woman flowers shop", "wrapping bouquet")),
-    "workshop": ("carpenter wood workshop woodworking craftsman carpentry", ("carpenter workshop", "woodworking craftsman", "carpenter hands wood", "wood workshop tools", "sanding wood")),
-    "car garage": ("mechanic garage car repair engine", ("car mechanic garage", "mechanic repairing car", "auto repair workshop", "mechanic hands engine", "car service")),
     "design studio": ("office team meeting coworking business laptop startup", ("office team meeting", "coworking office", "business team laptop", "startup office people", "colleagues discussing office")),
 }
 
@@ -177,7 +175,7 @@ def _has_people(v: dict) -> bool:
 def pick_world(history: list) -> tuple[str, list]:
     """Chooses the kind of business from what can really be filmed well now, and returns its clips."""
     recent = {c.get("id") for h in (history or [])[-60:] for c in ((h.get("plan") or {}).get("clips") or [])}
-    used = [(h.get("plan") or {}).get("business") for h in (history or []) if (h.get("plan") or {}).get("look") == LOOK][-5:]
+    used = [(h.get("plan") or {}).get("business") for h in (history or []) if (h.get("plan") or {}).get("look") == LOOK][-3:]
     names = [n for n in WORLDS if n not in used]
     random.shuffle(names)
     best = ("", [])
@@ -458,8 +456,8 @@ def _pool_sheet(pool: list) -> bytes:
     return b.getvalue()
 
 
-def _cast_pool(post: dict, tl: dict, cfg: dict, pool: list) -> list:
-    """One clip per shot from the shared pool, chosen together so the film looks like one shoot."""
+def _cast_pool(post: dict, tl: dict, cfg: dict, pool: list) -> tuple[list, list]:
+    """(one clip per shot, the unused ones in order of preference), chosen together so the film looks like one shoot."""
     n = len(post["shots"])
     order = []
     try:
@@ -489,15 +487,71 @@ def _cast_pool(post: dict, tl: dict, cfg: dict, pool: list) -> list:
         if k is None:
             raise FootageError("not enough long clips")
         order.remove(k)
-        out.append([pool[k]])
-    return out
+        out.append(pool[k])
+    return out, [pool[k] for k in order]
+
+
+def _final_frames(paths: list[Path], tl: dict) -> bytes:
+    """What the viewer will really see: three moments of every chosen clip in its vertical crop, one column per shot."""
+    from PIL import Image, ImageDraw, ImageFont
+    from .render import FONT_BOLD
+    im = Image.new("RGB", (len(paths) * 236, 3 * 416 + 50), (0, 0, 0))
+    d, font = ImageDraw.Draw(im), ImageFont.truetype(str(FONT_BOLD), 38)
+    for i, (p, ts) in enumerate(zip(paths, tl["shots"])):
+        ss = max(0.0, min((_duration(p) - ts["dur"]) * 0.35, 4.0))
+        crop, px, _ = _framing(p, ss, ts["dur"])
+        d.text((i * 236 + 100, 0), str(i + 1), font=font, fill=(255, 255, 255))
+        for k, q in enumerate((0.05, 0.5, 0.95)):
+            raw = subprocess.run([FFMPEG, "-v", "error", "-ss", f"{ss + ts['dur'] * q:.2f}", "-i", str(p), "-frames:v", "1", "-vf",
+                                  f"{crop}scale=230:410:force_original_aspect_ratio=increase,crop=230:410:(iw-230)*{px:.3f}:(ih-410)*0.4",
+                                  "-f", "image2pipe", "-c:v", "png", "-"], capture_output=True, timeout=60).stdout
+            if raw:
+                im.paste(Image.open(io.BytesIO(raw)).convert("RGB"), (i * 236 + 3, 50 + k * 416))
+    b = io.BytesIO()
+    im.save(b, "JPEG", quality=90)
+    return b.getvalue()
+
+
+def _reject(post: dict, paths: list[Path], tl: dict, cfg: dict) -> dict:
+    """{shot number: reason} for clips that must not be in a company film. Raises if nobody could look at them."""
+    from .llm import generate
+    ans = generate(
+        f"You are the brand-safety and quality reviewer of a large technology company. Each numbered column shows three moments of one shot of a film set in a "
+        f"{post['business']}. Reject a shot ONLY for one of these reasons: \"child\" (a child or teenager is visible), \"brand\" (a readable name or logo of a "
+        "company or product is prominent), \"unrelated\" (it is clearly not in or about this kind of business), \"unclear\" (you cannot tell what is shown, or it is "
+        "very blurred or nearly black), \"unsafe\" (injury, alcohol focus, revealing or suggestive).\n"
+        'Return ONLY JSON: {"rejected": [{"shot": number, "reason": "child|brand|unrelated|unclear|unsafe"}]} with an empty list if all shots are fine.',
+        cfg, kind="light", images=[_final_frames(paths, tl)], attempts=6, validate=lambda o: [int(x["shot"]) for x in o["rejected"]])
+    return {int(x["shot"]) - 1: str(x.get("reason"))[:20] for x in ans["rejected"] if 0 < int(x["shot"]) <= len(paths)}
+
+
+def _film_from_pool(post: dict, tl: dict, cfg: dict, pool: list, work: Path) -> list[Path]:
+    """Chooses, then checks the real pictures and swaps what fails. Unchecked or failing clips are never used."""
+    chosen, spare = _cast_pool(post, tl, cfg, pool)
+    paths = _download(post, [[v] for v in chosen], [0] * len(chosen), work)
+    for turn in range(4):
+        bad = _reject(post, paths, tl, cfg)
+        print(f"[footage] quality check {turn + 1}: " + (", ".join(f"shot {i} {why}" for i, why in sorted(bad.items())) or "all shots pass"))
+        if not bad:
+            return paths
+        if turn == 3:
+            break
+        for i, why in bad.items():
+            if why in ("brand", "child", "unsafe"):   # the rest of that shoot most likely shows the same
+                author = _author(chosen[i])
+                spare = [v for v in spare if _author(v) != author] + ([v for v in spare if _author(v) == author] if turn == 0 and why == "brand" else [])
+            k = next((k for k, v in enumerate(spare) if (v.get("duration") or 0) >= tl["shots"][i]["dur"] + 0.3), None)
+            if k is None:
+                raise FootageError("no clean clips left for this film")
+            chosen[i] = spare.pop(k)
+        paths = _download(post, [[v] for v in chosen], [0] * len(chosen), work)
+    raise FootageError("the clips did not pass the quality check")
 
 
 def find_clips(post: dict, tl: dict, cfg: dict, work: Path, recent: set) -> list[Path]:
     """Downloads one clip per shot. Each clip is used once and not again in later reels."""
     if post.get("_pool"):
-        cands = _cast_pool(post, tl, cfg, post.pop("_pool"))
-        return _download(post, cands, [0] * len(cands), work)
+        return _film_from_pool(post, tl, cfg, post.pop("_pool"), work)
     cands = []
     for s, ts in zip(post["shots"], tl["shots"]):
         c = _candidates(s, ts["dur"], recent) or _candidates(s, ts["dur"], set())
@@ -516,7 +570,11 @@ def _download(post: dict, cands: list, picks: list, work: Path) -> list[Path]:
         if not v:
             raise FootageError(f"no unused clip for '{post['shots'][i]['query']}'")
         taken.add(v["id"])
-        p = work / f"clip{i}.mp4"
+        p = work / f"clip-{re.sub(r"[^a-zA-Z0-9]", "", str(v["id"]))}.mp4"
+        if p.exists() and p.stat().st_size:
+            paths.append(p)
+            credits.append({"id": v["id"], "url": v.get("url"), "by": _author(v)})
+            continue
         with requests.get(_best_file(v)["link"], stream=True, timeout=120) as r:
             r.raise_for_status()
             with open(p, "wb") as fh:
