@@ -162,12 +162,11 @@ WORLDS = {
     "flower shop": ("florist flower flowers bouquet", ("florist flower shop", "florist bouquet", "flower arrangement hands", "woman flowers shop", "wrapping bouquet")),
     "workshop": ("carpenter wood workshop woodworking craftsman carpentry", ("carpenter workshop", "woodworking craftsman", "carpenter hands wood", "wood workshop tools", "sanding wood")),
     "car garage": ("mechanic garage car repair engine", ("car mechanic garage", "mechanic repairing car", "auto repair workshop", "mechanic hands engine", "car service")),
-    "yoga studio": ("yoga pilates stretching meditation", ("yoga studio", "yoga class", "woman yoga mat", "yoga instructor", "stretching yoga")),
     "design studio": ("office team meeting coworking business laptop startup", ("office team meeting", "coworking office", "business team laptop", "startup office people", "colleagues discussing office")),
 }
 
 
-PEOPLE = set("man woman men women girl boy guy lady male female people person hand hands face worker team colleague businessman businesswoman "
+PEOPLE = set("man woman men women girl guy lady male female people person hand hands face worker team colleague businessman businesswoman "
              "barista barber hairdresser stylist chef cook waiter waitress baker florist carpenter craftsman mechanic trainer athlete instructor customer".split())
 
 
@@ -226,7 +225,15 @@ def world_pool(name: str, recent: set, size: int = 24) -> list:
 
 # ====================================================================== finding clips
 FAKE = ("3d", "animation", "animated", "render", "cartoon", "ai generated", "ai-generated", "motion graphics", "green screen", "greenscreen")
+# real children never appear in the company's adverts
+CHILDREN = set("child children kid kids boy boys baby babies toddler infant teen teenager teenagers schoolboy schoolgirl pupil pupils kindergarten "
+               "school daughter son".split())
 _cache: dict = {}
+
+
+def _child(tags) -> bool:
+    return bool(CHILDREN & set(re.findall(r"[a-z]+", str(tags).lower())))
+
 
 
 def _pixabay(query: str) -> list:
@@ -242,7 +249,7 @@ def _pixabay(query: str) -> list:
         raise FootageError(f"Pixabay search failed (HTTP {r.status_code})")
     out = []
     for h in r.json().get("hits", []):
-        if h.get("isAiGenerated") or any(w in (h.get("tags") or "").lower() for w in FAKE):
+        if h.get("isAiGenerated") or _child(h.get("tags")) or any(w in (h.get("tags") or "").lower() for w in FAKE):
             continue
         sizes = [f for f in (h.get("videos") or {}).values() if f.get("url")]
         thumb = next((f["thumbnail"] for f in sizes if f.get("thumbnail")), None)
@@ -418,7 +425,7 @@ def _choose(post: dict, cands: list, cfg: dict) -> list:
             "people in believable places; neighbouring shots framed differently. MOST IMPORTANT: the film must look like one shoot: same kind of place, "
             "same light and colours. Clips by the same author are usually from the same shoot, so prefer one author across several shots. "
             "Strongly avoid: plain coloured studio backdrops, people posing or with crossed arms, staring or smiling at the camera, fashion shots, "
-            "beaches or holidays unless the line is about them, 3D or animation, green screens, server rooms and cables, animals, very dark clips, visible logos or watermarks. "
+            "beaches or holidays unless the line is about them, 3D or animation, green screens, server rooms and cables, children, animals, very dark clips, visible logos or watermarks. "
             "Best: someone caught in the middle of doing something in a real shop, cafe, kitchen, office, home or street.\n"
             f'Return ONLY JSON with exactly {len(cands)} numbers: {{"picks": [option number for shot 0, shot 1, ...]}}',
             cfg, kind="light", images=sheets, attempts=3,
@@ -466,7 +473,7 @@ def _cast_pool(post: dict, tl: dict, cfg: dict, pool: list) -> list:
             f"You are the editor of a brand film for a large technology company. The image shows {len(pool)} numbered clips filmed in a {post['business']}. "
             f"The film has {n} shots:\n{lines}\nClips from the same shoot: {same}\n"
             f"Choose {n} DIFFERENT clips, in shot order. Rules, most important first: 1) it must look like one crew filmed one place on one day: use "
-            "one shoot for as many shots as possible, and only add others with matching light and colours; 2) leave out anything that is not clearly this kind of "
+            "one shoot for as many shots as possible, and only add others with matching light and colours; 2) NEVER a clip with a child or teenager in it, even in the background; leave out anything that is not clearly this kind of "
             "business, empty rooms, stairs, buildings, landscapes, animals, visible brand names, very dark or blurred pictures, people posing for the camera; 3) shot 1 is the "
             "strongest picture: a person, clear action; 4) people at work in at least all but one shot; alternate close-ups and wider views; 5) last shot: calm and pleasant.\n"
             f'Return ONLY JSON: {{"picks": [{n} clip numbers]}}',
