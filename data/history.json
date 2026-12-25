@@ -14917,5 +14917,77 @@
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261225-232041-Rp03EApO1yYTVaoBn6wU572UnHNzbP.mp4",
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261225-232041-FscG4el7Q7oxA6gvS2k3jmmF5XhEE0.jpg"
   ]
+ },
+ {
+  "time": "2026-12-26T01:27+02:00",
+  "type": "reel",
+  "mode": "test",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/51864011895",
+  "topic": "one-minute fixes that make a business look more professional online",
+  "pillar": "one-minute fixes that make a business look more professional online",
+  "hook": "Is your website ready for new visitors?",
+  "caption": "Professional standards online depend on speed, not complicated design.\n\nAnswer every visitor instantly without adding tasks to your day.\n\nComment DEMO and we will send you a free demo in DM.\n\n#gymowner #smallbusiness #customercare #businessgrowth #automation",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Professional websites take too long to build",
+    "type": "myth"
+   },
+   {
+    "text": "Is your website ready for new visitors?",
+    "type": "question"
+   },
+   {
+    "text": "A polished online presence takes months of work.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "real_footage",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "plan": {
+   "style": "real_footage",
+   "look": "real_footage",
+   "theme": "light",
+   "palette": "tangerine",
+   "business": "gym",
+   "story_type": "myth",
+   "clips": [
+    {
+     "id": "pixabay-148197",
+     "url": "https://pixabay.com/videos/id-148197/",
+     "by": "blackmarketmusic"
+    },
+    {
+     "id": "pixabay-148212",
+     "url": "https://pixabay.com/videos/id-148212/",
+     "by": "blackmarketmusic"
+    },
+    {
+     "id": "pixabay-148208",
+     "url": "https://pixabay.com/videos/id-148208/",
+     "by": "blackmarketmusic"
+    },
+    {
+     "id": "pixabay-148211",
+     "url": "https://pixabay.com/videos/id-148211/",
+     "by": "blackmarketmusic"
+    },
+    {
+     "id": "pixabay-148196",
+     "url": "https://pixabay.com/videos/id-148196/",
+     "by": "blackmarketmusic"
+    },
+    {
+     "id": "pixabay-148203",
+     "url": "https://pixabay.com/videos/id-148203/",
+     "by": "blackmarketmusic"
+    }
+   ]
+  },
+  "status": "test",
+  "previews": [
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261225-232724-8pdAV376l8LpcuPfWrzU0XSriuZvch.mp4",
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261225-232724-yXDnNW5p8WrOwhiZExZZ4kLQswRDVw.jpg"
+  ]
  }
 ]
