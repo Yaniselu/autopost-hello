@@ -164,8 +164,15 @@ WORLDS = {
     "car garage": ("mechanic garage car repair engine", ("car mechanic garage", "mechanic repairing car", "auto repair workshop", "mechanic hands engine", "car service")),
     "yoga studio": ("yoga pilates stretching meditation", ("yoga studio", "yoga class", "woman yoga mat", "yoga instructor", "stretching yoga")),
     "design studio": ("office team meeting coworking business laptop startup", ("office team meeting", "coworking office", "business team laptop", "startup office people", "colleagues discussing office")),
-    "clothing store": ("clothes clothing fashion shopping boutique store", ("clothing store shopping", "woman shopping clothes", "boutique clothes rack", "clothes shop", "fashion store")),
 }
+
+
+PEOPLE = set("man woman men women girl boy guy lady male female people person hand hands face worker team colleague businessman businesswoman "
+             "barista barber hairdresser stylist chef cook waiter waitress baker florist carpenter craftsman mechanic trainer athlete instructor customer".split())
+
+
+def _has_people(v: dict) -> bool:
+    return bool(PEOPLE & set(re.findall(r"[a-z]+", str(v.get("tags")).lower())))
 
 
 def pick_world(history: list) -> tuple[str, list]:
@@ -178,7 +185,7 @@ def pick_world(history: list) -> tuple[str, list]:
     for n in names[:4]:
         pool = world_pool(n, recent)
         print(f"[footage] {n}: {len(pool)} clips, {_shoot_size(pool)} from the largest shoot")
-        if len(pool) >= 14 and _shoot_size(pool) >= 5:
+        if sum(map(_has_people, pool)) >= 9 and len(pool) >= 14 and _shoot_size(pool) >= 5:
             return n, pool
         if len(pool) > len(best[1]):
             best = (n, pool)
@@ -204,9 +211,13 @@ def world_pool(name: str, recent: set, size: int = 24) -> list:
                 found[v["id"]] = {**v, "fit": hit + _match(v, q)}
     names = [_author(v) for v in found.values()]
     # clips by one author are usually one shoot: the same people, light and place
-    ranked = sorted(found.values(), key=lambda v: -(min(names.count(_author(v)), 8) * 1.2 + v["fit"]))
-    out = []
+    ranked = sorted(found.values(), key=lambda v: -(min(names.count(_author(v)), 8) * 1.0 + v["fit"] + 5 * _has_people(v)))
+    out, still = [], 0
     for v in ranked[: size + 16]:
+        if not _has_people(v):   # a few details are fine, empty rooms do not carry a film
+            still += 1
+            if still > 6:
+                continue
         im = _thumb(v)
         if im is not None and not _studio(im) and np.asarray(im.resize((32, 32)), np.float32).mean() > 26:
             out.append(v)
@@ -456,8 +467,8 @@ def _cast_pool(post: dict, tl: dict, cfg: dict, pool: list) -> list:
             f"The film has {n} shots:\n{lines}\nClips from the same shoot: {same}\n"
             f"Choose {n} DIFFERENT clips, in shot order. Rules, most important first: 1) it must look like one crew filmed one place on one day: use "
             "one shoot for as many shots as possible, and only add others with matching light and colours; 2) leave out anything that is not clearly this kind of "
-            "business, landscapes, animals, visible brand names, very dark or blurred pictures, people posing for the camera; 3) shot 1 is the "
-            "strongest picture: a person, clear action; 4) alternate close-ups and wider views; 5) last shot: calm and pleasant.\n"
+            "business, empty rooms, stairs, buildings, landscapes, animals, visible brand names, very dark or blurred pictures, people posing for the camera; 3) shot 1 is the "
+            "strongest picture: a person, clear action; 4) people at work in at least all but one shot; alternate close-ups and wider views; 5) last shot: calm and pleasant.\n"
             f'Return ONLY JSON: {{"picks": [{n} clip numbers]}}',
             cfg, kind="light", images=[_pool_sheet(pool)], attempts=4,
             validate=lambda o: [int(x) for x in o["picks"]][n // 2])
