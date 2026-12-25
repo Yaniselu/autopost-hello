@@ -422,7 +422,7 @@ def make_story_voice(post: dict, cfg: dict, seed: int, work: Path, history: list
     voices = [vc["voice"]] if vc.get("voice") in VOICES else (vc.get("voices") or VOICES)
     last = next((h.get("voice") for h in reversed(history or []) if h.get("voice")), None)
     voice = random.Random(seed).choice([v for v in voices if v != last] or voices)
-    rate = vc.get("rate", "+6%")
+    rate = post.get("_voice_rate") or vc.get("rate", "+6%")
     clips = []
     try:
         for i, s in enumerate(post["shots"]):
@@ -1215,9 +1215,9 @@ class StoryOverlay:
 _O = None
 
 
-def _init(*args):
+def _init(cls, *args):
     global _O
-    _O = StoryOverlay(*args)
+    _O = cls(*args)
 
 
 def _work(args):
@@ -1251,7 +1251,8 @@ def render_story_reel(post: dict, cfg: dict, out: Path, work: Path, seed: int, v
     return out
 
 
-def encode_story(post, cfg, tl, pal, fps, frames, out: Path, work: Path, seed: int, vo: dict | None) -> Path:
+def encode_story(post, cfg, tl, pal, fps, frames, out: Path, work: Path, seed: int, vo: dict | None,
+                 overlay=None, cues=None, music: str = "classic", crf: int = 20, maxrate: int = 10) -> Path:
     """Puts the on-screen layer, voice, music and sound effects on the frames and encodes the reel."""
     import os
     import subprocess
@@ -1259,16 +1260,17 @@ def encode_story(post, cfg, tl, pal, fps, frames, out: Path, work: Path, seed: i
     from .ff import FFMPEG
     words, voice = word_track(post, tl, vo)
     total = round(len(frames) / fps, 3)
-    audio = build_soundtrack(total, cues_for(tl), cfg, work / "audio.wav", seed=seed, style="classic", voice=voice)
-    first = StoryOverlay(post, cfg, tl, pal, fps, words).compose_raw(0, frames[0])
+    audio = build_soundtrack(total, cues_for(tl) if cues is None else cues, cfg, work / "audio.wav", seed=seed, style=music, voice=voice)
+    overlay = overlay or StoryOverlay
+    first = overlay(post, cfg, tl, pal, fps, words).compose_raw(0, frames[0])
     cmd = [FFMPEG, "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "pipe:0",
-           "-i", str(audio), "-map", "0:v", "-map", "1:a", "-shortest", "-c:v", "libx264", "-preset", "medium", "-crf", "20",
-           "-maxrate", "10M", "-bufsize", "20M", "-pix_fmt", "yuv420p", "-profile:v", "high", "-c:a", "aac", "-b:a", "192k",
+           "-i", str(audio), "-map", "0:v", "-map", "1:a", "-shortest", "-c:v", "libx264", "-preset", "medium", "-crf", str(crf),
+           "-maxrate", f"{maxrate}M", "-bufsize", f"{maxrate * 2}M", "-pix_fmt", "yuv420p", "-profile:v", "high", "-c:a", "aac", "-b:a", "192k",
            "-movflags", "+faststart", str(out)]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     procs = max(1, min(os.cpu_count() or 2, 6))
     try:
-        with get_context("fork").Pool(procs, initializer=_init, initargs=(post, cfg, tl, pal, fps, words, first)) as pool:
+        with get_context("fork").Pool(procs, initializer=_init, initargs=(overlay, post, cfg, tl, pal, fps, words, first)) as pool:
             for k, buf in enumerate(pool.imap(_work, [(i, str(p)) for i, p in enumerate(frames)], chunksize=4)):
                 proc.stdin.write(buf)
                 if k % 120 == 0:

@@ -254,6 +254,59 @@ def compose_cinematic(duration: float, seed: int | None = None, hits: list[float
     return np.stack([L, R], axis=1)[: int(duration * SR)]
 
 
+def compose_brand(duration: float, seed: int | None = None) -> np.ndarray:
+    """Quiet, warm bed for the filmed reels: felt piano, soft pad and a slow pulse, in a large room. No drops, no gimmicks."""
+    rng = random.Random(seed)
+    beat = 60 / rng.choice([72, 76, 80])
+    key = rng.choice([48, 50, 51, 53])
+    prog = rng.choice([[(0, 4, 7, 11), (-3, 0, 4, 7), (5, 9, 12, 16), (-5, -1, 2, 7)],
+                       [(-3, 0, 4, 7), (5, 9, 12, 16), (0, 4, 7, 14), (-5, 2, 7, 11)],
+                       [(5, 9, 12, 16), (0, 4, 7, 11), (-3, 0, 4, 9), (-5, -1, 2, 7)]])
+    pattern = rng.choice([[0, 2, 1, 3, 2, 1], [0, 1, 2, 3, 1, 2], [0, 3, 1, 2, 3, 1]])
+    n = int(duration * SR) + 3 * SR
+    dry = np.zeros((n, 2))
+
+    def add(sig, start, gain, pan=0.0):
+        i = int(start * SR)
+        if 0 <= i < n:
+            sig = sig[: n - i] * gain
+            dry[i:i + len(sig), 0] += sig * (1 - pan)
+            dry[i:i + len(sig), 1] += sig * (1 + pan)
+
+    def piano(m, dur, vel):
+        t = _t(dur)
+        f = _midi_hz(m)
+        s = sum(np.sin(2 * np.pi * f * h * (1 + 0.0002 * h * h) * t) * a * np.exp(-t * (1.1 + 0.9 * h))
+                for h, a in ((1, 1.0), (2, 0.34 * vel), (3, 0.13 * vel), (4, 0.05 * vel)))
+        return s * np.minimum(1, t / 0.012) * np.minimum(1, (dur - t) / 0.2)
+
+    bar = beat * 3
+    for b in range(int(duration / bar) + 1):
+        ch, st = prog[b % 4], b * bar
+        t = _t(bar + 1.2)
+        env = np.minimum(1, t / 1.0) * np.minimum(1, (bar + 1.2 - t) / 1.1)
+        for j, m in enumerate(ch):
+            f = _midi_hz(key + m)
+            add((np.sin(2 * np.pi * f * t) + 0.5 * np.sin(2 * np.pi * f * 1.003 * t)) * env, st, 0.045, -0.4 + 0.27 * j)
+        add(np.sin(2 * np.pi * _midi_hz(key + ch[0] - 12) * t) * env, st, 0.16)
+        for e, k in enumerate(pattern):
+            v = rng.uniform(0.7, 1.0)
+            add(piano(key + 12 + ch[k], 2.4, v), st + e * beat / 2 + rng.uniform(0, 0.012), 0.17 * v, -0.25 + 0.17 * k)
+        if b >= 2:   # a soft heartbeat once the story is moving
+            tk = _t(0.4)
+            add(np.sin(2 * np.pi * np.cumsum(52 + 40 * np.exp(-tk * 30)) / SR) * np.exp(-tk * 9), st, 0.26)
+    # room
+    r = np.random.default_rng(seed)
+    tr = _t(2.4)
+    size = 1 << int(np.ceil(np.log2(n + len(tr))))
+    wet = np.zeros_like(dry)
+    for c in (0, 1):
+        ir = _one_pole_lowpass(r.normal(0, 1, len(tr)) * np.exp(-tr * 2.6), 2600)
+        ir /= np.sqrt((ir ** 2).sum())
+        wet[:, c] = np.fft.irfft(np.fft.rfft(dry[:, c], size) * np.fft.rfft(ir, size), size)[:n]
+    return (dry + 0.42 * wet)[: int(duration * SR)]
+
+
 def load_music_file(duration: float) -> np.ndarray | None:
     folder = ASSETS / "music"
     files = [p for p in folder.glob("*") if p.suffix.lower() in {".mp3", ".wav", ".m4a", ".ogg", ".flac"}]
@@ -287,6 +340,8 @@ def build_soundtrack(duration: float, cues: list[tuple[float, str]], cfg: dict, 
         if style == "cinematic":
             hits = sorted({round(t, 2) for t, name in cues if name == "impact" or name == "whoosh"})
             music = compose_cinematic(duration, seed, hits)
+        elif style == "brand":
+            music = compose_brand(duration, seed)
         else:
             music = compose_music(duration, seed)
     music = music[:n]

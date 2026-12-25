@@ -33,7 +33,11 @@ def available() -> bool:
 
 SCRIPT = """
 Write ONE live-action Instagram Reel about: "{pillar}". It is edited from REAL filmed stock clips plus a voiceover.
-15-22 seconds. It must feel like something a person filmed: natural, close, honest, a bit cinematic. Never like an advert.
+18-24 seconds. The standard is a brand film by a large technology company (think of the calm films of Apple, Google, Stripe or Shopify):
+one clear idea, real people at work, few words, total confidence. No hype, no slang, no jokes, no exclamation marks, no "Stop scrolling".
+VOICE: short, precise, complete sentences that connect to each other and read as ONE thought from first to last line. Concrete nouns and
+verbs. Correct punctuation and sentence case. Every line must make sense to someone who has never heard of the product.
+Structure: a true observation about the viewer's customers -> why it happens -> what changes with an AI assistant on the website -> invitation.
 STORY SHAPE for this reel: {shape}
 Recent topics/businesses to avoid: {avoid}
 
@@ -41,27 +45,29 @@ SHOTS: 6 to 8, each one clip. Per shot:
  {{"query": 2-5 plain English words describing what the camera SEES (e.g. "barista making coffee closeup",
    "woman typing phone night bed", "tired man laptop office"),
   "alt": a second, simpler query for the same moment,
-  "line": what the narrator says (max 9 words, simple spoken English, 1-2 key words in *asterisks*),
+  "line": what the narrator says (5-11 words, simple spoken English),
   "mood": bad|good|neutral, "ui": one on-screen moment or {{"type":"none"}}}}
 - Only things that are really easy to find filmed: people, hands, phones, laptops, shops, cafes, kitchens, streets, faces.
   Never ask for logos, brand names, text on screens, celebrities, drawings, 3D or robots.
 - Stock clips show different people, so do NOT follow one named hero. Speak to the viewer ("you") or about "a customer".
 - Queries describe an ACTION in a real workplace or home ("barista handing coffee to customer", "hairdresser cutting hair salon",
   "florist wrapping flowers shop"), not a feeling or a portrait ("happy man", "successful businesswoman").
+- ONE WORLD: choose one kind of business and set EVERY shot in it (e.g. all in a bakery, all in a gym, all in a hair salon), as if one crew
+  filmed there for one day. Name the place in every query. At most 1 shot may be a phone or laptop close-up.
 - Vary the framing: close-up of hands, a face, a wide place, over the shoulder. Two shots in a row must not look alike.
 - The clips are illustrations. Never present the people in them as our clients, and no testimonials or fake results.
-- ui (at most 3 shots have one): {{"type":"notifications","items":["max 6 words",...]}} |
+- ui (exactly 2 shots have one, one of them "chat"; its text is written with the same care: full, polite, specific): {{"type":"notifications","items":["max 6 words",...]}} |
   {{"type":"chat","messages":[{{"from":"customer"|"ai","text":"max 9 words"}},...],"badge":"max 5 words"}} |
   {{"type":"checklist","title":"max 4 words","items":["max 5 words",...]}} | {{"type":"timer","label":"max 3 words","from":"4 hours","to":"30 sec"}}
   (checklist = GOOD things that get done, each one is ticked green; never list problems or missing things in it)
   (timer = a wait getting SHORTER, slow way first; never use it to count up)
-- The FIRST line is the hook (max 8 words) and its clip shows the problem already happening, with movement or a strong face.
+- The FIRST line is the headline, shown large (4-8 words): a calm, surprising truth, not a gimmick. Its clip has clear movement or a strong face.
 - The LAST shot is a calm, happy moment in the same kind of business (owner closing up, serving a customer, drinking coffee) with the call to action: {cta_rule}.
 
 Never promise results or how fast they come (no "overnight", "double your sales", "more clients guaranteed"): describe what the tool does.
 hooks: 3 alternative FIRST lines {{"text": max 8 words, "type": question|bold_claim|number|pain|curiosity|myth, "spoken": the same line said naturally}};
 "best_hook": 0-2. business: one word for the kind of business shown (e.g. salon, cafe, bakery; never "service"). cta: max 7 words.
-Caption: 2-3 very short lines: the hook, the one lesson, a question that invites comments. Max 2 emojis. hashtags: exactly {hashtags_count}.
+Caption: 2-3 short lines in the same calm voice: the idea, the one lesson, a real question. No emojis. hashtags: exactly {hashtags_count}.
 Return ONLY JSON: {{"topic","business","shots","hooks","best_hook","cta","caption","hashtags"}}
 """
 
@@ -105,6 +111,7 @@ def normalize(o: dict) -> dict:
         raise ValueError(f"only {len(shots)} usable shots, need 6-8")
     shots[-1]["ui"], shots[-1]["mood"] = {"type": "endcard"}, "good"
     o["shots"], o["cast"] = shots, []
+    o["_voice_rate"] = "+0%"   # calm, unhurried read
     o["business"] = _short(o.get("business") or "business", 20).lower()
     o["business_name"] = o["business"].title()
     return o
@@ -309,6 +316,19 @@ def _sheet(cands: list) -> bytes | None:
     return b.getvalue()
 
 
+def _author(v: dict) -> str:
+    return str((v.get("user") or {}).get("name") or "?")[:20]
+
+
+def _one_shoot(cands: list) -> list:
+    """Puts clips by the author who covers most shots first (if they fit about as well), so the film looks like one shoot."""
+    count = {}
+    for c in cands:
+        for a in {_author(v) for v in c}:
+            count[a] = count.get(a, 0) + 1
+    return [sorted(c, key=lambda v: -(v.get("fit", 0) + min(1.5, 0.5 * (count[_author(v)] - 1)))) for c in cands]
+
+
 def _choose(post: dict, cands: list, cfg: dict) -> list:
     """Vision model picks one clip per shot; falls back to the most relevant search result."""
     picks = [0] * len(cands)
@@ -317,12 +337,13 @@ def _choose(post: dict, cands: list, cfg: dict) -> list:
         sheets = [_sheet(c) for c in cands]
         if any(s is None for s in sheets):
             return picks
-        lines = "\n".join(f'Image {i + 1}: shot {i}, voice says "{s["line"]}", should show: {s["query"]} ({len(cands[i])} options)'
+        lines = "\n".join(f'Image {i + 1}: shot {i}, voice says "{s["line"]}", should show: {s["query"]} ({len(cands[i])} options; authors: {", ".join(_author(v) for v in cands[i])})'
                           for i, s in enumerate(post["shots"]))
         ans = generate(
             "You are the editor of a short live-action film. Each image shows the numbered candidate clips for one shot.\n" + lines +
             "\nPick ONE option per shot. Prefer: clearly matches the line; looks naturally filmed, not posed or advert-like; real "
-            "people in believable places; similar light and colours across the film; neighbouring shots framed differently. "
+            "people in believable places; neighbouring shots framed differently. MOST IMPORTANT: the film must look like one shoot: same kind of place, "
+            "same light and colours. Clips by the same author are usually from the same shoot, so prefer one author across several shots. "
             "Strongly avoid: plain coloured studio backdrops, people posing or with crossed arms, staring or smiling at the camera, fashion shots, "
             "beaches or holidays unless the line is about them, 3D or animation, green screens, server rooms and cables, animals, very dark clips, visible logos or watermarks. "
             "Best: someone caught in the middle of doing something in a real shop, cafe, kitchen, office, home or street.\n"
@@ -345,6 +366,7 @@ def find_clips(post: dict, tl: dict, cfg: dict, work: Path, recent: set) -> list
         if not c:
             raise FootageError(f"no usable clip for '{s['query']}'")
         cands.append(([v for v in c if not _studio(_thumb(v))] or c)[:8])
+    cands = _one_shoot(cands)
     picks, taken, paths, credits = _choose(post, cands, cfg), set(), [], []
     for i, c in enumerate(cands):
         order = [c[picks[i]]] + [v for k, v in enumerate(c) if k != picks[i]]
@@ -366,7 +388,28 @@ def find_clips(post: dict, tl: dict, cfg: dict, work: Path, recent: set) -> list
 
 
 # ====================================================================== cutting
-GRADE = "eq=contrast=1.03:saturation=0.96"   # just enough to make clips from different cameras sit together
+# the same film look on every clip: soft contrast, slightly cool shadows, warm highlights, fine grain
+LOOKUP = ("curves=master='0/0.018 0.25/0.225 0.5/0.505 0.78/0.80 1/0.975':red='0/0 0.25/0.24 0.75/0.765 1/1':blue='0/0.022 0.3/0.305 0.75/0.735 1/0.965',"
+          "vignette=PI/8,noise=alls=5:allf=t")
+
+
+def _grade(a: np.ndarray) -> str:
+    """Brings clips from different cameras to the same exposure, white balance and colour strength before the look."""
+    p = a.reshape(-1, 3) / 255.0
+    lum = p @ np.array((0.2126, 0.7152, 0.0722), np.float32)
+    mean = float(np.clip(lum.mean(), 0.04, 0.96))
+    gamma = float(np.clip((np.log(mean) / np.log(0.46)) ** 0.55, 0.80, 1.45))
+    mid = p[(lum > 0.12) & (lum < 0.92)]
+    avg = mid.mean(axis=0) if len(mid) > 500 else np.ones(3) * 0.5
+    wb = np.clip((avg.mean() / np.maximum(avg, 1e-3)) ** 0.4, 0.90, 1.12)
+    sat_now = float((p.max(axis=1) - p.min(axis=1)).mean())
+    sat = float(np.clip((0.20 / max(sat_now, 0.02)) ** 0.45, 0.72, 1.18))
+    return (f"colorchannelmixer=rr={wb[0]:.3f}:gg={wb[1]:.3f}:bb={wb[2]:.3f},eq=gamma={gamma:.3f}:saturation={sat:.3f},{LOOKUP}")
+
+
+def _source_fps(p: Path) -> float:
+    m = re.search(r"([\d.]+) fps", subprocess.run([FFMPEG, "-i", str(p)], capture_output=True, text=True).stderr)
+    return float(m[1]) if m else 30.0
 
 
 def _duration(p: Path) -> float:
@@ -375,8 +418,8 @@ def _duration(p: Path) -> float:
     return int(m[1]) * 3600 + int(m[2]) * 60 + float(m[3]) if m else 0.0
 
 
-def _framing(clip: Path, ss: float, span: float) -> tuple[str, float]:
-    """(crop filter that removes black bars, horizontal position 0..1 of the vertical window around the people)."""
+def _framing(clip: Path, ss: float, span: float) -> tuple[str, float, str]:
+    """(crop filter that removes black bars, horizontal position 0..1 of the vertical window around the people, colour grade)."""
     from PIL import Image
     raw = []
     for k in (0.1, 0.5, 0.9):
@@ -385,7 +428,7 @@ def _framing(clip: Path, ss: float, span: float) -> tuple[str, float]:
         if out:
             raw.append(np.asarray(Image.open(io.BytesIO(out)).convert("RGB"), np.float32))
     if not raw:
-        return "", 0.5
+        return "", 0.5, LOOKUP
     a = np.stack(raw)
     h, w = a.shape[1:3]
     lum = a.max(axis=3)
@@ -405,8 +448,9 @@ def _framing(clip: Path, ss: float, span: float) -> tuple[str, float]:
         a = a[:, y0:y1, x0:x1]
     h, w = a.shape[1:3]
     win = round(h * W / H)
+    grade = _grade(a[:, ::4, ::4])
     if win >= w - 2:
-        return crop, 0.5
+        return crop, 0.5, grade
     small = np.stack([np.asarray(Image.fromarray(f.astype(np.uint8)).resize((160, 90)), np.float32) for f in a])
     R, G, B = small[..., 0], small[..., 1], small[..., 2]
     skin = (R > 60) & (R > G * 1.08) & (G > B * 1.02) & (R - B > 18) & (R - B < 130)
@@ -419,37 +463,38 @@ def _framing(clip: Path, ss: float, span: float) -> tuple[str, float]:
     score = np.convolve(col, np.hanning(n + 2)[1:-1], mode="valid")
     pos = np.arange(len(score)) / max(1, len(score) - 1)
     score = score * (1 - 0.12 * np.abs(pos - 0.5) * 2)   # when in doubt stay near the middle
-    return crop, float(pos[int(np.argmax(score))])
+    return crop, float(pos[int(np.argmax(score))]), grade
 
 
 def cut_frames(clips: list[Path], tl: dict, fps: int, out: Path) -> list[Path]:
-    """Cuts every clip to its shot. Shots over 3.4 s get a punch-in half way, so the picture keeps changing."""
+    """Cuts every clip to its shot, graded alike. 50/60 fps clips play frame by frame at 30: natural, smooth slow motion."""
+    from concurrent.futures import ThreadPoolExecutor
     out.mkdir(parents=True, exist_ok=True)
-    total, frames = round(tl["total"] * fps), []
-    starts = [round(s["start"] * fps) for s in tl["shots"]] + [total]
-    for i, clip in enumerate(clips):
-        n = starts[i + 1] - starts[i]
-        ss = max(0.0, min((_duration(clip) - n / fps) * 0.35, 4.0))
-        crop, px = _framing(clip, ss, n / fps)
-        parts = [(n, 1.0)] if n / fps <= 3.4 else [(n // 2, 1.0), (n - n // 2, 1.16)]
-        got, last = 0, None
-        for k, (m, zoom) in enumerate(parts):
-            zw, zh = int(W * zoom) // 2 * 2, int(H * zoom) // 2 * 2
-            subprocess.run([FFMPEG, "-y", "-v", "error", "-ss", f"{ss + got / fps:.3f}", "-i", str(clip), "-an", "-vf",
-                            f"fps={fps},{crop}scale={zw}:{zh}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H}:(iw-{W})*{px:.3f}:(ih-{H})*0.4,{GRADE}",
-                            "-frames:v", str(m), "-q:v", "2", str(out / f"s{i:02d}_{k}_%04d.jpg")], check=True)
-            files = sorted(out.glob(f"s{i:02d}_{k}_*.jpg"))[:m]
-            last = files[-1] if files else last
-            if last is None:
-                raise FootageError(f"clip {i} could not be decoded")
-            frames += files + [last] * (m - len(files))
-            got += m
-    return frames
+    starts = [round(s["start"] * fps) for s in tl["shots"]] + [round(tl["total"] * fps)]
+
+    def cut(i):
+        clip, n = clips[i], starts[i + 1] - starts[i]
+        src = _source_fps(clip)
+        slow = min(2.0, src / fps) if src >= 48 else 1.0
+        span = n / fps / slow
+        ss = max(0.0, min((_duration(clip) - span) * 0.35, 4.0))
+        crop, px, grade = _framing(clip, ss, span)
+        subprocess.run([FFMPEG, "-y", "-v", "error", "-ss", f"{ss:.3f}", "-i", str(clip), "-an", "-vf",
+                        f"setpts={slow:.4f}*(PTS-STARTPTS),fps={fps},{crop}scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,"
+                        f"crop={W}:{H}:(iw-{W})*{px:.3f}:(ih-{H})*0.4,{grade}",
+                        "-frames:v", str(n), "-q:v", "2", str(out / f"s{i:02d}_%04d.jpg")], check=True)
+        files = sorted(out.glob(f"s{i:02d}_*.jpg"))[:n]
+        if not files:
+            raise FootageError(f"clip {i} could not be decoded")
+        return files + [files[-1]] * (n - len(files))
+    with ThreadPoolExecutor(2) as ex:
+        return [f for part in ex.map(cut, range(len(clips))) for f in part]
 
 
 def render_footage_reel(post: dict, cfg: dict, out: Path, work: Path, seed: int, vo: dict | None = None,
                         history: list | None = None, clips: list[Path] | None = None) -> Path:
     from .light import pick_light_palette
+    from .film_overlay import FilmOverlay
     from .story import build_timeline, encode_story
     # smooth cadence: most stock is 24/25/30 fps, 30 keeps movement natural on phones
     fps = 30
@@ -461,4 +506,8 @@ def render_footage_reel(post: dict, cfg: dict, out: Path, work: Path, seed: int,
                      "story_type": post.get("story_type"), "clips": post.get("_clips", [])}
     print(f"[footage] {post.get('story_type')} | {len(clips)} filmed clips, {tl['total']:.1f}s")
     frames = cut_frames(clips, tl, fps, work / "cut")
-    return encode_story(post, cfg, tl, pal, fps, frames, out, work, seed, vo)
+    cues = []   # only what the screen really does: a soft tone when a card answers
+    for s in tl["shots"]:
+        if s["ui"]["type"] in ("chat", "notifications"):
+            cues.append((s["start"] + 0.35, "tick"))
+    return encode_story(post, cfg, tl, pal, fps, frames, out, work, seed, vo, overlay=FilmOverlay, cues=cues, music="brand", crf=18, maxrate=16)
