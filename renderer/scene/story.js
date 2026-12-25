@@ -86,6 +86,8 @@ function normalTex(kind, rep = 4) {
     if (kind === "tiles") v = (x % 64 < 3 || y % 64 < 3) ? -1 : 0.15 * Math.sin(x * 0.7) * Math.sin(y * 0.5);
     else if (kind === "wood") v = Math.sin(y * 0.35 + Math.sin(x * 0.03) * 3) * 0.5 + ((y % 32) < 1 ? -1 : 0);
     else if (kind === "fabric") v = (Math.sin(x * 1.6) + Math.sin(y * 1.6)) * 0.35;
+    else if (kind === "hair") v = Math.sin(x * 1.9 + Math.sin(y * 0.05) * 4) * 0.6 + (rnd() - 0.5) * 0.6;
+    else if (kind === "denim") v = Math.sin((x + y) * 1.2) * 0.4 + Math.sin(x * 2.4) * 0.15;
     else if (kind === "brick") v = ((y % 32) < 2 || ((x + (Math.floor(y / 32) % 2) * 32) % 64) < 2) ? -1 : 0.1;
     else v = 0;
     h[y * N + x] = v + (rnd() - 0.5) * (kind === "plaster" || kind === "sand" ? 0.9 : 0.12);
@@ -207,12 +209,250 @@ function updateFX(t, night, rain) {
     FX.dust.material.uniforms.col.value.set(night ? 0xbcd2ff : 0xfff3dc); FX.dust.material.uniforms.amt.value = night ? 0.35 : 0.5; }
 }
 
+// ================================================================== REAL GROUND (photoreal PBR texture sets) + GRASS
+const REALG = () => MODE === "std" || MODE === "cgi" || MODE === "toon" || MODE === "toon2" || MODE === "ps2";
+const REAL_KINDS = ["asphalt", "pavers", "grass", "sand", "wood", "carpet", "concrete", "tiles", "slate", "marble", "checker", "snow", "rubber", "cobble", "gravel", "metal"];
+const TEX_M = { asphalt: 3.2, pavers: 2.4, grass: 1.6, sand: 3, wood: 2.6, carpet: 1.4, concrete: 4, tiles: 1.5, slate: 1.6, marble: 2.4, checker: 1.8, snow: 4, rubber: 2, cobble: 2.2, gravel: 1.4, metal: 1.4 };
+const GLOSSY = { tiles: 0.16, marble: 0.2, checker: 0.18, wood: 0.1, slate: 0.08, metal: 0.06 };
+const TEXSET = {};
+async function loadRealTextures() {
+  if (!REALG()) return;
+  const L = new THREE.TextureLoader(), ld = (u) => new Promise((ok) => L.load(u, ok, undefined, () => ok(null)));
+  await Promise.all(REAL_KINDS.map(async (k) => {
+    const [c, n, r] = await Promise.all([ld(`/scene/tex/${k}_c.jpg`), ld(`/scene/tex/${k}_n.jpg`), ld(`/scene/tex/${k}_r.jpg`)]);
+    if (!c) return;
+    c.colorSpace = THREE.SRGBColorSpace;
+    for (const t of [c, n, r]) if (t) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; }
+    TEXSET[k] = { c, n, r };
+  }));
+}
+function pbrMat(kind, w, d, o = {}) {
+  const T = TEXSET[kind]; if (!T) return null;
+  const rep = (t) => { const x = t.clone(); x.needsUpdate = true; x.repeat.set(w / TEX_M[kind], d / TEX_M[kind]); return x; };
+  const tint = o.tint ?? 0xffffff;
+  if (MODE === "std" || MODE === "cgi") return new THREE.MeshPhysicalMaterial({ color: tint, map: rep(T.c), normalMap: T.n ? rep(T.n) : null, normalScale: new THREE.Vector2(o.ns ?? 1, o.ns ?? 1),
+    roughnessMap: T.r ? rep(T.r) : null, roughness: 1, metalness: kind === "metal" ? 0.7 : 0, clearcoat: GLOSSY[kind] ? 0.35 : 0, clearcoatRoughness: 0.25, envMapIntensity: 1 });
+  return mat(tint, { map: rep(T.c), r: 0.9 });
+}
+function realFloor(mesh, kind, w, d, o = {}) {
+  if (!REALG() || !mesh) return false;
+  const m = pbrMat(kind, w, d, o); if (!m) return false;
+  mesh.material = m; mesh.receiveShadow = true; return true;
+}
+
+// GPU grass: instanced blades that sway in the wind (bending done in the vertex shader)
+const GRASS_MATS = [];
+function grassField(parent, cx, cz, w, d, y = 0.0, density = 700) {
+  if (!REALG() || MODE === "ps2") return;
+  const n = Math.min(26000, Math.round(w * d * density));
+  const bg = new THREE.BufferGeometry();
+  const P = [], U = [];
+  const seg = 3, bw = 0.018, bh = 1;
+  for (let i = 0; i <= seg; i++) { const v = i / seg, ww = bw * (1 - v * 0.92); P.push(-ww, v * bh, 0, ww, v * bh, 0); U.push(0, v, 1, v); }
+  const I = []; for (let i = 0; i < seg; i++) { const a = i * 2; I.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+  bg.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); bg.setAttribute("uv", new THREE.Float32BufferAttribute(U, 2)); bg.setIndex(I); bg.computeVertexNormals();
+  const m = mat(0xffffff, { r: 0.8 }); m.side = THREE.DoubleSide;
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.gT = { value: 0 }; m.userData.sh = sh;
+    sh.vertexShader = "uniform float gT;\n" + sh.vertexShader.replace("#include <begin_vertex>", `#include <begin_vertex>
+      #ifdef USE_INSTANCING
+      float ph = instanceMatrix[3].x * 1.7 + instanceMatrix[3].z * 2.3;
+      #else
+      float ph = 0.0;
+      #endif
+      float bend = uv.y * uv.y;
+      transformed.x += (sin(gT * 1.6 + ph) * 0.6 + sin(gT * 3.1 + ph * 1.3) * 0.25) * 0.09 * bend;
+      transformed.z += cos(gT * 1.2 + ph) * 0.05 * bend;`);
+  };
+  const im = new THREE.InstancedMesh(bg, m, n); im.castShadow = false; im.receiveShadow = true;
+  const M4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), c = new THREE.Color();
+  for (let i = 0; i < n; i++) {
+    const h = 0.07 + R() * 0.09;
+    e.set((R() - 0.5) * 0.5, R() * Math.PI, (R() - 0.5) * 0.5); q.setFromEuler(e);
+    M4.compose(new THREE.Vector3(cx + (R() - 0.5) * w, y, cz + (R() - 0.5) * d), q, new THREE.Vector3(1, h, 1)); im.setMatrixAt(i, M4);
+    c.setHSL(0.24 + R() * 0.07, 0.45 + R() * 0.25, 0.22 + R() * 0.16); im.setColorAt(i, c);
+  }
+  parent.add(im); GRASS_MATS.push(m);
+}
+function updateGrass(t) { for (const m of GRASS_MATS) if (m.userData.sh) m.userData.sh.uniforms.gT.value = t; }
+
+// ================================================================== REALISTIC HUMANS
+const REAL_HUMANS = () => MODE !== "lego";
+const EYES = [0x5a3a22, 0x3a2614, 0x4f7396, 0x5d7a4a, 0x2a1a10, 0x6b4a2a];
+function limbGeo(r1, r2, len, seg = 14) {
+  const pts = [];
+  for (let i = 0; i <= 5; i++) { const a = (i / 5) * Math.PI / 2; pts.push(new THREE.Vector2(Math.sin(a) * r1 + 1e-4, Math.cos(a) * r1)); }
+  for (let i = 1; i < 6; i++) { const v = i / 6, r = r1 + (r2 - r1) * v + Math.sin(v * Math.PI) * (r1 * 0.08); pts.push(new THREE.Vector2(r, -v * len)); }
+  for (let i = 0; i <= 5; i++) { const a = (i / 5) * Math.PI / 2; pts.push(new THREE.Vector2(Math.cos(a) * r2 + 1e-4, -len - Math.sin(a) * r2)); }
+  const g = new THREE.LatheGeometry(pts.map((p) => new THREE.Vector2(Math.max(1e-4, p.x), p.y)), seg); return g;
+}
+function lathe(profile, seg = 28, zs = 1) { const g = new THREE.LatheGeometry(profile.map(([r, y]) => new THREE.Vector2(Math.max(1e-4, r), y)), seg); g.scale(1, 1, zs); g.computeVertexNormals(); return g; }
+const HW = 0.074, HH = 0.113, HD = 0.094;
+function headDeform(x, y, z, s = 1) {
+  let sx = 1, sz = 1;
+  if (y < 0) { const k = Math.pow(-y, 1.4); sx = 1 - 0.32 * k; sz = 1 - 0.12 * k * (z < 0 ? 1.6 : 0.3); }
+  if (z < 0) sz *= 1.06;
+  if (z > 0.6) sz *= 1 - (z - 0.6) * 0.12;
+  return [x * HW * sx * s, y * HH * s, z * HD * sz * s];
+}
+function headGeo(s = 1, thetaStart = 0, thetaLen = Math.PI, tilt = 0, phiStart = 0, phiLen = Math.PI * 2, ws = 44, hs = 32) {
+  const g = new THREE.SphereGeometry(1, ws, hs, phiStart, phiLen, thetaStart, thetaLen); if (tilt) g.rotateX(tilt);
+  const p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) { const [x, y, z] = headDeform(p.getX(i), p.getY(i), p.getZ(i), s); p.setXYZ(i, x, y, z); }
+  g.computeVertexNormals(); return g;
+}
+function skinMat(c) {
+  const m = mat(c, { r: 0.5 });
+  if (m.isMeshPhysicalMaterial) { m.sheen = 0.7; m.sheenColor = new THREE.Color(0xffa58a); m.sheenRoughness = 0.45; m.clearcoat = 0.06; m.clearcoatRoughness = 0.5; }
+  return m;
+}
+function clothMat(c, kind = "fabric") {
+  const m = addNormal(mat(c, { r: 0.88 }), kind, 10, 0.45);
+  if (m.isMeshPhysicalMaterial) { m.sheen = 0.5; m.sheenColor = new THREE.Color(c).lerp(new THREE.Color(0xffffff), 0.4); m.sheenRoughness = 0.7; m.clearcoat = 0; }
+  return m;
+}
+function hairMat(c) {
+  const m = addNormal(mat(c, { r: 0.5 }), "hair", 6, 0.8);
+  if (m.isMeshPhysicalMaterial) { m.sheen = 0.6; m.sheenColor = new THREE.Color(c).lerp(new THREE.Color(0xffe6c8), 0.5); m.sheenRoughness = 0.35; m.clearcoat = 0.15; m.clearcoatRoughness = 0.4; }
+  return m;
+}
+function makeHuman(o) {
+  const H = hash(String(o.skin) + o.shirt + o.hair + (o.style || "")), root = new THREE.Group(), body = new THREE.Group(); root.add(body); scene.add(root);
+  if (!_blob) _blob = canvasTex(128, 128, (x) => { const g = x.createRadialGradient(64, 64, 4, 64, 64, 62); g.addColorStop(0, "rgba(20,16,12,.6)"); g.addColorStop(1, "rgba(20,16,12,0)"); x.fillStyle = g; x.fillRect(0, 0, 128, 128); });
+  const blob = new THREE.Mesh(new THREE.PlaneGeometry(0.78, 0.6), new THREE.MeshBasicMaterial({ map: _blob, transparent: true, depthWrite: false }));
+  blob.rotation.x = -Math.PI / 2; blob.visible = false; scene.add(blob);
+  const skin = skinMat(o.skin), headM = skinMat(o.skin), shirt = clothMat(o.shirt), pants = clothMat(o.pants ?? 0x2f3644, "denim");
+  const shoe = mat(H % 3 === 0 ? 0xf2f0ea : 0x1d1d22, { r: 0.42, cc: 0.4 }), sole = mat(0xe9e6df, { r: 0.7 }), hairM = hairMat(o.hair);
+  const shortSleeve = (H >> 2) % 3 === 0;
+  const hipH = 0.86;
+  // pelvis + torso
+  add(body, lathe([[0, 0.78], [0.1, 0.79], [0.152, 0.84], [0.158, 0.92], [0.15, 0.975], [0, 0.985]], 28, 0.68), pants, 0, 0, 0);
+  add(body, lathe([[0, 0.9], [0.15, 0.905], [0.144, 0.98], [0.134, 1.04], [0.146, 1.14], [0.158, 1.24], [0.16, 1.3], [0.145, 1.36], [0.1, 1.4], [0.048, 1.42], [0, 1.425]], 32, 0.6), shirt, 0, 0, 0);
+  add(body, new THREE.TorusGeometry(0.152, 0.008, 6, 32), mat(0x2a2522, { r: 0.4, m: 0.2 }), 0, 0.93, 0).scale.set(1, 1, 0.68);
+  for (const s of [-1, 1]) { const sh = add(body, sph(0.047, 18, 14), shirt, s * 0.152, 1.345, 0); sh.scale.set(1.05, 0.8, 0.85); }
+  add(body, cyl(0.046, 0.05, 0.1, 18), skin, 0, 1.445, 0.0);
+  const collar = add(body, new THREE.TorusGeometry(0.052, 0.012, 8, 24), clothMat(new THREE.Color(o.shirt).multiplyScalar(0.85).getHex()), 0, 1.415, 0.004); collar.rotation.x = Math.PI / 2 - 0.25;
+  // legs with knees
+  const legs = [], knees = [];
+  for (const s of [-1, 1]) {
+    const p = group(body, s * 0.088, hipH, 0);
+    add(p, limbGeo(0.072, 0.05, 0.39), pants, 0, 0, 0);
+    const k = group(p, 0, -0.39, 0);
+    add(k, limbGeo(0.054, 0.038, 0.37), pants, 0, 0, 0);
+    const foot = group(k, 0, -0.4, 0.0);
+    const sh = add(foot, sph(1, 20, 14), shoe, 0, 0.012, 0.045); sh.scale.set(0.048, 0.04, 0.12);
+    add(foot, box(0.095, 0.018, 0.25, 0.008), sole, 0, -0.022, 0.045);
+    legs.push(p); knees.push(k);
+  }
+  // arms with elbows + hands
+  const arms = [], elbows = [];
+  for (const s of [-1, 1]) {
+    const p = group(body, s * 0.175, 1.335, 0);
+    if (shortSleeve) { add(p, limbGeo(0.037, 0.031, 0.3), skin, 0, 0, 0); add(p, limbGeo(0.044, 0.04, 0.13), shirt, 0, 0, 0); }
+    else add(p, limbGeo(0.04, 0.033, 0.3), shirt, 0, 0, 0);
+    const e = group(p, 0, -0.3, 0);
+    add(e, limbGeo(shortSleeve ? 0.03 : 0.034, shortSleeve ? 0.024 : 0.029, 0.25), shortSleeve ? skin : shirt, 0, 0, 0);
+    if (!shortSleeve) add(e, cyl(0.025, 0.025, 0.03, 12), skin, 0, -0.25, 0);
+    const hand = group(e, 0, -0.29, 0.005);
+    const palm = add(hand, sph(1, 14, 10), skin, 0, 0, 0); palm.scale.set(0.026, 0.05, 0.013);
+    const th = add(hand, limbGeo(0.009, 0.007, 0.035, 8), skin, -s * 0.02, 0.015, 0.01); th.rotation.z = s * 0.6; th.rotation.x = -0.3;
+    arms.push(p); elbows.push(e);
+  }
+  // head (pivot at the neck)
+  const head = group(body, 0, 1.47, 0);
+  const face = group(head, 0, 0.088, 0.012); face.scale.setScalar(1.13);
+  add(face, headGeo(1), headM, 0, 0, 0);
+  for (const s of [-1, 1]) { const ear = add(face, sph(1, 14, 10), headM, s * 0.072, -0.002, -0.008); ear.scale.set(0.011, 0.027, 0.019); ear.rotation.y = s * 0.35; }
+  // nose
+  const br = add(face, box(0.013, 0.036, 0.016, 0.006), headM, 0, -0.005, 0.09); br.rotation.x = -0.25;
+  add(face, sph(0.0115, 14, 10), headM, 0, -0.024, 0.1).scale.set(1, 0.9, 1);
+  for (const s of [-1, 1]) add(face, sph(0.0085, 10, 8), headM, s * 0.0105, -0.028, 0.093);
+  // eyes: sclera, iris, pupil, catch-light, lids
+  const sclera = mat(0xf4f1ec, { r: 0.2, cc: 1 }), iris = mat(EYES[(H >> 4) % EYES.length], { r: 0.3 }), pupil = mat(0x060606, { r: 0.2 });
+  for (const s of [-1, 1]) {
+    const ex = s * 0.031, ey = 0.008;
+    add(face, sph(0.0115, 16, 12), sclera, ex, ey, 0.073, false);
+    add(face, new THREE.CircleGeometry(0.0068, 20), iris, ex, ey - 0.0005, 0.0848, false);
+    add(face, new THREE.CircleGeometry(0.003, 16), pupil, ex, ey - 0.0005, 0.085, false);
+    const lash = add(face, new THREE.TorusGeometry(0.0118, 0.0014, 4, 14, Math.PI), mat(0x1a120e, { r: 0.6 }), ex, ey + 0.001, 0.0752, false); lash.rotation.x = -0.35;
+    add(face, new THREE.CircleGeometry(0.0011, 8), mat(0xffffff, { e: 0xffffff, ei: 1 }), ex + 0.002, ey + 0.002, 0.0852, false);
+    const lid = add(face, new THREE.SphereGeometry(0.0124, 16, 8, 0, Math.PI * 2, 0, Math.PI * 0.4), headM, ex, ey, 0.073, false); lid.rotation.x = 0.2;
+    const lo = add(face, new THREE.SphereGeometry(0.0122, 16, 6, 0, Math.PI * 2, Math.PI * 0.72, Math.PI * 0.2), headM, ex, ey, 0.073, false); lo.rotation.x = -0.2;
+  }
+  const brows = [-1, 1].map((s) => { const b = add(face, box(0.032, 0.0075, 0.008, 0.003), mat(new THREE.Color(o.hair).multiplyScalar(0.7).getHex(), { r: 0.8 }), s * 0.032, 0.033, 0.086, false); b.rotation.z = -s * 0.1; return b; });
+  // mouth: lips + opening (the group is scaled for talking / smiling)
+  const mouth = group(face, 0, -0.053, 0.086);
+  const lipM = mat(new THREE.Color(o.skin).lerp(new THREE.Color(0xa8484c), 0.45).getHex(), { r: 0.4 });
+  add(mouth, sph(1, 16, 8), mat(0x2a1212, { r: 0.8 }), 0, 0, -0.002, false).scale.set(0.017, 0.0026, 0.004);
+  add(mouth, sph(1, 18, 10), lipM, 0, 0.0042, 0, false).scale.set(0.021, 0.0052, 0.0075);
+  add(mouth, sph(1, 18, 10), lipM, 0, -0.0048, 0, false).scale.set(0.019, 0.0064, 0.0085);
+  // hair styles
+  const st = o.style;
+  if (st === "bald") add(face, headGeo(1.03, 1.15, 0.6, 0, Math.PI + 0.25, Math.PI - 0.5), hairM, 0, 0, 0);
+  else {
+    add(face, headGeo(st === "curly" ? 1.12 : 1.06, 0, st === "long" ? 1.6 : 1.5, -0.62), hairM, 0, 0, 0);
+    if (st === "curly") for (let i = 0; i < 14; i++) { const a = (i / 14) * Math.PI * 2; add(face, sph(0.024, 10, 8), hairM, Math.cos(a) * 0.068, 0.07 + (i % 3) * 0.012, Math.sin(a) * 0.08 - 0.02); }
+    if (st === "bun") add(face, sph(0.04, 16, 12), hairM, 0, 0.075, -0.085);
+    if (st === "long") { const b = add(face, new THREE.CapsuleGeometry(0.07, 0.17, 6, 16), hairM, 0, -0.1, -0.05); b.scale.set(1.08, 1, 0.55);
+      for (const s of [-1, 1]) add(face, new THREE.CapsuleGeometry(0.02, 0.15, 4, 10), hairM, s * 0.064, -0.08, 0.012); }
+  }
+  if (o.beard) add(face, headGeo(1.035, 1.75, 0.95, 0, 0.15, Math.PI - 0.3), hairM, 0, 0, 0);
+  if (o.extra === "glasses") { const gm = mat(0x16161a, { r: 0.3, cc: 1 });
+    for (const s of [-1, 1]) { add(face, new THREE.TorusGeometry(0.0165, 0.0022, 6, 24), gm, s * 0.031, 0.008, 0.093, false); add(face, box(0.003, 0.003, 0.09), gm, s * 0.05, 0.012, 0.05, false); }
+    add(face, box(0.016, 0.003, 0.003), gm, 0, 0.012, 0.096, false); }
+  if (o.extra === "cap") { const cm = clothMat(0xc8372f); add(face, headGeo(1.1, 0, 1.15, -0.25), cm, 0, 0, 0); const v = add(face, box(0.12, 0.008, 0.08, 0.004), cm, 0, 0.055, 0.1); v.rotation.x = 0.18; }
+  if (o.extra === "tie") { add(body, box(0.034, 0.3, 0.01, 0.004), mat(0xa52a2a, { r: 0.5 }), 0, 1.24, 0.108); add(body, box(0.04, 0.03, 0.02, 0.006), mat(0xa52a2a), 0, 1.395, 0.06); }
+  if (o.extra === "apron") { add(body, box(0.3, 0.55, 0.012, 0.01), clothMat(0xf4f2ec), 0, 1.06, 0.112); for (const s of [-1, 1]) add(body, box(0.02, 0.2, 0.01), clothMat(0xf4f2ec), s * 0.1, 1.33, 0.09); }
+  // props
+  const phone = group(body, 0, 1.16, 0.3); phone.rotation.x = -0.9;
+  add(phone, box(0.075, 0.15, 0.009, 0.01), mat(0x1c1c20, { r: 0.2, m: 0.5, cc: 1 }), 0, 0, 0, false);
+  const pscreen = add(phone, new THREE.PlaneGeometry(0.066, 0.138), mat(0x0f2a20, { e: ACC.getHex(), ei: 1.0 }), 0, 0, 0.0055, false);
+  const handset = add(elbows[1], box(0.05, 0.18, 0.05, 0.02), mat(0x9c2f2a, { cc: 0.6 }), 0.0, -0.3, 0.04, false);
+  const carry = add(body, box(0.38, 0.28, 0.32, 0.02), mat(0xc89b63, { r: 0.85 }), 0, 1.02, 0.34);
+  const bubble = new THREE.Sprite(new THREE.SpriteMaterial({ depthWrite: false, depthTest: false })); bubble.renderOrder = 10; root.add(bubble);
+  const say = new THREE.Sprite(new THREE.SpriteMaterial({ depthWrite: false, depthTest: false })); say.renderOrder = 11; root.add(say);
+  const c = { root, body, legs, knees, arms, elbows, head, headM, skin: new THREE.Color(o.skin), brows, mouth, phone, pscreen, handset, carry, bubble, say, blob, ph: R() * 6,
+    real: true, hipH, top: 1.86, mouthY: -0.053, browY: 0.033, fs: 0.32 };
+  chars.push(c); return c;
+}
+// joint angles that make the realistic body read as natural for each pose (shoulder x/y/z, elbow x)
+function realPose(c, p, t, moving, seated, o) {
+  const A = c.arms, E = c.elbows, K = c.knees;
+  E.forEach((e) => e.rotation.set(-0.14, 0, 0)); K.forEach((k) => k.rotation.set(0.04, 0, 0));
+  A.forEach((a, i) => { a.rotation.y = 0; a.rotation.z = (i ? 1 : -1) * 0.07; });
+  if (moving) {
+    const run = p === "run", f = run ? 11 : 7.2, s = Math.sin(t * f + c.ph), a = run ? 0.75 : 0.42;
+    c.legs[0].rotation.x = s * a; c.legs[1].rotation.x = -s * a;
+    K[0].rotation.x = 0.08 + Math.max(0, Math.sin(t * f + c.ph + 1.2)) * (run ? 1.5 : 0.75);
+    K[1].rotation.x = 0.08 + Math.max(0, -Math.sin(t * f + c.ph + 1.2)) * (run ? 1.5 : 0.75);
+    A[0].rotation.x = -s * a * 0.8; A[1].rotation.x = s * a * 0.8; E.forEach((e) => (e.rotation.x = run ? -1.3 : -0.3));
+    c.body.position.y = Math.abs(Math.cos(t * f + c.ph)) * (run ? 0.05 : 0.022); c.body.rotation.x = run ? 0.16 : 0.03;
+  } else if (seated) {
+    c.root.position.y = o.seat - c.hipH + 0.09; c.legs.forEach((l, i) => { l.rotation.x = -1.42; l.rotation.z = (i ? 1 : -1) * 0.06; }); K.forEach((k) => (k.rotation.x = 1.42));
+  }
+  if (p === "celebrate") { K[0].rotation.x = -c.legs[0].rotation.x * 2; K[1].rotation.x = -c.legs[1].rotation.x * 2; }
+  const sideIn = (i, v) => (A[i].rotation.y = (i ? -1 : 1) * v);
+  if (p === "phone") { A.forEach((a, i) => { a.rotation.x = -0.4; a.rotation.z = (i ? -1 : 1) * 0.12; sideIn(i, 0.5); }); E.forEach((e) => (e.rotation.x = -1.5)); c.head.rotation.x = 0.38; }
+  if (p === "call") { A[1].rotation.set(-0.5, 0, 0.42); E[1].rotation.x = -2.5; c.head.rotation.z = -0.12; }
+  if (p === "type") { A.forEach((a, i) => { a.rotation.x = -0.5; a.rotation.z = (i ? -1 : 1) * 0.1; sideIn(i, 0.25); }); E.forEach((e, i) => (e.rotation.x = -1.05 + Math.sin(t * 22 + i * 1.7) * 0.06)); c.head.rotation.x = 0.22; }
+  if (p === "work") { A[1].rotation.x = -0.55 + Math.sin(t * (o.fast ? 16 : 8)) * 0.25; A[0].rotation.x = -0.4; E[1].rotation.x = -0.95; E[0].rotation.x = -0.9; sideIn(0, 0.3); sideIn(1, 0.3); }
+  if (p === "talk") { A[1].rotation.set(-0.3 + Math.sin(t * 5) * 0.15, -0.3, 0.22); E[1].rotation.x = -1.25 + Math.sin(t * 5) * 0.3; A[0].rotation.x = -0.12; E[0].rotation.x = -0.45 + Math.sin(t * 4 + 1) * 0.15; }
+  if (p === "wave") { A[1].rotation.set(0, 0, 2.2); E[1].rotation.set(0, 0, 0.35 + Math.sin(t * 10) * 0.45); }
+  if (p === "point") { A[1].rotation.set(-1.45, 0, 0.15); E[1].rotation.x = -0.05; }
+  if (p === "carry") { A.forEach((a, i) => { a.rotation.x = -0.75; a.rotation.z = (i ? -1 : 1) * 0.08; }); E.forEach((e) => (e.rotation.x = -0.75)); }
+  if (p === "celebrate") { A.forEach((a, i) => (a.rotation.z = (i ? 1 : -1) * (2.6 - Math.sin(t * 7) * 0.2))); E.forEach((e) => (e.rotation.x = -0.2)); }
+  if (p === "facepalm") { A[1].rotation.set(-0.95, -0.2, 0.35); E[1].rotation.x = -2.25; c.head.rotation.x = 0.3; }
+  if (p === "shrug") { const k = Math.abs(Math.sin(t * 2.5)); A.forEach((a, i) => { a.rotation.set(-0.15, 0, (i ? 1 : -1) * (0.35 + k * 0.15)); }); E.forEach((e, i) => e.rotation.set(-1.35, 0, (i ? 1 : -1) * 0.5)); c.head.rotation.z = 0.12; }
+  if (p === "panic") { A.forEach((a, i) => (a.rotation.z = (i ? 1 : -1) * (2.3 + Math.sin(t * 18 + i) * 0.3))); E.forEach((e) => (e.rotation.x = -0.7)); }
+}
+
 // ------------------------------------------------------------------ setup
 async function setup(job) {
   J = job; W = job.width; H = job.height; R = rng(job.seed || 1);
   MODE = LOOK_MODE[job.look] || "std"; GRAD3 = gradTex([90, 175, 255]); GRAD2 = gradTex([150, 255]);
   ACC = new THREE.Color(job.palette.accent); ACC_D = ACC.clone().lerp(new THREE.Color(0x0b1a14), 0.55);
   await document.fonts.load("800 64px Inter"); await document.fonts.load("600 32px Inter");
+  MODE = LOOK_MODE[job.look] || MODE; await loadRealTextures();
   const sc = job.render_scale || 0.6667;
   const RW = Math.round((W * sc) / 2) * 2, RH = Math.round((H * sc) / 2) * 2;
   const canvas = $("gl"); canvas.width = RW; canvas.height = RH;
@@ -276,14 +516,14 @@ function buildSky() {
 }
 
 function buildStreet() {
-  add(scene, new THREE.PlaneGeometry(260, 260), mat(0xe6e0d3), 0, 0, 0, false).rotation.x = -Math.PI / 2;
+  const base = add(scene, new THREE.PlaneGeometry(260, 260), mat(0xe6e0d3), 0, -0.03, 0, false); base.rotation.x = -Math.PI / 2; realFloor(base, "pavers", 260, 260);
   const tiles = canvasTex(256, 64, (x, w, h) => { x.fillStyle = "#ebe7de"; x.fillRect(0, 0, w, h); x.strokeStyle = "rgba(0,0,0,.07)"; x.lineWidth = 2;
     for (let i = 0; i <= w; i += 64) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, h); x.stroke(); } });
   tiles.wrapS = THREE.RepeatWrapping; tiles.repeat.set(60, 1);
-  add(scene, new THREE.BoxGeometry(120, WALK, 1.05), mat(0xffffff, { map: tiles }), 8, WALK / 2, 0.5, false);
+  const walk = add(scene, new THREE.BoxGeometry(120, WALK, 1.05), mat(0xffffff, { map: tiles }), 8, WALK / 2, 0.5, false); realFloor(walk, "pavers", 120, 1.05);
   add(scene, new THREE.BoxGeometry(120, 0.12, 0.1), mat(0xd3cdc1), 8, 0.06, 1.05, false);
-  const road = add(scene, new THREE.PlaneGeometry(120, 14), mat(0x3e424b, { r: 0.95 }), 8, 0.004, 8.1, false); road.rotation.x = -Math.PI / 2;
-  reflectFloor(road, 8, 0.004, 8.1, 120, 14, 0.3, true);
+  const road = add(scene, new THREE.PlaneGeometry(120, 14), mat(0x3e424b, { r: 0.95 }), 8, 0.004, 8.1, false); road.rotation.x = -Math.PI / 2; realFloor(road, "asphalt", 120, 14);
+  reflectFloor(road, 8, 0.004, 8.1, 120, 14, 0.16, true);
   const dm = mat(0xf3e7b4);
   for (let x = -50; x < 66; x += 1.4) add(scene, new THREE.BoxGeometry(0.7, 0.006, 0.09), dm, x, 0.008, 3.4, false);
 }
@@ -296,7 +536,7 @@ function brickTex() {
       for (let k = 0; k < 4; k++) { const xx = k * 64 + (r % 2) * 32; x.beginPath(); x.moveTo(xx, r * 32); x.lineTo(xx, r * 32 + 32); x.stroke(); } } });
   _brick.wrapS = _brick.wrapT = THREE.RepeatWrapping; _brick.repeat.set(4, 4); return _brick;
 }
-function cutaway(x0, w, d, h, wallC, floorTex) {
+function cutaway(x0, w, d, h, wallC, floorTex, kind) {
   const g = group(scene, x0);
   const wall = MODE === "lego" ? mat(wallC, { map: brickTex() }) : mat(wallC);
   add(g, box(w + 0.3, FLOOR, d + 0.2, 0.01), mat(0xd9d2c4), 0, FLOOR / 2, -d / 2 + 0.05);
@@ -306,7 +546,8 @@ function cutaway(x0, w, d, h, wallC, floorTex) {
   for (const s of [-1, 1]) add(g, new THREE.BoxGeometry(0.16, h + 0.02, d + 0.1), wall, s * (w / 2), FLOOR + h / 2, -d / 2 + 0.03);
   add(g, new THREE.BoxGeometry(w + 0.34, 0.2, d + 0.4), mat(0xf7f1e6), 0, FLOOR + h + 0.1, -d / 2 + 0.06);
   g.userData.floor = fl; g.userData.dims = [w, d, h];
-  reflectFloor(fl, x0, FLOOR + 0.002, -d / 2, w - 0.1, d, 0.14);
+  const rk = kind && realFloor(fl, kind, w - 0.1, d);
+  if (!rk || GLOSSY[kind]) reflectFloor(fl, x0, FLOOR + 0.002, -d / 2, w - 0.1, d, rk ? GLOSSY[kind] : 0.14);
   for (const lx of [-w / 4, w / 4]) lightShaft(g, lx, FLOOR + h, -d / 2, h, 0.9, 0xfff0d2, 0.035);
   return g;
 }
@@ -421,7 +662,7 @@ function buildShop(S) {
   const checker = canvasTex(256, 256, (x) => { for (let i = 0; i < 8; i++) for (let k = 0; k < 8; k++) { x.fillStyle = (i + k) % 2 ? "#2b2d33" : "#f4f1ea"; x.fillRect(i * 32, k * 32, 32, 32); } });
   checker.wrapS = checker.wrapT = THREE.RepeatWrapping; checker.repeat.set(4.5, 2.6);
   const set = newSet("shop", X, { cams: { wide: { p: [X, 2.2, 13.2], l: [X, 1.9, 0] }, medium: { p: [X, 1.5, 8.3], l: [X, 1.4, -1.0] } }, door: [X + 1.6, -0.15], outside: [X + 3.3, 0.4] });
-  const g = cutaway(X, w, d, h, 0xf6efe2, checker);
+  const g = cutaway(X, w, d, h, 0xf6efe2, checker, "checker");
   const biz = BUSINESS[S.business] || BUSINESS.salon;
   add(g, box(w - 0.18, 0.82, 0.05, 0.01), mat(ACC_D.getHex(), { r: 0.55 }), 0, FLOOR + 0.41, -d + 0.08);
   add(g, box(w - 0.18, 0.05, 0.07, 0.01), mat(0xd9b45f, { r: 0.4, m: 0.3 }), 0, FLOOR + 0.84, -d + 0.08);
@@ -497,7 +738,7 @@ function buildHome() {
   const wood = canvasTex(256, 256, (x) => { for (let i = 0; i < 8; i++) { x.fillStyle = i % 2 ? "#c8955f" : "#d4a36d"; x.fillRect(0, i * 32, 256, 32); x.fillStyle = "rgba(0,0,0,.06)"; x.fillRect(0, i * 32, 256, 2); } });
   wood.wrapS = wood.wrapT = THREE.RepeatWrapping; wood.repeat.set(2, 2);
   const set = newSet("home", X, { cams: { wide: { p: [X, 2.2, 13.2], l: [X, 1.9, 0] }, medium: { p: [X, 1.5, 7.2], l: [X, 1.3, -0.9] } }, door: [X + 1.2, -0.2], outside: [X, 0.45] });
-  const g = cutaway(X, w, d, h, 0xf6dcc2, wood);
+  const g = cutaway(X, w, d, h, 0xf6dcc2, wood, "wood");
   const sh = new THREE.Shape(); sh.moveTo(-w / 2 - 0.35, 0); sh.lineTo(0, 1.05); sh.lineTo(w / 2 + 0.35, 0); sh.lineTo(-w / 2 - 0.35, 0);
   add(g, new THREE.ExtrudeGeometry(sh, { depth: d + 0.5, bevelEnabled: false }), mat(0xc8473d, { r: 0.7 }), 0, FLOOR + h + 0.2, -d - 0.25);
   add(g, box(0.3, 0.6, 0.3, 0.02), mat(0xb03b33), 1.0, FLOOR + h + 0.9, -d / 2);
@@ -531,7 +772,7 @@ function buildOffice(S) {
   const carpet = canvasTex(128, 128, (x) => { x.fillStyle = "#c9cdd4"; x.fillRect(0, 0, 128, 128); x.fillStyle = "rgba(0,0,0,.05)"; for (let i = 0; i < 128; i += 8) x.fillRect(i, 0, 1, 128); });
   carpet.wrapS = carpet.wrapT = THREE.RepeatWrapping; carpet.repeat.set(4, 2);
   const set = newSet("office", X, { cams: { wide: { p: [X, 2.3, 13.6], l: [X, 2.0, 0] }, medium: { p: [X, 1.55, 8.6], l: [X, 1.4, -1.1] } }, door: [X + 2.0, -0.2], outside: [X + 3.0, 0.4] });
-  const g = cutaway(X, w, d, h, 0xeef1f4, carpet);
+  const g = cutaway(X, w, d, h, 0xeef1f4, carpet, "carpet");
   facade(g, w, h, S.office_name || "HQ", new THREE.Color(0x26323f), new THREE.Color(0x3d6fe0));
   add(g, box(w - 0.18, 0.08, 0.05, 0.01), mat(0x3d6fe0), 0, FLOOR + 0.95, -d + 0.08);
   const wb = canvasTex(512, 300, (x, w2, h2) => { x.fillStyle = "#fbfbfb"; x.fillRect(0, 0, w2, h2); x.strokeStyle = "#9aa3ad"; x.lineWidth = 14; x.strokeRect(0, 0, w2, h2);
@@ -567,7 +808,7 @@ function buildWarehouse(S) {
   const conc = canvasTex(128, 128, (x) => { x.fillStyle = "#c7c3bb"; x.fillRect(0, 0, 128, 128); x.strokeStyle = "rgba(0,0,0,.08)"; x.strokeRect(0, 0, 128, 128); });
   conc.wrapS = conc.wrapT = THREE.RepeatWrapping; conc.repeat.set(5, 3);
   const set = newSet("warehouse", X, { cams: { wide: { p: [X, 2.5, 15.0], l: [X, 2.1, 0] }, medium: { p: [X, 1.7, 9.8], l: [X, 1.45, -1.3] } }, door: [X + 2.6, -0.2], outside: [X + 3.6, 0.4] });
-  const g = cutaway(X, w, d, h, 0xd9dde2, conc);
+  const g = cutaway(X, w, d, h, 0xd9dde2, conc, "concrete");
   facade(g, w, h, S.warehouse_name || "DEPOT", new THREE.Color(0x3a3f47), new THREE.Color(0xf2a33a));
   const box0 = mat(0xc89b63, { r: 0.85 }), tape = mat(0xe8d3a8);
   const cardboard = (pg, x, y, z, s = 0.42) => { add(pg, box(s, s * 0.8, s, 0.02), box0, x, y + s * 0.4, z); add(pg, new THREE.BoxGeometry(s * 1.01, 0.02, 0.06), tape, x, y + s * 0.8, z, false); };
@@ -592,8 +833,9 @@ function buildPark() {
   const X = -13.5;
   const set = newSet("park", X, { cams: { wide: { p: [X, 2.2, 13.0], l: [X, 1.6, -1.2] }, medium: { p: [X, 1.45, 7.6], l: [X, 1.15, -1.3] } }, door: [X + 3.0, 0.35], outside: [X + 4.0, 0.4] });
   const g = group(scene, X);
-  add(g, new THREE.PlaneGeometry(7.4, 4.2), mat(0x8fcf7a, { r: 1 }), 0, 0.01, -2.1, false).rotation.x = -Math.PI / 2;
-  add(g, new THREE.PlaneGeometry(7.4, 0.7), mat(0xe8dcc2, { r: 1 }), 0, 0.015, -0.55, false).rotation.x = -Math.PI / 2;
+  const lawn = add(g, new THREE.PlaneGeometry(7.4, 4.2), mat(0x8fcf7a, { r: 1 }), 0, 0.01, -2.1, false); lawn.rotation.x = -Math.PI / 2; realFloor(lawn, "grass", 7.4, 4.2);
+  const path = add(g, new THREE.PlaneGeometry(7.4, 0.7), mat(0xe8dcc2, { r: 1 }), 0, 0.015, -0.55, false); path.rotation.x = -Math.PI / 2; realFloor(path, "gravel", 7.4, 0.7);
+  grassField(g, 0, -2.45, 7.2, 3.4, 0.01, 650);
   for (const [x, z, s] of [[-2.6, -3.3, 1.2], [2.7, -3.4, 1.35], [-0.6, -3.8, 1.0], [1.2, -3.9, 1.1]]) {
     const t = group(g, x, 0, z); t.scale.setScalar(s); add(t, cyl(0.07, 0.1, 1.3, 10), mat(0x7a5236), 0, 0.65, 0);
     [[0, 1.65, 0, 0.62], [-0.38, 1.4, 0.05, 0.42], [0.4, 1.45, -0.05, 0.45], [0, 2.05, 0, 0.42]].forEach(([a, b, c, r], i) => add(t, sph(r, 18, 12), mat([0x5daa5a, 0x6bb964, 0x4f9a50][i % 3]), a, b, c));
@@ -687,14 +929,16 @@ function buildStuds() {
 // Each place stands alone far from the town (its own ground, walls, light) and is only built when a shot uses it.
 const TOWN = ["shop", "home", "office", "warehouse", "park", "street"];
 const PLACE_X = { beach: 300, rooftop: 340, kitchen: 380, supermarket: 420, airport: 460, car: 500, cabin: 540, gym: 580, market: 620, space: 660, phone: 700 };
-function ground(X, w, d, color, tex, z = 0) {
-  const g = add(scene, new THREE.PlaneGeometry(w, d), mat(color, { map: tex || null, r: 1 }), X, 0.0, z, false); g.rotation.x = -Math.PI / 2; return g;
+function ground(X, w, d, color, tex, z = 0, kind) {
+  const g = add(scene, new THREE.PlaneGeometry(w, d), mat(color, { map: tex || null, r: 1 }), X, 0.0, z, false); g.rotation.x = -Math.PI / 2;
+  if (kind) realFloor(g, kind, w, d); return g;
 }
 function room(X, w, d, h, wallC, floorTex, o = {}) {
   const g = group(scene, X);
   add(g, box(w + 0.3, FLOOR, d + 0.2, 0.01), mat(0x8d8a84), 0, FLOOR / 2, -d / 2 + 0.05);
   const fl = add(g, new THREE.PlaneGeometry(w - 0.1, d), addNormal(mat(0xffffff, { map: floorTex, r: 0.45 }), "tiles", 6, 0.5), 0, FLOOR + 0.002, -d / 2, false); fl.rotation.x = -Math.PI / 2;
-  reflectFloor(fl, X, FLOOR + 0.002, -d / 2, w - 0.1, d, 0.2);
+  const rk = o.floor && realFloor(fl, o.floor, w - 0.1, d);
+  if (!rk || GLOSSY[o.floor]) reflectFloor(fl, X, FLOOR + 0.002, -d / 2, w - 0.1, d, rk ? GLOSSY[o.floor] : 0.2);
   const wall = addNormal(mat(wallC, o.wallTex ? { map: o.wallTex } : {}), "plaster", 3, 0.45);
   add(g, new THREE.BoxGeometry(w, h, 0.15), wall, 0, FLOOR + h / 2, -d - 0.02);
   for (const s of [-1, 1]) add(g, new THREE.BoxGeometry(0.16, h + 0.02, d + 0.1), wall, s * (w / 2), FLOOR + h / 2, -d / 2 + 0.03);
@@ -732,7 +976,7 @@ function buildBeach(S) {
   const [set, X] = newPlace("beach", { cams: { wide: { p: [PLACE_X.beach, 2.3, 12], l: [PLACE_X.beach, 1.3, -2.5] }, medium: { p: [PLACE_X.beach, 1.45, 7.0], l: [PLACE_X.beach, 1.0, -1.4] } },
     door: [PLACE_X.beach + 3.6, 0.4], outside: [PLACE_X.beach + 5.0, 0.6] });
   const g = group(scene, X);
-  ground(X, 70, 40, 0xf0d6a0, null, 4);
+  ground(X, 70, 40, 0xf0d6a0, null, 4, "sand");
   const seaT = canvasTex(256, 256, (x) => { x.fillStyle = "#2aa7d6"; x.fillRect(0, 0, 256, 256); x.strokeStyle = "rgba(255,255,255,.35)"; x.lineWidth = 4;
     for (let i = 0; i < 12; i++) { x.beginPath(); for (let k = 0; k <= 256; k += 16) x.lineTo(k, i * 22 + Math.sin(k / 30 + i) * 6); x.stroke(); } });
   seaT.wrapS = seaT.wrapT = THREE.RepeatWrapping; seaT.repeat.set(10, 6); FX.seaTex = seaT;
@@ -799,7 +1043,7 @@ function buildKitchen(S) {
     door: [PLACE_X.kitchen + 2.3, -0.2], outside: [PLACE_X.kitchen + 3.2, 0.4], interior: true });
   const wt = canvasTex(256, 256, (x) => { x.fillStyle = "#f7f7f4"; x.fillRect(0, 0, 256, 256); x.strokeStyle = "#d8d8d2"; x.lineWidth = 3; for (let i = 0; i <= 256; i += 32) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, 256); x.stroke(); x.beginPath(); x.moveTo(0, i); x.lineTo(256, i); x.stroke(); } });
   wt.wrapS = wt.wrapT = THREE.RepeatWrapping; wt.repeat.set(5, 3);
-  const g = room(X, 5.2, 2.8, 3.0, 0xffffff, texTiles("#3a3d44", "#2f3238", 8), { wallTex: wt });
+  const g = room(X, 5.2, 2.8, 3.0, 0xffffff, texTiles("#3a3d44", "#2f3238", 8), { wallTex: wt, floor: "slate" });
   const steel = mat(0xcfd3d8, { m: 0.7, r: 0.3 });
   add(g, box(4.8, 0.62, 0.6, 0.02), steel, 0, FLOOR + 0.31, -2.45);
   for (let i = 0; i < 4; i++) { add(g, cyl(0.12, 0.12, 0.02, 16), mat(0x222222), -1.9 + i * 0.4, FLOOR + 0.64, -2.4); add(g, cyl(0.09, 0.09, 0.022, 16), mat(0x441100, { e: 0xff5a1f, ei: 0.9 }), -1.9 + i * 0.4, FLOOR + 0.645, -2.4, false); }
@@ -821,7 +1065,7 @@ function buildKitchen(S) {
 function buildSupermarket(S) {
   const [set, X] = newPlace("supermarket", { cams: { wide: { p: [PLACE_X.supermarket, 2.6, 9.6], l: [PLACE_X.supermarket, 1.4, -1.6] }, medium: { p: [PLACE_X.supermarket, 1.6, 6.8], l: [PLACE_X.supermarket, 1.2, -1.4] } },
     door: [PLACE_X.supermarket + 2.8, -0.2], outside: [PLACE_X.supermarket + 3.6, 0.4], interior: true });
-  const g = room(X, 6.2, 3.4, 3.2, 0xf3efe6, texTiles("#e9e6df", "#dcd8cf", 10), { lights: [-2, 0, 2] });
+  const g = room(X, 6.2, 3.4, 3.2, 0xf3efe6, texTiles("#e9e6df", "#dcd8cf", 10), { lights: [-2, 0, 2], floor: "tiles" });
   const cols = [0xe0483f, 0x3d7fe0, 0xf2c240, 0x3fb07a, 0xf08a3c, 0xe86fa3, 0xffffff, 0x7b5cd6];
   const pg = new THREE.BoxGeometry(0.14, 0.2, 0.14);
   for (const [sx, sz] of [[-2.2, -2.9], [-0.6, -2.0], [-2.2, -1.1]]) {
@@ -852,7 +1096,7 @@ function buildSupermarket(S) {
 function buildAirport(S) {
   const [set, X] = newPlace("airport", { cams: { wide: { p: [PLACE_X.airport, 2.5, 9.4], l: [PLACE_X.airport, 1.5, -1.6] }, medium: { p: [PLACE_X.airport, 1.6, 6.8], l: [PLACE_X.airport, 1.2, -1.4] } },
     door: [PLACE_X.airport + 2.9, -0.2], outside: [PLACE_X.airport + 3.6, 0.4], interior: true });
-  const g = room(X, 6.4, 3.4, 3.4, 0xe9ecf0, texTiles("#d7dbe0", "#cfd3d9", 8), { lights: [-2, 0, 2] });
+  const g = room(X, 6.4, 3.4, 3.4, 0xe9ecf0, texTiles("#d7dbe0", "#cfd3d9", 8), { lights: [-2, 0, 2], floor: "marble" });
   const sky = canvasTex(256, 128, (x) => { const gr = x.createLinearGradient(0, 0, 0, 128); gr.addColorStop(0, "#6fb8ec"); gr.addColorStop(1, "#e7f3fb"); x.fillStyle = gr; x.fillRect(0, 0, 256, 128);
     x.fillStyle = "#9aa3ad"; x.fillRect(0, 110, 256, 18); });
   add(g, new THREE.PlaneGeometry(6.0, 2.1), mat(0xffffff, { map: sky, e: 0xffffff, ei: 0.5 }), 0, FLOOR + 1.75, -3.33, false);
@@ -881,7 +1125,7 @@ function buildCar(S) {
   const road = canvasTex(128, 256, (x) => { x.fillStyle = "#3e424b"; x.fillRect(0, 0, 128, 256); x.fillStyle = "#f3e7b4"; x.fillRect(60, 0, 8, 128); });
   road.wrapS = road.wrapT = THREE.RepeatWrapping; road.repeat.set(1, 12); FX.roadTex = road;
   add(scene, new THREE.PlaneGeometry(6, 120), mat(0xffffff, { map: road, r: 0.95 }), X, -0.32, -50, false).rotation.x = -Math.PI / 2;
-  ground(X, 80, 120, 0x8fcf7a, null, -50).position.y = -0.33;
+  ground(X, 80, 120, 0x8fcf7a, null, -50, "grass").position.y = -0.33;
   FX.roadside = [];
   for (let i = 0; i < 16; i++) { const t = group(scene, X + (i % 2 ? 4.2 : -4.2) + R() - 0.5, -0.33, -6 - i * 5); add(t, cyl(0.1, 0.13, 1.6, 8), mat(0x7a5236), 0, 0.8, 0);
     add(t, sph(0.9, 14, 10), mat(0x5daa5a), 0, 2.1, 0); t.userData.z0 = t.position.z; FX.roadside.push(t); }
@@ -905,12 +1149,12 @@ function buildCar(S) {
 function buildCabin(S) {
   const [set, X] = newPlace("cabin", { cams: { wide: { p: [PLACE_X.cabin, 2.4, 11.5], l: [PLACE_X.cabin, 1.5, -1.2] }, medium: { p: [PLACE_X.cabin, 1.5, 7.0], l: [PLACE_X.cabin, 1.2, -1.0] } },
     door: [PLACE_X.cabin + 1.3, -0.2], outside: [PLACE_X.cabin + 2.6, 0.5], snow: true });
-  ground(X, 70, 50, 0xf4f7fb, null, 0);
+  ground(X, 70, 50, 0xf4f7fb, null, 0, "snow");
   const logs = canvasTex(256, 256, (x) => { for (let i = 0; i < 8; i++) { x.fillStyle = i % 2 ? "#8a5a3b" : "#9a6845"; x.fillRect(0, i * 32, 256, 32); x.fillStyle = "rgba(0,0,0,.18)"; x.fillRect(0, i * 32 + 28, 256, 4); } });
   logs.wrapS = logs.wrapT = THREE.RepeatWrapping; logs.repeat.set(2, 2);
   const wood = canvasTex(256, 256, (x) => { for (let i = 0; i < 8; i++) { x.fillStyle = i % 2 ? "#b5814f" : "#c48f5b"; x.fillRect(0, i * 32, 256, 32); } });
   wood.wrapS = wood.wrapT = THREE.RepeatWrapping; wood.repeat.set(2, 2);
-  const g = cutaway(X, 4.0, 2.4, 2.5, 0xffffff, wood);
+  const g = cutaway(X, 4.0, 2.4, 2.5, 0xffffff, wood, "wood");
   g.children.filter((c) => c.geometry && c.geometry.type === "BoxGeometry" && c.geometry.parameters.height > 2).forEach((c) => (c.material = mat(0xffffff, { map: logs })));
   const sh = new THREE.Shape(); sh.moveTo(-2.4, 0); sh.lineTo(0, 1.2); sh.lineTo(2.4, 0); sh.lineTo(-2.4, 0);
   add(g, new THREE.ExtrudeGeometry(sh, { depth: 2.9, bevelEnabled: false }), mat(0x5a3a26), 0, FLOOR + 2.7, -2.65);
@@ -932,7 +1176,7 @@ function buildCabin(S) {
 function buildGym(S) {
   const [set, X] = newPlace("gym", { cams: { wide: { p: [PLACE_X.gym, 2.5, 9.0], l: [PLACE_X.gym, 1.4, -1.5] }, medium: { p: [PLACE_X.gym, 1.6, 6.6], l: [PLACE_X.gym, 1.2, -1.3] } },
     door: [PLACE_X.gym + 2.8, -0.2], outside: [PLACE_X.gym + 3.6, 0.4], interior: true });
-  const g = room(X, 6.0, 3.2, 3.2, 0x2f3238, texTiles("#26282d", "#2c2f35", 8), { lights: [-2, 0, 2], ceilC: 0x1f2125 });
+  const g = room(X, 6.0, 3.2, 3.2, 0x2f3238, texTiles("#26282d", "#2c2f35", 8), { lights: [-2, 0, 2], ceilC: 0x1f2125, floor: "rubber" });
   add(g, new THREE.PlaneGeometry(4.2, 2.0), mat(0xcfe4ef, { m: 0.6, r: 0.08 }), -0.6, FLOOR + 1.4, -3.13, false);
   signBoard(g, S.business_name || "FIT ZONE", 1.9, FLOOR + 2.55, -3.1, 1.6, "#f2c240", "#16161a");
   for (const tx of [-2.3, -1.1]) { const tm = group(g, tx, FLOOR, -1.9); add(tm, box(0.6, 0.12, 1.4, 0.03), mat(0x1c1c20), 0, 0.12, 0);
@@ -954,7 +1198,7 @@ function buildMarket(S) {
     door: [PLACE_X.market + 3.4, 0.3], outside: [PLACE_X.market + 4.6, 0.5] });
   const cob = canvasTex(256, 256, (x) => { x.fillStyle = "#b9aa95"; x.fillRect(0, 0, 256, 256); for (let i = 0; i < 120; i++) { x.fillStyle = ["#a89a86", "#c4b6a1", "#9d8f7c"][i % 3]; x.beginPath(); x.ellipse(Math.random() * 256, Math.random() * 256, 12, 9, Math.random() * 3, 0, 7); x.fill(); } });
   cob.wrapS = cob.wrapT = THREE.RepeatWrapping; cob.repeat.set(14, 10);
-  ground(X, 70, 50, 0xffffff, cob, 0);
+  ground(X, 70, 50, 0xffffff, cob, 0, "cobble");
   const g = group(scene, X);
   const stallCols = ["#e0483f", "#3d7fe0", "#3fb07a"], goods = [[0xe0483f, 0xf2c240, 0x3fb07a], [0xf08a3c, 0xffffff, 0xe86fa3], [0x7b5cd6, 0x3fb07a, 0xf2c240]];
   for (let k = 0; k < 3; k++) {
@@ -979,7 +1223,7 @@ function buildSpace(S) {
     door: [PLACE_X.space + 2.6, -0.3], outside: [PLACE_X.space + 3.4, 0.3], interior: true });
   const pan = canvasTex(256, 256, (x) => { x.fillStyle = "#c9ced6"; x.fillRect(0, 0, 256, 256); x.strokeStyle = "#9aa2ad"; x.lineWidth = 4; for (let i = 0; i <= 256; i += 64) { x.strokeRect(i + 4, 4, 56, 248); } x.fillStyle = "#8d949c"; for (let i = 0; i < 4; i++) for (let k = 0; k < 8; k++) x.fillRect(i * 64 + 8, k * 32 + 8, 4, 4); });
   pan.wrapS = pan.wrapT = THREE.RepeatWrapping; pan.repeat.set(3, 2);
-  const g = room(X, 5.6, 3.0, 3.0, 0xffffff, texTiles("#5a6270", "#4f5663", 8), { wallTex: pan, lightC: 0xcfe6ff, ceilC: 0x9aa2ad });
+  const g = room(X, 5.6, 3.0, 3.0, 0xffffff, texTiles("#5a6270", "#4f5663", 8), { wallTex: pan, lightC: 0xcfe6ff, ceilC: 0x9aa2ad, floor: "metal" });
   const space = canvasTex(512, 256, (x) => { x.fillStyle = "#050816"; x.fillRect(0, 0, 512, 256); for (let i = 0; i < 260; i++) { x.fillStyle = `rgba(255,255,255,${Math.random()})`; x.fillRect(Math.random() * 512, Math.random() * 256, 2, 2); }
     const gr = x.createRadialGradient(380, 300, 20, 380, 300, 220); gr.addColorStop(0, "#5ad1ff"); gr.addColorStop(0.55, "#2a7bd6"); gr.addColorStop(1, "rgba(5,8,22,0)"); x.fillStyle = gr; x.beginPath(); x.arc(380, 320, 210, 0, 7); x.fill();
     x.fillStyle = "rgba(80,190,110,.7)"; x.beginPath(); x.ellipse(330, 200, 50, 26, 0.4, 0, 7); x.fill(); });
@@ -1121,6 +1365,7 @@ const STYLES = ["short", "curly", "bun", "long", "bald"];
 
 let _blob = null;
 function makeChar(o) {
+  if (REAL_HUMANS()) return makeHuman(o);
   const LEGO = MODE === "lego";
   if (LEGO) o = { ...o, skin: 0xf2cd37 };
   const root = new THREE.Group(), body = new THREE.Group(); root.add(body); scene.add(root);
@@ -1226,7 +1471,7 @@ function put(c, o) {
   c.body.position.set(0, 0, 0); c.body.rotation.set(0, 0, 0); c.head.rotation.set(0, 0, 0);
   c.legs.forEach((l) => l.rotation.set(0, 0, 0)); c.arms.forEach((a, i) => a.rotation.set(0, 0, (i ? 1 : -1) * 0.1));
   c.phone.visible = false; c.handset.visible = false; c.carry.visible = false;
-  c.mouth.rotation.set(0, 0, Math.PI); c.mouth.scale.set(1, 1, 1); c.mouth.position.y = -0.075;
+  c.mouth.rotation.set(0, 0, c.real ? 0 : Math.PI); c.mouth.scale.set(1, 1, 1); c.mouth.position.y = c.mouthY ?? -0.075;
   const breath = Math.sin(t * 2.4 + c.ph) * 0.01;
   const moving = p === "walk" || p === "run";
   const seated = o.seat !== undefined && o.seat !== null && !moving && p !== "celebrate";
@@ -1251,17 +1496,19 @@ function put(c, o) {
   if (p === "shrug") { const k = Math.abs(Math.sin(t * 2.5)); c.arms.forEach((a, i) => { a.rotation.z = (i ? 1 : -1) * (0.9 + k * 0.3); a.rotation.x = -0.4; }); c.head.rotation.z = 0.12; }
   if (p === "panic") { c.arms.forEach((a, i) => { a.rotation.z = (i ? 1 : -1) * (2.4 + Math.sin(t * 18 + i) * 0.3); }); c.body.position.x = Math.sin(t * 30) * 0.015; }
   if (p === "carry" && moving) c.carry.visible = true;
+  if (c.real) realPose(c, p, t, moving, seated, o);
   // emotion
   const e = o.emo || "neutral";
-  c.headM.color.copy(c.skin); c.brows[0].rotation.z = 0; c.brows[1].rotation.z = 0; c.brows.forEach((b) => (b.position.y = 0.1));
-  if (e === "happy" || e === "proud" || e === "excited") { c.mouth.scale.x = 1.3; c.mouth.scale.y = Math.max(c.mouth.scale.y, 1.5); c.brows.forEach((b) => (b.position.y = 0.115)); }
-  if (e === "sad" || e === "angry" || e === "stressed" || e === "tired") { c.mouth.rotation.z = 0; c.mouth.position.y = -0.11; c.mouth.scale.x = 0.9; c.mouth.scale.y = Math.min(c.mouth.scale.y, 0.7); }
-  if (e === "angry") { c.headM.color.copy(c.skin).lerp(new THREE.Color(0xe2493c), clamp(o.emoK ?? 1) * 0.6); c.brows[0].rotation.z = -0.5; c.brows[1].rotation.z = 0.5; }
+  const bY = c.browY ?? 0.1, fs = c.fs ?? 1, b0 = c.real ? 0.1 : 0;
+  c.headM.color.copy(c.skin); c.brows[0].rotation.z = b0; c.brows[1].rotation.z = -b0; c.brows.forEach((b) => (b.position.y = bY));
+  if (e === "happy" || e === "proud" || e === "excited") { c.mouth.scale.x = c.real ? 1.18 : 1.3; c.mouth.scale.y = Math.max(c.mouth.scale.y, c.real ? 1.25 : 1.5); c.brows.forEach((b) => (b.position.y = bY + 0.015 * fs)); }
+  if (e === "sad" || e === "angry" || e === "stressed" || e === "tired") { if (!c.real) c.mouth.rotation.z = 0; c.mouth.position.y = (c.mouthY ?? -0.075) - 0.035 * fs * (c.real ? 0.3 : 1); c.mouth.scale.x = 0.9; c.mouth.scale.y = Math.min(c.mouth.scale.y, 0.7); }
+  if (e === "angry") { c.headM.color.copy(c.skin).lerp(new THREE.Color(0xe2493c), clamp(o.emoK ?? 1) * (c.real ? 0.3 : 0.6)); c.brows[0].rotation.z = -0.5; c.brows[1].rotation.z = 0.5; if (c.real) c.brows.forEach((b) => (b.position.y = bY - 0.004)); }
   if (e === "sad" || e === "stressed" || e === "tired") { c.brows[0].rotation.z = 0.35; c.brows[1].rotation.z = -0.35; }
-  if (e === "surprised" || e === "confused") { c.mouth.scale.set(0.55, 1.6, 1); c.brows.forEach((b) => (b.position.y = 0.125)); if (e === "confused") c.brows[0].rotation.z = 0.3; }
+  if (e === "surprised" || e === "confused") { c.mouth.scale.set(c.real ? 0.75 : 0.55, c.real ? 2.4 : 1.6, 1); c.brows.forEach((b) => (b.position.y = bY + 0.025 * fs)); if (e === "confused") c.brows[0].rotation.z = 0.3; }
   if (o.shake) c.head.rotation.y = Math.sin(t * 14) * 0.25;
   // bubble (icon) and speech / thought
-  const yTop = seated ? 1.2 : 1.36;
+  const yTop = c.real ? c.top : seated ? 1.2 : 1.36;
   if (o.bubble) { const k = eob(o.bk ?? 1); c.bubble.visible = k > 0.01; c.bubble.material.map = bubbleTex(o.bubble); c.bubble.material.needsUpdate = true;
     const s = 0.34 * k * (1 + 0.04 * Math.sin(t * 5)); c.bubble.scale.set(s, s, 1); c.bubble.position.set(-0.22, yTop + Math.sin(t * 3) * 0.02, 0); }
   else c.bubble.visible = false;
@@ -1441,10 +1688,12 @@ function renderShot(shot, lt, d, t) {
   if (P.has("clock_fast") && !set.clock) { FX.floatClock.visible = true; FX.floatClock.position.set(set.x + 1.2, FLOOR + 2.0, -1.5); FX.floatClock.material.rotation = -lt * 6; }
   // camera
   const camK = lt / d;
-  if (walkerX !== null && shot.camera === "track") camTo({ p: [walkerX, 1.4, 6.0], l: [walkerX, 1.0, -0.6], push: 0 }, 0, t);
+  if (walkerX !== null && shot.camera === "track") camTo(REAL_HUMANS() ? { p: [walkerX, 1.6, 5.6], l: [walkerX, 1.25, -0.6], push: 0 } : { p: [walkerX, 1.4, 6.0], l: [walkerX, 1.0, -0.6], push: 0 }, 0, t);
   else if (shot.camera === "close" && focus) {
-    const fy = fSeat ? focus.s.seat - 0.27 : focus.fl;
-    camTo({ p: [fp.x + 0.15, fy + (fSeat ? 1.55 : 1.2), fp.z + 4.3], l: [fp.x, fy + (fSeat ? 0.95 : 0.85), fp.z], push: 0.5 }, camK, t);
+    if (REAL_HUMANS()) { const fy = fSeat ? focus.s.seat - 0.77 : focus.fl;   // realistic people: frame head and shoulders
+      camTo({ p: [fp.x + 0.1, fy + 1.66, fp.z + 2.15], l: [fp.x, fy + 1.44, fp.z], push: 0.3 }, camK, t); }
+    else { const fy = fSeat ? focus.s.seat - 0.27 : focus.fl;
+    camTo({ p: [fp.x + 0.15, fy + (fSeat ? 1.55 : 1.2), fp.z + 4.3], l: [fp.x, fy + (fSeat ? 0.95 : 0.85), fp.z], push: 0.5 }, camK, t); }
   } else camTo({ ...set.cams[shot.camera === "wide" ? "wide" : "medium"], push: shot.camera === "wide" ? 1.4 : 0.8 }, camK, t, !!shot.pull);
 }
 
@@ -1470,7 +1719,7 @@ function renderFrame(t) {
     m.g.position.x = m.dir > 0 ? camera.position.x - span / 2 + k : camera.position.x + span / 2 - k; }
   if (FX.traffic) { const ph = Math.floor(t / 2.5) % 3; FX.traffic.forEach((b, i) => { if (b.material.emissiveIntensity !== undefined) b.material.emissiveIntensity = i === [2, 1, 0][ph] ? 2.2 : 0.08; }); }
   const nightNow = (shot.time === "night" || (SETS[shot.set] || {}).night) && !(SETS[shot.set] || {}).interior;
-  updateFX(t, !!nightNow, shot.weather === "rain");
+  updateFX(t, !!nightNow, shot.weather === "rain"); updateGrass(t);
   if (composer) { if (bokeh && FOCUS) bokeh.uniforms.focus.value = camera.position.distanceTo(FOCUS); composer.render(); }
   else renderer.render(scene, camera);
   return grab();

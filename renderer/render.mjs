@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".otf": "font/otf", ".ttf": "font/ttf", ".json": "application/json" };
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".otf": "font/otf", ".ttf": "font/ttf", ".json": "application/json", ".jpg": "image/jpeg", ".png": "image/png" };
 
 function resolveFont(name) {
   for (const p of [path.join(ROOT, "assets/fonts", name), path.join("/usr/share/fonts/opentype/inter", name)]) if (fs.existsSync(p)) return p;

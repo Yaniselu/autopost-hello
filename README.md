@@ -5,6 +5,7 @@ Postează singur, fără să-ți ții calculatorul pornit, pe **Instagram și pe
   flat vector, minimal line, CGI motion, LEGO-style, explainer 3D + Cinematic 3D și Liquid Glass. Mai întâi se postează
   câte unul din fiecare, apoi mai des stilurile care merg (vizualizări, timp de vizionare, salvări, distribuiri).
 - **Efecte de randare 3D în fiecare video**: materiale PBR cu clearcoat, normal maps, iluminare din mediu (IBL), umbre de contact, reflexii planare (podele lucioase, asfalt ud la ploaie), conuri de lumină volumetrică, particule pe GPU (praf în lumină), ferestre cu interior mapping (camere cu adâncime, aprinse noaptea), bloom HDR pe lumini/ecrane și motion blur.
+- **Oameni cu proporții reale** (cap, ochi cu iris și pleoape, nas, buze, urechi, coate și genunchi articulați, haine cu textură de țesătură, piele cu sheen) și **sol fotorealist**: asfalt, pavele, iarbă (plus fire de iarbă 3D mișcate de vânt pe GPU), nisip, parchet, gresie, marmură, piatră cubică, zăpadă, cauciuc de sală – texturi PBR generate procedural (`tools/gen_textures.py`, fără licențe externe). Stilul lego păstrează minifigurinele.
 - **Fiecare video în alt loc și altă situație**: plajă, terasă pe acoperiș noaptea, bucătărie de restaurant, supermarket,
   aeroport, în mașină, cabană la zăpadă, sală de sport, piață, stație spațială, „în interiorul telefonului”, plus strada cu
   magazin/casă/birou/depozit/parc. Vreme (ploaie, zăpadă, frunze), unghiuri de cameră diferite, 17 tipuri de povești
