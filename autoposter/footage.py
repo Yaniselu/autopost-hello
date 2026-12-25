@@ -519,7 +519,7 @@ def _reject(post: dict, paths: list[Path], tl: dict, cfg: dict) -> dict:
         f"You are the brand-safety and quality reviewer of a large technology company. Each numbered column shows three moments of one shot of a film set in a "
         f"{post['business']}. Reject a shot ONLY for one of these reasons: \"child\" (a child or teenager is visible), \"brand\" (a readable name or logo of a "
         "company or product is prominent), \"unrelated\" (it is clearly not in or about this kind of business), \"unclear\" (you cannot tell what is shown, or it is "
-        "very blurred or nearly black), \"unsafe\" (injury, alcohol focus, revealing or suggestive).\n"
+        "very blurred or nearly black), \"unsafe\" (injury, alcohol focus, revealing or suggestive, or framed on a body part such as chest, hips or stomach instead of the person or the work).\n"
         'Return ONLY JSON: {"rejected": [{"shot": number, "reason": "child|brand|unrelated|unclear|unsafe"}]} with an empty list if all shots are fine.',
         cfg, kind="light", images=[_final_frames(paths, tl)], attempts=6, validate=lambda o: [int(x["shot"]) for x in o["rejected"]])
     return {int(x["shot"]) - 1: str(x.get("reason"))[:20] for x in ans["rejected"] if 0 < int(x["shot"]) <= len(paths)}
