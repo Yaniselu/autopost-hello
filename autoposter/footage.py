@@ -11,6 +11,7 @@ import random
 import subprocess
 from pathlib import Path
 
+import numpy as np
 import requests
 
 from .config import env
@@ -80,11 +81,13 @@ def normalize(o: dict) -> dict:
         ui = _ui(s.get("ui"))
         if ui["type"] not in ("notifications", "chat", "checklist", "timer"):
             ui = {"type": "none"}
+        if ui["type"] == "chat" and {m["from"] for m in ui["messages"]} != {"customer", "ai"}:
+            ui = {"type": "none"}   # half a conversation looks broken
         shots.append({"query": _short(s["query"], 80), "alt": _short(s.get("alt"), 60), "line": _short(s["line"], 160), "ui": ui,
                       "mood": s.get("mood") if s.get("mood") in ("bad", "good", "neutral") else "neutral",
                       # fields the shared timeline / overlay expects
                       "set": "real", "era": "now", "time": "day", "transition": "cut", "icon": "star", "cast": [], "props": []})
-    if len(shots) < 5:
+    if len(shots) < 6:
         raise ValueError(f"only {len(shots)} usable shots, need 6-8")
     shots[-1]["ui"], shots[-1]["mood"] = {"type": "endcard"}, "good"
     o["shots"], o["cast"] = shots, []
@@ -203,6 +206,32 @@ def _candidates(shot: dict, need: float, taken: set) -> list:
     return out[:10]
 
 
+_thumbs: dict = {}
+
+
+def _thumb(v: dict):
+    from PIL import Image
+    if v["id"] not in _thumbs:
+        try:
+            r = requests.get(v["image"], timeout=20)
+            r.raise_for_status()
+            _thumbs[v["id"]] = Image.open(io.BytesIO(r.content)).convert("RGB")
+        except (requests.RequestException, OSError, KeyError, TypeError):
+            _thumbs[v["id"]] = None
+    return _thumbs[v["id"]]
+
+
+def _studio(im) -> bool:
+    """A plain, bright or strongly coloured backdrop: the look of stock adverts, not of real life."""
+    if im is None:
+        return False
+    a = np.asarray(im.resize((96, 96)), np.float32)
+    edge = np.concatenate([a[:14].reshape(-1, 3), a[14:60, :10].reshape(-1, 3), a[14:60, -10:].reshape(-1, 3)])
+    mid = np.median(edge, axis=0)
+    flat = (np.abs(edge - mid).max(axis=1) < 22).mean()
+    return bool(flat > 0.72 and (mid.min() > 200 or (mid.max() > 120 and mid.max() - mid.min() > 70)))
+
+
 def _sheet(cands: list) -> bytes | None:
     """One picture per shot with its candidate clips side by side, numbered."""
     from PIL import Image, ImageDraw, ImageFont
@@ -211,17 +240,13 @@ def _sheet(cands: list) -> bytes | None:
     d, font = ImageDraw.Draw(im), ImageFont.truetype(str(FONT_BOLD), 40)
     got = 0
     for i, v in enumerate(cands):
-        try:
-            r = requests.get(v["image"], timeout=20)
-            r.raise_for_status()
-            t = Image.open(io.BytesIO(r.content)).convert("RGB")
+        t = _thumb(v)
+        if t:
             k = max(216 / t.width, 384 / t.height)
             t = t.resize((round(t.width * k), round(t.height * k)))
             x, y = (t.width - 216) // 2, (t.height - 384) // 2
             im.paste(t.crop((x, y, x + 216, y + 384)), (i * 220 + 2, 3))
             got += 1
-        except (requests.RequestException, OSError, KeyError, TypeError):
-            pass
         d.rectangle((i * 220 + 2, 3, i * 220 + 50, 53), fill="black")
         d.text((i * 220 + 14, 5), str(i), font=font, fill="white")
     if not got:
@@ -266,7 +291,7 @@ def find_clips(post: dict, tl: dict, cfg: dict, work: Path, recent: set) -> list
         c = _candidates(s, ts["dur"], recent) or _candidates(s, ts["dur"], set())
         if not c:
             raise FootageError(f"no usable clip for '{s['query']}'")
-        cands.append(c)
+        cands.append(([v for v in c if not _studio(_thumb(v))] or c)[:8])
     picks, taken, paths, credits = _choose(post, cands, cfg), set(), [], []
     for i, c in enumerate(cands):
         order = [c[picks[i]]] + [v for k, v in enumerate(c) if k != picks[i]]
