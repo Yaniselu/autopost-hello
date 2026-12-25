@@ -73,3 +73,13 @@ panel/        panoul web cu parolă (Vercel)
 settings.json setările (le modifică panoul)
 data/         istoric postări, comentarii la care s-a răspuns
 ```
+
+## Stilul „Filmat real”
+
+Reel-uri montate din clipuri filmate cu adevărat (Pexels), nu din grafică 3D. AI-ul scrie povestea și ce trebuie să se vadă în fiecare cadru,
+programul caută clipurile, un model AI se uită la ele și le alege pe cele naturale, apoi se montează pe voce și subtitrări (`autoposter/footage.py`).
+
+1. Fă o cheie gratuită pe https://www.pexels.com/api/ și salveaz-o în panou, la „Cheia Pexels”.
+2. Alege în panou stilul „🎥 Filmat real”. Fără cheie, sau dacă un clip nu se găsește la o postare programată, se postează un reel 3D.
+
+Oamenii din clipuri sunt ilustrativi: nu îi prezenta drept clienți Velosyntech.

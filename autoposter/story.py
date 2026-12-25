@@ -607,6 +607,7 @@ class StoryOverlay:
         self.skin = skin(self.look_name, self.accent)
         self.ink = tuple(self.skin["ink"][:3])
         self.look = Look(self.look_name, 3, self.accent)
+        self.live = self.look_name == "real_footage"   # filmed clips: no cartoon tracker, whips or added blur
         self._fonts = {}
         dm = cfg.get("dm") or {}
         self.comment_kw = dm.get("keyword") if dm.get("enabled") and dm.get("keyword") else None
@@ -806,6 +807,8 @@ class StoryOverlay:
         _paste_rgba(f, im, (W - im.width) // 2, y - im.height // 2, min(1.0, max(0.0, k * 1.5)))
 
     def _tracker(self, f, t, si):
+        if self.live:
+            return
         x0 = (W - self.bar_w) // 2
         kb = ease_out_cubic(t / 0.4)
         _paste_rgba(f, self.bar, x0 - self.bar_m, 150 - self.bar_m - int((1 - kb) * 40), kb)
@@ -1128,7 +1131,9 @@ class StoryOverlay:
         return (acc / (n + 1)).clip(0, 255).astype(np.uint8)
 
     def compose_raw(self, i, frame_path):
-        img = Image.open(frame_path).transpose(Image.FLIP_TOP_BOTTOM)
+        img = Image.open(frame_path)
+        if not self.live:  # WebGL frames are bottom-up
+            img = img.transpose(Image.FLIP_TOP_BOTTOM)
         if img.size != (W, H):
             img = img.resize((W, H), Image.BICUBIC)
         t = i / self.fps
@@ -1139,7 +1144,7 @@ class StoryOverlay:
         f = np.asarray(img).copy()
         # motion blur: blend with the previous rendered frame of the same shot (like a 180-degree shutter)
         prev = Path(frame_path).with_name(f"{i - 1:05d}{Path(frame_path).suffix}")
-        if lt > 1.5 / self.fps and prev.exists():
+        if not self.live and lt > 1.5 / self.fps and prev.exists():
             try:
                 pim = Image.open(prev).transpose(Image.FLIP_TOP_BOTTOM)
                 if pim.size != (W, H):
@@ -1168,12 +1173,12 @@ class StoryOverlay:
             elif tr == "later" and -0.35 <= q < 0.35:
                 a = 1 - abs(q) / 0.35
                 f = (f.astype(np.float32) * (1 - a) + np.array((243, 239, 232), np.float32) * a).astype(np.uint8)
-            elif tr in ("cut", "zoom") and -0.09 <= q < 0.09 and not (q is lt and si == 0):
+            elif not self.live and tr in ("cut", "zoom") and -0.09 <= q < 0.09 and not (q is lt and si == 0):
                 f = self._whip(f, 1 - abs(q) / 0.09)
         f = np.ascontiguousarray(f)
         u = s["ui"]
         self._tracker(f, t, si)
-        cap_y = 430
+        cap_y = 1330 if self.live and u["type"] == "none" else 430   # lower third, so filmed faces stay visible
         if u["type"] == "title":
             self._title(f, lt, d, u, s)
         elif u["type"] == "notifications":
@@ -1222,11 +1227,7 @@ def _work(args):
 
 def render_story_reel(post: dict, cfg: dict, out: Path, work: Path, seed: int, vo: dict | None = None,
                       look: str = "explainer_3d") -> Path:
-    import os
-    import subprocess
-    from multiprocessing import get_context
     from .cinematic import run_renderer
-    from .ff import FFMPEG
     fps = int(cfg["video"].get("fps_cinematic", 24))
     pal_name, pal = pick_light_palette(cfg, random.Random(seed))
     tl = build_timeline(post, vo)
@@ -1245,7 +1246,17 @@ def render_story_reel(post: dict, cfg: dict, out: Path, work: Path, seed: int, v
           f"{len(tl['shots'])} shots, {tl['total']:.1f}s, palette {pal_name}")
     rdir = work / "3d"
     run_renderer(job, rdir)
-    frames = sorted((rdir / "frames").glob("*.jpg"))
+    encode_story(post, cfg, tl, pal, fps, sorted((rdir / "frames").glob("*.jpg")), out, work, seed, vo)
+    shutil.rmtree(rdir / "frames", ignore_errors=True)
+    return out
+
+
+def encode_story(post, cfg, tl, pal, fps, frames, out: Path, work: Path, seed: int, vo: dict | None) -> Path:
+    """Puts the on-screen layer, voice, music and sound effects on the frames and encodes the reel."""
+    import os
+    import subprocess
+    from multiprocessing import get_context
+    from .ff import FFMPEG
     words, voice = word_track(post, tl, vo)
     total = round(len(frames) / fps, 3)
     audio = build_soundtrack(total, cues_for(tl), cfg, work / "audio.wav", seed=seed, style="classic", voice=voice)
@@ -1266,7 +1277,6 @@ def render_story_reel(post: dict, cfg: dict, out: Path, work: Path, seed: int, v
         proc.stdin.close()
     if proc.wait() != 0:
         raise RuntimeError("ffmpeg failed while encoding the story reel")
-    shutil.rmtree(rdir / "frames", ignore_errors=True)
     print(f"[story] saved {out}")
     return out
 

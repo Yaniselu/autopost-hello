@@ -1,0 +1,299 @@
+"""'Real footage' reels: genuinely filmed clips (Pexels, free for commercial use), cut to our own story.
+
+The LLM writes a short live-action script where every shot carries a search query for a clip that a camera
+operator could really have filmed. We fetch candidates, let the vision model look at them and pick the most
+natural and consistent ones, then cut them to the voiceover. No 3D and no filters: just a light colour match,
+punch-in cuts, captions and the same phone / notification UI as the other story reels.
+"""
+import io
+import json
+import random
+import subprocess
+from pathlib import Path
+
+import requests
+
+from .config import env
+from .ff import FFMPEG
+
+LOOK = "real_footage"
+W, H = 1080, 1920
+APIS = ("https://api.pexels.com/v1/videos/search", "https://api.pexels.com/videos/search")
+
+
+class FootageError(RuntimeError):
+    pass
+
+
+def available() -> bool:
+    return bool(env("PEXELS_API_KEY", required=False))
+
+
+SCRIPT = """
+Write ONE live-action Instagram Reel about: "{pillar}". It is edited from REAL filmed stock clips plus a voiceover.
+15-22 seconds. It must feel like something a person filmed: natural, close, honest, a bit cinematic. Never like an advert.
+STORY SHAPE for this reel: {shape}
+Recent topics/businesses to avoid: {avoid}
+
+SHOTS: 6 to 8, each one clip. Per shot:
+ {{"query": 2-5 plain English words describing what the camera SEES (e.g. "barista making coffee closeup",
+   "woman typing phone night bed", "tired man laptop office"),
+  "alt": a second, simpler query for the same moment,
+  "line": what the narrator says (max 9 words, simple spoken English, 1-2 key words in *asterisks*),
+  "mood": bad|good|neutral, "ui": one on-screen moment or {{"type":"none"}}}}
+- Only things that are really easy to find filmed: people, hands, phones, laptops, shops, cafes, kitchens, streets, faces.
+  Never ask for logos, brand names, text on screens, celebrities, drawings, 3D or robots.
+- Stock clips show different people, so do NOT follow one named hero. Speak to the viewer ("you") or about "a customer".
+- Vary the framing: close-up of hands, a face, a wide place, over the shoulder. Two shots in a row must not look alike.
+- The clips are illustrations. Never present the people in them as our clients, and no testimonials or fake results.
+- ui (at most 3 shots have one): {{"type":"notifications","items":["max 6 words",...]}} |
+  {{"type":"chat","messages":[{{"from":"customer"|"ai","text":"max 9 words"}},...],"badge":"max 5 words"}} |
+  {{"type":"checklist","title":"max 4 words","items":["max 5 words",...]}} | {{"type":"timer","label":"max 3 words","from":"4 hours","to":"30 sec"}}
+- The FIRST line is the hook (max 8 words) and its clip shows the problem already happening, with movement or a strong face.
+- The LAST shot is a calm, happy moment with the call to action: {cta_rule}.
+
+hooks: 3 alternative FIRST lines {{"text": max 8 words, "type": question|bold_claim|number|pain|curiosity|myth, "spoken": the same line said naturally}};
+"best_hook": 0-2. business: one word for the kind of business shown. cta: max 7 words.
+Caption: 2-3 very short lines: the hook, the one lesson, a question that invites comments. Max 2 emojis. hashtags: exactly {hashtags_count}.
+Return ONLY JSON: {{"topic","business","shots","hooks","best_hook","cta","caption","hashtags"}}
+"""
+
+SHAPES = {
+    "pov": "POV: the viewer IS the customer or the owner, living one small frustrating moment, then the easy way.",
+    "before_after": "Before vs after: the same everyday moment done the slow way, then the calm way.",
+    "three_signs": "3 signs / 3 mistakes, one clip each, very fast, then one simple fix.",
+    "myth": "A belief most owners have, shown as true at first, then gently turned around.",
+    "day": "One working day, morning to night, in quick real moments; the messages keep coming; one change fixes the evening.",
+    "psychology": "What really happens in a customer's head while they wait for a reply, second by second.",
+    "do_this": "Stop doing X, do Y instead: a practical tip shown step by step with hands and screens.",
+}
+
+
+def normalize(o: dict) -> dict:
+    from .story import _short, _ui
+    shots = []
+    for s in (o.get("shots") or [])[:8]:
+        if not isinstance(s, dict) or not _short(s.get("line"), 200) or not _short(s.get("query"), 80):
+            continue
+        ui = _ui(s.get("ui"))
+        if ui["type"] not in ("notifications", "chat", "checklist", "timer"):
+            ui = {"type": "none"}
+        shots.append({"query": _short(s["query"], 80), "alt": _short(s.get("alt"), 60), "line": _short(s["line"], 160), "ui": ui,
+                      "mood": s.get("mood") if s.get("mood") in ("bad", "good", "neutral") else "neutral",
+                      # fields the shared timeline / overlay expects
+                      "set": "real", "era": "now", "time": "day", "transition": "cut", "icon": "star", "cast": [], "props": []})
+    if len(shots) < 5:
+        raise ValueError(f"only {len(shots)} usable shots, need 6-8")
+    shots[-1]["ui"], shots[-1]["mood"] = {"type": "endcard"}, "good"
+    o["shots"], o["cast"] = shots, []
+    o["business"] = _short(o.get("business") or "business", 20).lower()
+    o["business_name"] = o["business"].title()
+    return o
+
+
+def generate_footage_story(cfg: dict, history: list) -> dict:
+    from .content import BRAND, _ctx, _need
+    from .learning import choose_hook
+    from .llm import generate
+    from .story import _short
+    ctx = _ctx(cfg, history, "reel")
+    plans = [h.get("plan") or {} for h in history if (h.get("plan") or {}).get("look") == LOOK]
+    used = [p.get("story_type") for p in plans[-3:]]
+    shape = random.choice([k for k in SHAPES if k not in used])
+    dm = cfg.get("dm") or {}
+    ctx.update(shape=f"{shape} - {SHAPES[shape]}", avoid=json.dumps([p.get("business") for p in plans[-4:]]),
+               cta_rule=(f'tell people to comment "{dm["keyword"]}" to get {dm.get("offer") or "a free demo"} (max 10 words)'
+                         if dm.get("enabled") and dm.get("keyword") else f'"Follow {ctx["name"]} for more."'))
+
+    def check(o):
+        _need(o, "topic", "shots", "caption", "hashtags")
+        normalize(o)
+        hooks = [h for h in (o.get("hooks") or []) if isinstance(h, dict) and h.get("text")]
+        if hooks:
+            try:
+                best = int(o.get("best_hook", 0))
+            except (TypeError, ValueError):
+                best = 0
+            pick = hooks[choose_hook(hooks, best, random.Random())]
+            o["shots"][0]["line"] = _short(pick.get("spoken") or pick["text"], 160)
+            o["hook_type"], o["hook_options"] = pick.get("type", ""), [{"text": h["text"], "type": h.get("type")} for h in hooks]
+        o["hook"], o["story_type"] = o["shots"][0]["line"], shape
+        o["cta"] = _short(o.get("cta") or cfg["brand"]["call_to_action"], 60)
+
+    post = generate(BRAND.format(**ctx) + SCRIPT.format(**ctx), cfg, validate=check)
+    post["pillar"] = ctx["pillar"]
+    return post
+
+
+# ====================================================================== finding clips
+def _search(query: str, orientation: str | None = "portrait") -> list:
+    params = {"query": query, "per_page": 20, **({"orientation": orientation} if orientation else {})}
+    last = None
+    for url in APIS:
+        try:
+            r = requests.get(url, headers={"Authorization": env("PEXELS_API_KEY")}, params=params, timeout=30)
+            if r.status_code in (401, 403):
+                raise FootageError(f"Pexels refused the key (HTTP {r.status_code})")
+            r.raise_for_status()
+            return r.json().get("videos", [])
+        except (requests.RequestException, ValueError) as e:
+            last = type(e).__name__
+    raise FootageError(f"Pexels search failed ({last})")
+
+
+def _best_file(v: dict) -> dict | None:
+    """Smallest mp4 that still fills 1080x1920 without visible upscaling."""
+    ok = []
+    for f in v.get("video_files") or []:
+        w, h = f.get("width") or 0, f.get("height") or 0
+        if w and h and f.get("link") and "mp4" in (f.get("file_type") or "mp4"):
+            up = max(W / w, H / h)
+            if up <= 1.55:
+                ok.append((up > 1.01, w * h if up <= 1.01 else -w * h, f))
+    return min(ok, key=lambda x: x[:2])[2] if ok else None
+
+
+def _candidates(shot: dict, need: float, taken: set) -> list:
+    out, seen = [], set()
+    for q, orient in ((shot["query"], "portrait"), (shot["alt"], "portrait"), (shot["query"], None)):
+        if not q or len(out) >= 6:
+            continue
+        for v in _search(q, orient):
+            if v["id"] in seen or v["id"] in taken or (v.get("duration") or 0) < need + 0.3 or not _best_file(v):
+                continue
+            seen.add(v["id"])
+            out.append(v)
+    return out[:6]
+
+
+def _sheet(cands: list) -> bytes | None:
+    """One picture per shot with its candidate clips side by side, numbered."""
+    from PIL import Image, ImageDraw, ImageFont
+    from .render import FONT_BOLD
+    im = Image.new("RGB", (220 * len(cands), 390), "white")
+    d, font = ImageDraw.Draw(im), ImageFont.truetype(str(FONT_BOLD), 40)
+    got = 0
+    for i, v in enumerate(cands):
+        try:
+            r = requests.get(v["image"], timeout=20)
+            r.raise_for_status()
+            t = Image.open(io.BytesIO(r.content)).convert("RGB")
+            k = max(216 / t.width, 384 / t.height)
+            t = t.resize((round(t.width * k), round(t.height * k)))
+            x, y = (t.width - 216) // 2, (t.height - 384) // 2
+            im.paste(t.crop((x, y, x + 216, y + 384)), (i * 220 + 2, 3))
+            got += 1
+        except (requests.RequestException, OSError, KeyError):
+            pass
+        d.rectangle((i * 220 + 2, 3, i * 220 + 50, 53), fill="black")
+        d.text((i * 220 + 14, 5), str(i), font=font, fill="white")
+    if not got:
+        return None
+    b = io.BytesIO()
+    im.save(b, "JPEG", quality=85)
+    return b.getvalue()
+
+
+def _choose(post: dict, cands: list, cfg: dict) -> list:
+    """Vision model picks one clip per shot; falls back to the most relevant search result."""
+    picks = [0] * len(cands)
+    try:
+        from .llm import generate
+        sheets = [_sheet(c) for c in cands]
+        if any(s is None for s in sheets):
+            return picks
+        lines = "\n".join(f'Image {i + 1}: shot {i}, voice says "{s["line"]}", should show: {s["query"]} ({len(cands[i])} options)'
+                          for i, s in enumerate(post["shots"]))
+        ans = generate(
+            "You are the editor of a short live-action film. Each image shows the numbered candidate clips for one shot.\n" + lines +
+            "\nPick ONE option per shot. Prefer: clearly matches the line; looks naturally filmed, not posed or advert-like; real "
+            "people in believable places; similar light and colours across the film; neighbouring shots framed differently. "
+            "Avoid: 3D or animation, green screens, visible logos or watermarks, people staring and smiling at the camera.\n"
+            'Return ONLY JSON: {"picks": [option number for shot 0, shot 1, ...]}',
+            cfg, kind="light", images=sheets, attempts=3,
+            validate=lambda o: [int(x) for x in o["picks"]][len(cands) - 1])
+        for i, p in enumerate(ans["picks"][: len(cands)]):
+            if 0 <= int(p) < len(cands[i]):
+                picks[i] = int(p)
+    except Exception as e:  # noqa: BLE001 - the search order is already a decent ranking
+        print(f"[footage] visual pick skipped ({type(e).__name__})")
+    return picks
+
+
+def find_clips(post: dict, tl: dict, cfg: dict, work: Path, recent: set) -> list[Path]:
+    """Downloads one clip per shot. Each clip is used once and not again in later reels."""
+    cands = []
+    for s, ts in zip(post["shots"], tl["shots"]):
+        c = _candidates(s, ts["dur"], recent) or _candidates(s, ts["dur"], set())
+        if not c:
+            raise FootageError(f"no usable clip for '{s['query']}'")
+        cands.append(c)
+    picks, taken, paths, credits = _choose(post, cands, cfg), set(), [], []
+    for i, c in enumerate(cands):
+        order = [c[picks[i]]] + [v for k, v in enumerate(c) if k != picks[i]]
+        v = next((v for v in order if v["id"] not in taken), None)
+        if not v:
+            raise FootageError(f"no unused clip for '{post['shots'][i]['query']}'")
+        taken.add(v["id"])
+        p = work / f"clip{i}.mp4"
+        with requests.get(_best_file(v)["link"], stream=True, timeout=120) as r:
+            r.raise_for_status()
+            with open(p, "wb") as fh:
+                for chunk in r.iter_content(1 << 16):
+                    fh.write(chunk)
+        paths.append(p)
+        credits.append({"id": v["id"], "url": v.get("url"), "by": (v.get("user") or {}).get("name")})
+        print(f"[footage] shot {i}: '{post['shots'][i]['query']}' -> {v.get('url')}")
+    post["_clips"] = credits
+    return paths
+
+
+# ====================================================================== cutting
+GRADE = "eq=contrast=1.03:saturation=0.96"   # just enough to make clips from different cameras sit together
+
+
+def _duration(p: Path) -> float:
+    import re
+    m = re.search(r"Duration: (\d+):(\d+):([\d.]+)", subprocess.run([FFMPEG, "-i", str(p)], capture_output=True, text=True).stderr)
+    return int(m[1]) * 3600 + int(m[2]) * 60 + float(m[3]) if m else 0.0
+
+
+def cut_frames(clips: list[Path], tl: dict, fps: int, out: Path) -> list[Path]:
+    """Cuts every clip to its shot. Shots over 3.4 s get a punch-in half way, so the picture keeps changing."""
+    out.mkdir(parents=True, exist_ok=True)
+    total, frames = round(tl["total"] * fps), []
+    starts = [round(s["start"] * fps) for s in tl["shots"]] + [total]
+    for i, clip in enumerate(clips):
+        n = starts[i + 1] - starts[i]
+        ss = max(0.0, min((_duration(clip) - n / fps) * 0.35, 4.0))
+        parts = [(n, 1.0)] if n / fps <= 3.4 else [(n // 2, 1.0), (n - n // 2, 1.16)]
+        got, last = 0, None
+        for k, (m, zoom) in enumerate(parts):
+            zw, zh = int(W * zoom) // 2 * 2, int(H * zoom) // 2 * 2
+            subprocess.run([FFMPEG, "-y", "-v", "error", "-ss", f"{ss + got / fps:.3f}", "-i", str(clip), "-an", "-vf",
+                            f"fps={fps},scale={zw}:{zh}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H}:(iw-{W})/2:(ih-{H})*0.4,{GRADE}",
+                            "-frames:v", str(m), "-q:v", "2", str(out / f"s{i:02d}_{k}_%04d.jpg")], check=True)
+            files = sorted(out.glob(f"s{i:02d}_{k}_*.jpg"))[:m]
+            last = files[-1] if files else last
+            if last is None:
+                raise FootageError(f"clip {i} could not be decoded")
+            frames += files + [last] * (m - len(files))
+            got += m
+    return frames
+
+
+def render_footage_reel(post: dict, cfg: dict, out: Path, work: Path, seed: int, vo: dict | None = None,
+                        history: list | None = None, clips: list[Path] | None = None) -> Path:
+    from .light import pick_light_palette
+    from .story import build_timeline, encode_story
+    # smooth cadence: most stock is 24/25/30 fps, 30 keeps movement natural on phones
+    fps = 30
+    pal_name, pal = pick_light_palette(cfg, random.Random(seed))
+    tl = build_timeline(post, vo)
+    recent = {c.get("id") for h in (history or [])[-60:] for c in ((h.get("plan") or {}).get("clips") or [])}
+    clips = clips or find_clips(post, tl, cfg, work, recent)
+    post["_plan"] = {"style": LOOK, "look": LOOK, "theme": "light", "palette": pal_name, "business": post["business"],
+                     "story_type": post.get("story_type"), "clips": post.get("_clips", [])}
+    print(f"[footage] {post.get('story_type')} | {len(clips)} filmed clips, {tl['total']:.1f}s")
+    frames = cut_frames(clips, tl, fps, work / "cut")
+    return encode_story(post, cfg, tl, pal, fps, frames, out, work, seed, vo)

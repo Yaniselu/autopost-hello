@@ -50,7 +50,7 @@ const DEFAULT_SETTINGS = {
 
 const VOICES = ["auto", "en-US-AndrewMultilingualNeural", "en-US-AvaMultilingualNeural", "en-US-BrianMultilingualNeural", "en-US-EmmaMultilingualNeural"];
 const ALL_STYLES = ["pixel_art", "chalkboard", "glow_sketch", "ps2", "comic", "flat_vector", "minimal_line", "cgi_motion", "lego",
-  "explainer_3d", "cinematic", "liquid_glass"];
+  "explainer_3d", "cinematic", "liquid_glass", "real_footage"];
 const BUSINESSES = ["salon", "cafe", "clinic", "restaurant", "store", "gym"];
 const PALETTES = ["random", "aurora", "sunset", "ocean", "neon", "mint", "cobalt", "tangerine", "emerald", "violet", "coral"];
 const SECRET_NAMES = ["GEMINI_API_KEY", "IG_USER_ID", "IG_ACCESS_TOKEN", "FB_PAGE_ID", "BLOB_READ_WRITE_TOKEN", "PEXELS_API_KEY", "GROQ_API_KEY"];

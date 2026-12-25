@@ -180,9 +180,10 @@ a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
       <div id="igChoose"></div>
       <button class="primary small" id="igConnect">Conectează Instagram</button>
 
-      <div id="pexelsBox" class="hidden">
+      <div id="pexelsBox">
         <div style="height:10px"></div>
         <label>Cheia Pexels <span id="pexelsState"></span></label>
+        <p class="sub">Gratuită, pentru stilul „Filmat real”. O iei de pe <a href="https://www.pexels.com/api/" target="_blank" rel="noopener">pexels.com/api</a>.</p>
         <div class="row" style="flex-wrap:nowrap">
           <input type="password" id="pexelsKey" placeholder="cheie Pexels">
           <button class="small" id="pexelsSave">Salvează</button>
@@ -262,7 +263,7 @@ a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
           </div>
           <div class="two">
             <div><label>Stil video</label>
-              <select id="style"><option value="rotate">🔁 Rotație: câte unul din fiecare stil bifat, apoi mai des ce merge</option><option value="pixel_art">👾 Pixel art</option><option value="chalkboard">🖍 Chalkboard</option><option value="glow_sketch">✨ Glow sketch</option><option value="ps2">🎮 PS2</option><option value="comic">💥 Comic</option><option value="flat_vector">🟦 Flat vector</option><option value="minimal_line">✏️ Minimal line</option><option value="cgi_motion">🎬 CGI motion</option><option value="lego">🧱 LEGO-style</option><option value="explainer_3d">🏙 Explainer 3D</option><option value="cinematic">📱 Cinematic 3D (iPhone + Mac)</option><option value="liquid_glass">🫧 Liquid Glass</option></select></div>
+              <select id="style"><option value="real_footage">🎥 Filmat real (clipuri filmate, cere cheia Pexels)</option><option value="rotate">🔁 Rotație: câte unul din fiecare stil bifat, apoi mai des ce merge</option><option value="pixel_art">👾 Pixel art</option><option value="chalkboard">🖍 Chalkboard</option><option value="glow_sketch">✨ Glow sketch</option><option value="ps2">🎮 PS2</option><option value="comic">💥 Comic</option><option value="flat_vector">🟦 Flat vector</option><option value="minimal_line">✏️ Minimal line</option><option value="cgi_motion">🎬 CGI motion</option><option value="lego">🧱 LEGO-style</option><option value="explainer_3d">🏙 Explainer 3D</option><option value="cinematic">📱 Cinematic 3D (iPhone + Mac)</option><option value="liquid_glass">🫧 Liquid Glass</option></select></div>
             <div><label>Culori</label>
               <select id="palette">
                 <option value="random">🎲 Diferite la fiecare video</option><option value="aurora">Aurora (cyan, mov, roz)</option>
@@ -568,12 +569,11 @@ function fillSettings(s) {
   $("bName").value = s.brand.name; $("bHandle").value = s.brand.handle; $("bDesc").value = s.brand.description;
   $("bAudience").value = s.brand.audience; $("bTone").value = s.brand.tone; $("bCta").value = s.brand.call_to_action;
   $("pillars").value = s.content_pillars.join("\n");
-  $("pexelsBox").classList.toggle("hidden", s.video.background !== "pexels");
   const v = s.voice || {}; $("voiceName").value = v.voice || "auto"; $("voiceRate").value = v.rate || "+6%";
   const au = s.audio || {}; $("sfxOn").value = au.sfx === false ? "0" : "1";
   $("musicVol").value = Math.round((au.music_volume ?? 0.55) * 100); $("musicVal").textContent = $("musicVol").value + "%";
   $("altCar").value = s.alternate_carousel === false ? "0" : "1";
-  const en = s.video.styles || Object.keys(STYLES_UI);
+  const en = s.video.styles || Object.keys(STYLES_UI).filter((k) => k !== "real_footage");
   $("styleChecks").replaceChildren(...Object.entries(STYLES_UI).map(([k, n]) => {
     const c = el("input", { type: "checkbox", value: k }); c.checked = en.includes(k);
     return el("label", {}, c, n);
@@ -584,10 +584,9 @@ function fillSettings(s) {
     return el("label", {}, c, n);
   }));
 }
-const STYLES_UI = {"pixel_art": "👾 Pixel art", "chalkboard": "🖍 Chalkboard", "glow_sketch": "✨ Glow sketch", "ps2": "🎮 PS2", "comic": "💥 Comic", "flat_vector": "🟦 Flat vector", "minimal_line": "✏️ Minimal line", "cgi_motion": "🎬 CGI motion", "lego": "🧱 LEGO-style", "explainer_3d": "🏙 Explainer 3D", "cinematic": "📱 Cinematic 3D (iPhone + Mac)", "liquid_glass": "🫧 Liquid Glass"};
+const STYLES_UI = {"pixel_art": "👾 Pixel art", "chalkboard": "🖍 Chalkboard", "glow_sketch": "✨ Glow sketch", "ps2": "🎮 PS2", "comic": "💥 Comic", "flat_vector": "🟦 Flat vector", "minimal_line": "✏️ Minimal line", "cgi_motion": "🎬 CGI motion", "lego": "🧱 LEGO-style", "explainer_3d": "🏙 Explainer 3D", "cinematic": "📱 Cinematic 3D (iPhone + Mac)", "liquid_glass": "🫧 Liquid Glass", "real_footage": "🎥 Filmat real"};
 const BIZ = { salon: "💇 Salon", cafe: "☕ Cafenea", clinic: "🩺 Clinică", restaurant: "🍝 Restaurant", store: "🛍 Magazin", gym: "🏋️ Sală de sport" };
 $("musicVol").oninput = () => { $("musicVal").textContent = $("musicVol").value + "%"; };
-$("background").onchange = () => $("pexelsBox").classList.toggle("hidden", $("background").value !== "pexels");
 const LISTS = ["times", "carousel_times", "story_times"];
 let draft = { times: [], carousel_times: [], story_times: [] };
 function drawTimes() {

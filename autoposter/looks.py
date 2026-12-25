@@ -75,6 +75,7 @@ def skin(look: str, accent) -> dict:
         "minimal_line": {"fill": (255, 255, 255, 255), "radius": 1.0, "border": (3, INK), "soft": False,
                          "cap": {"fill": INK, "stroke": (251, 250, 247), "sw": 7, "size": 120, "upper": False, "glow": None}},
         "flat_vector": {"soft": False, "hard": (0, 12, (0, 0, 0, 38))},
+        "real_footage": {"fill": (18, 18, 22, 228), "ink": WHITE, "cap": {"fill": WHITE, "stroke": (12, 12, 14), "sw": 6, "size": 108, "upper": False, "glow": None}, "hl": (255, 221, 64)},
         "cgi_motion": {"fill": (16, 17, 22, 218), "border": (2, (255, 255, 255, 70)), "ink": WHITE},
         "lego": {"fill": (255, 255, 255, 255), "radius": 0.55, "border": (5, (32, 32, 32)), "hard": (0, 9, (150, 22, 22)), "soft": False,
                  "cap": {"fill": (242, 205, 55), "stroke": (30, 30, 30), "sw": 10, "size": 132, "upper": True, "glow": None}},

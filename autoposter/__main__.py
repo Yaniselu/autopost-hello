@@ -49,7 +49,7 @@ def _reel_as_slides(post: dict) -> dict:
 
 from .looks import STORY_LOOKS  # noqa: E402
 
-ALL_STYLES = STORY_LOOKS + ["cinematic", "liquid_glass"]   # 10 story looks + the original two
+ALL_STYLES = STORY_LOOKS + ["cinematic", "liquid_glass", "real_footage"]   # 10 story looks, the original two, filmed clips
 
 
 def _style_of(h: dict) -> str | None:
@@ -63,9 +63,14 @@ def pick_style(cfg: dict, history: list) -> str:
     if cfg.get("_force_style") in ALL_STYLES:
         return cfg["_force_style"]
     style = cfg["video"].get("style", "rotate")
+    from .footage import available
+    if style == "real_footage" and not available():
+        print("[reel] real footage needs PEXELS_API_KEY -> using the style rotation")
+        style = "rotate"
     if style != "rotate":
         return "explainer_3d" if style == "story" else style
-    enabled = [s for s in (cfg["video"].get("styles") or ALL_STYLES) if s in ALL_STYLES] or ALL_STYLES
+    drawn = [s for s in ALL_STYLES if s != "real_footage"]   # filmed reels only when chosen explicitly
+    enabled = [s for s in (cfg["video"].get("styles") or drawn) if s in ALL_STYLES and (s != "real_footage" or available())] or drawn
     reels = [h for h in history if h.get("type", "reel") == "reel" and h.get("status") in ("posted", "test")]
     last = {}
     for i, h in enumerate(reels):
@@ -190,7 +195,25 @@ def run_job(cfg: dict, kind: str, mode: str) -> dict:
         elif kind == "reel":
             style = pick_style(cfg, history)
             print(f"[reel] style: {style}")
-            if style == "story" or style in STORY_LOOKS:
+            video = None
+            if style == "real_footage":
+                try:
+                    from .footage import FootageError, available, generate_footage_story, render_footage_reel
+                    from .story import make_story_voice
+                    if not available():
+                        raise FootageError("PEXELS_API_KEY is missing")
+                    post = generate_footage_story(cfg, history)
+                    vo = make_story_voice(post, cfg, seed, work, history)
+                    video = render_footage_reel(post, cfg, OUTPUT / f"reel-{stamp}.mp4", work, seed, vo, history)
+                except Exception as e:  # noqa: BLE001
+                    if mode != "scheduled":   # a manual test must show the real problem, not a different style
+                        raise
+                    from .llm import redact
+                    print(f"[footage] failed ({redact(e)}) -> 3D reel instead")
+                    style = "explainer_3d"
+            if video:
+                pass
+            elif style == "story" or style in STORY_LOOKS:
                 from .story import generate_story, make_story_voice
                 post = generate_story(cfg, history)
             else:
@@ -199,14 +222,16 @@ def run_job(cfg: dict, kind: str, mode: str) -> dict:
             entry.update(topic=post["topic"], pillar=post.get("pillar"), hook=post["hook"], caption=caption,
                          hook_type=post.get("hook_type"), hook_options=post.get("hook_options"), style=style)
             prev = next((h.get("plan") for h in reversed(history) if h.get("plan") and h["plan"].get("hook")), None)
-            if style == "story" or style in STORY_LOOKS:
+            if video:
+                pass
+            elif style == "story" or style in STORY_LOOKS:
                 vo = make_story_voice(post, cfg, seed, work, history)
             else:
                 from .voice import make_voiceover
                 vo = make_voiceover(post, cfg, seed, work, history)
             if vo:
                 entry["voice"] = vo["voice"]
-            video = render_reel(post, cfg, OUTPUT / f"reel-{stamp}.mp4", work, seed, prev, style, vo)
+            video = video or render_reel(post, cfg, OUTPUT / f"reel-{stamp}.mp4", work, seed, prev, style, vo)
             if post.get("_plan"):
                 entry["plan"] = post["_plan"]
             pal = (post.get("_plan") or {}).get("palette")
