@@ -15061,5 +15061,77 @@
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261225-233424-dj3BCMPPH5wxDacaQBKwGByA7iQSj8.mp4",
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261225-233424-rICJyKo6remE3FptIkr2AmIMwE2pok.jpg"
   ]
+ },
+ {
+  "time": "2026-12-26T01:43+02:00",
+  "type": "reel",
+  "mode": "test",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/51865888702",
+  "topic": "one-minute fixes that make a business look more professional online",
+  "pillar": "one-minute fixes that make a business look more professional online",
+  "hook": "Why do website visitors leave without booking?",
+  "caption": "First impressions happen before a guest ever walks through your doors. When simple questions get answered immediately, your business looks established and reliable.\nWhat is the question your website gets asked most often?\nComment DEMO and we'll send you a free demo in DM.\n\n#restaurants #smallbusinessowner #hospitality #customerexperience #websitetips",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Most guests judge your service before arriving.",
+    "type": "bold_claim"
+   },
+   {
+    "text": "Why do website visitors leave without booking?",
+    "type": "question"
+   },
+   {
+    "text": "Your slowest reply decides where people eat.",
+    "type": "pain"
+   }
+  ],
+  "style": "real_footage",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "plan": {
+   "style": "real_footage",
+   "look": "real_footage",
+   "theme": "light",
+   "palette": "coral",
+   "business": "restaurant",
+   "story_type": "before_after",
+   "clips": [
+    {
+     "id": "pixabay-204529",
+     "url": "https://pixabay.com/videos/id-204529/",
+     "by": "conte_public"
+    },
+    {
+     "id": "pixabay-71119",
+     "url": "https://pixabay.com/videos/id-71119/",
+     "by": "Engin_Akyurt"
+    },
+    {
+     "id": "pixabay-205519",
+     "url": "https://pixabay.com/videos/id-205519/",
+     "by": "conte_public"
+    },
+    {
+     "id": "pixabay-215189",
+     "url": "https://pixabay.com/videos/id-215189/",
+     "by": "conte_public"
+    },
+    {
+     "id": "pixabay-130650",
+     "url": "https://pixabay.com/videos/id-130650/",
+     "by": "SYG_Anime"
+    },
+    {
+     "id": "pixabay-181546",
+     "url": "https://pixabay.com/videos/id-181546/",
+     "by": "32215527"
+    }
+   ]
+  },
+  "status": "test",
+  "previews": [
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261225-234327-ovnHKqNmtJQFJtnU1QB36r9jFxxo7m.mp4",
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261225-234327-3a4i0mSRgEGc74UBZhHBywUtofqisv.jpg"
+  ]
  }
 ]
