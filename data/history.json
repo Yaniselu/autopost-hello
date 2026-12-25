@@ -14033,5 +14033,72 @@
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261225-221019-OOQmqSwvUZIFovQrtMqy3B8izD7YDt.mp4",
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261225-221019-IHrLEgwj6C8A4eYs1pgJRk9OlgDd5v.jpg"
   ]
+ },
+ {
+  "time": "2026-12-26T00:14+02:00",
+  "type": "reel",
+  "mode": "test",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/51855811609",
+  "topic": "what happens behind the scenes when an AI assistant answers a customer",
+  "pillar": "what happens behind the scenes when an AI assistant answers a customer",
+  "hook": "How do some shops reply in one second?",
+  "caption": "Ever wonder who replies when you are busy baking?\nYour website can answer and book clients while you sleep.\nComment DEMO and we'll send you a free demo in DM.\n\n#smallbusiness #bakerylife #businessautomation #shopowner #entrepreneur",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Ever wonder who replies when you are busy?",
+    "type": "curiosity"
+   },
+   {
+    "text": "POV: A customer texts you at midnight",
+    "type": "pain"
+   },
+   {
+    "text": "How do some shops reply in one second?",
+    "type": "question"
+   }
+  ],
+  "style": "real_footage",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "plan": {
+   "style": "real_footage",
+   "look": "real_footage",
+   "theme": "light",
+   "palette": "coral",
+   "business": "bakery",
+   "story_type": "day",
+   "clips": [
+    {
+     "id": "pixabay-49549",
+     "url": "https://pixabay.com/videos/id-49549/",
+     "by": "x_OI"
+    },
+    {
+     "id": "pixabay-204527",
+     "url": "https://pixabay.com/videos/id-204527/",
+     "by": "conte_public"
+    },
+    {
+     "id": "pixabay-61704",
+     "url": "https://pixabay.com/videos/id-61704/",
+     "by": "Engin_Akyurt"
+    },
+    {
+     "id": "pixabay-209424",
+     "url": "https://pixabay.com/videos/id-209424/",
+     "by": "NGUYENTHONG7997"
+    },
+    {
+     "id": "pixabay-154829",
+     "url": "https://pixabay.com/videos/id-154829/",
+     "by": "Amorn_mimi"
+    }
+   ]
+  },
+  "status": "test",
+  "previews": [
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261225-221424-CVEg0afbDLVM1cUO3WKHXifg2sNj95.mp4",
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261225-221424-IfOyVa9jRsrWLRs21BNLXHR7CNuORp.jpg"
+  ]
  }
 ]
