@@ -60,7 +60,7 @@ SHOTS: 6 or 7, each one clip. Per shot:
   {{"type":"chat","messages":[{{"from":"customer"|"ai","text":"max 9 words"}},...],"badge":"max 5 words"}} |
   {{"type":"checklist","title":"max 4 words","items":["max 5 words",...]}} | {{"type":"timer","label":"max 3 words","from":"4 hours","to":"30 sec"}}
   (checklist = GOOD things that get done, each one is ticked green; never list problems or missing things in it)
-  (timer = a wait getting SHORTER, slow way first; never use it to count up)
+  (timer = a wait getting SHORTER, slow way first; only on the shot whose line is about the instant answer, never on a line about the problem)
 - The FIRST line is the headline, shown large (4-8 words): a calm, surprising truth, not a gimmick. Its clip has clear movement or a strong face.
 - The LAST shot is a calm, happy moment in the same kind of business (owner closing up, serving a customer, drinking coffee) with the call to action: {cta_rule}.
 
@@ -513,7 +513,7 @@ def _download(post: dict, cands: list, picks: list, work: Path) -> list[Path]:
 
 # ====================================================================== cutting
 # the same film look on every clip: soft contrast, slightly cool shadows, warm highlights, fine grain
-LOOKUP = ("curves=master='0/0.018 0.25/0.225 0.5/0.505 0.78/0.80 1/0.975':red='0/0 0.25/0.24 0.75/0.765 1/1':blue='0/0.022 0.3/0.305 0.75/0.735 1/0.965',"
+LOOKUP = ("curves=master='0/0.018 0.25/0.225 0.5/0.505 0.78/0.82 1/0.99':red='0/0 0.25/0.24 0.75/0.765 1/1':blue='0/0.022 0.3/0.305 0.75/0.735 1/0.965',"
           "vignette=PI/8,noise=alls=5:allf=t")
 
 
@@ -522,12 +522,12 @@ def _grade(a: np.ndarray) -> str:
     p = a.reshape(-1, 3) / 255.0
     lum = p @ np.array((0.2126, 0.7152, 0.0722), np.float32)
     mean = float(np.clip(lum.mean(), 0.04, 0.96))
-    gamma = float(np.clip((np.log(mean) / np.log(0.46)) ** 0.55, 0.80, 1.45))
+    gamma = float(np.clip((np.log(mean) / np.log(0.46)) ** 0.55, 0.97, 1.45))
     mid = p[(lum > 0.12) & (lum < 0.92)]
     avg = mid.mean(axis=0) if len(mid) > 500 else np.ones(3) * 0.5
     wb = np.clip((avg.mean() / np.maximum(avg, 1e-3)) ** 0.4, 0.90, 1.12)
     sat_now = float((p.max(axis=1) - p.min(axis=1)).mean())
-    sat = float(np.clip((0.20 / max(sat_now, 0.02)) ** 0.45, 0.72, 1.18))
+    sat = float(np.clip((0.25 / max(sat_now, 0.02)) ** 0.45, 0.85, 1.25))
     return (f"colorchannelmixer=rr={wb[0]:.3f}:gg={wb[1]:.3f}:bb={wb[2]:.3f},eq=gamma={gamma:.3f}:saturation={sat:.3f},{LOOKUP}")
 
 

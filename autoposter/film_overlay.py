@@ -64,7 +64,7 @@ class FilmOverlay:
         self.phrases = self._phrases(post, tl, words)
         y = np.linspace(0, 1, H, dtype=np.float32)
         top = np.clip(1 - y / 0.16, 0, 1) ** 1.6 * 0.38
-        self.scrim_soft = (1 - np.maximum(top, np.clip((y - 0.46) / 0.40, 0, 1) ** 1.25 * 0.58))[:, None, None]
+        self.scrim_soft = (1 - np.maximum(top, np.clip((y - 0.50) / 0.34, 0, 1) ** 1.2 * 0.56))[:, None, None]
         self.scrim_hook = (1 - np.maximum(top, np.clip((y - 0.32) / 0.42, 0, 1) ** 1.2 * 0.68))[:, None, None]
         self.bug = self._bug()
         self.end = self._end_layers()
