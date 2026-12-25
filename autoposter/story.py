@@ -1137,6 +1137,16 @@ class StoryOverlay:
         s = shots[si]
         lt, d = t - s["start"], s["dur"]
         f = np.asarray(img).copy()
+        # motion blur: blend with the previous rendered frame of the same shot (like a 180-degree shutter)
+        prev = Path(frame_path).with_name(f"{i - 1:05d}{Path(frame_path).suffix}")
+        if lt > 1.5 / self.fps and prev.exists():
+            try:
+                pim = Image.open(prev).transpose(Image.FLIP_TOP_BOTTOM)
+                if pim.size != (W, H):
+                    pim = pim.resize((W, H), Image.BICUBIC)
+                f = (f.astype(np.float32) * 0.68 + np.asarray(pim, np.float32) * 0.32).astype(np.uint8)
+            except OSError:
+                pass
         if s.get("transition") == "zoom" and lt < 0.35:
             z = 1 + 0.18 * (1 - ease_out_cubic(lt / 0.35))
             cw, ch = int(W / z), int(H / z)

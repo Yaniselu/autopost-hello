@@ -31,6 +31,14 @@ GROWTH RULES (this account lost followers by posting too much, too long and alwa
   "Your website is losing you money here", "Stop replying to this message by hand". Bad: long abstract sentences.
 - Short is better: people decide in 1-2 seconds and most leave after 10. Cut every word you can.
 - Vary the topics: never the same pain twice in a row (not always languages, not always "midnight messages").
+- What the top short-form accounts do (learn the pattern, never copy their content):
+  * The hook lands in the first 1.5 seconds: the problem is SHOWN at once (a phone buzzing, an angry customer,
+    a full inbox), no intro, no logo, no "hi guys". Instagram now measures the skip rate in the first 3 seconds.
+  * Something changes every 2-3 seconds: a new place, a new angle, a number appears, a reaction. No long static moment.
+  * Proven formats: before vs after; POV; "3 signs you..."; "stop doing X, do Y"; myth vs truth; a tiny story with a
+    twist; one surprising number. Rotate them.
+  * Open loop: the hook promises something the ending pays off, so people watch to the end (and rewatch).
+  * The ending gives a reason to comment (a question or a free thing for a keyword) and a reason to save (a tip list).
 
 WHAT PERFORMED BEST on this account so far (measured views/saves/shares - lean into it):
 {learned}

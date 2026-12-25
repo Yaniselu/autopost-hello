@@ -12,6 +12,7 @@ import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { BokehPass } from "three/addons/postprocessing/BokehPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { Reflector } from "three/addons/objects/Reflector.js";
 
 const $ = (id) => document.getElementById(id);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -49,7 +50,12 @@ function mat(c, o = {}) {
   if (MODE === "toon" || MODE === "toon2") return new THREE.MeshToonMaterial({ ...base, ...emi, gradientMap: MODE === "toon" ? GRAD3 : GRAD2 });
   if (MODE === "ps2") return new THREE.MeshLambertMaterial({ ...base, ...emi, flatShading: true });
   if (MODE === "lego") return new THREE.MeshPhysicalMaterial({ ...base, ...emi, roughness: o.map ? 0.5 : 0.32, metalness: 0, clearcoat: 0.55, clearcoatRoughness: 0.22 });
-  return new THREE.MeshStandardMaterial({ ...base, ...emi, roughness: o.r ?? 0.78, metalness: o.m ?? 0 });
+  const r = o.r ?? 0.78, m = o.m ?? 0;
+  if (MODE === "std" || MODE === "cgi") {
+    const gloss = o.cc ?? (m >= 0.3 || r <= 0.36 ? 0.6 : 0);
+    return new THREE.MeshPhysicalMaterial({ ...base, ...emi, roughness: r, metalness: m, clearcoat: gloss, clearcoatRoughness: 0.18, envMapIntensity: 1.0 });
+  }
+  return new THREE.MeshStandardMaterial({ ...base, ...emi, roughness: r, metalness: m });
 }
 function add(parent, geo, m, x = 0, y = 0, z = 0, cast = true) {
   const me = new THREE.Mesh(geo, m); me.position.set(x, y, z); me.castShadow = cast; me.receiveShadow = true; parent.add(me); return me;
@@ -65,6 +71,141 @@ function rr(x, X, Y, w, h, r) { x.beginPath(); x.roundRect(X, Y, w, h, r); }
 const hex = (c) => "#" + new THREE.Color(c).getHexString();
 function group(parent, x = 0, y = 0, z = 0) { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; }
 function sprite(tex, w, h) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthWrite: false, depthTest: false })); s.scale.set(w, h, 1); s.renderOrder = 20; s.visible = false; scene.add(s); return s; }
+
+// ================================================================== RENDERING FX
+// PBR detail (normal maps, clearcoat), image-based lighting, planar reflections, volumetric light shafts,
+// GPU particles (dust in the light), contact shadows, interior-mapped windows, HDR bloom.
+const FX3D = () => MODE !== "flat";
+const _nm = {};
+function normalTex(kind, rep = 4) {
+  const key = kind + rep;
+  if (_nm[key]) return _nm[key];
+  const N = 256, h = new Float32Array(N * N), rnd = rng(hash(kind));
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    let v = 0;
+    if (kind === "tiles") v = (x % 64 < 3 || y % 64 < 3) ? -1 : 0.15 * Math.sin(x * 0.7) * Math.sin(y * 0.5);
+    else if (kind === "wood") v = Math.sin(y * 0.35 + Math.sin(x * 0.03) * 3) * 0.5 + ((y % 32) < 1 ? -1 : 0);
+    else if (kind === "fabric") v = (Math.sin(x * 1.6) + Math.sin(y * 1.6)) * 0.35;
+    else if (kind === "brick") v = ((y % 32) < 2 || ((x + (Math.floor(y / 32) % 2) * 32) % 64) < 2) ? -1 : 0.1;
+    else v = 0;
+    h[y * N + x] = v + (rnd() - 0.5) * (kind === "plaster" || kind === "sand" ? 0.9 : 0.12);
+  }
+  if (kind === "plaster" || kind === "sand") { for (let p = 0; p < 2; p++) for (let i = N + 1; i < N * N - N - 1; i++) h[i] = (h[i] * 4 + h[i - 1] + h[i + 1] + h[i - N] + h[i + N]) / 8; }
+  const c = document.createElement("canvas"); c.width = c.height = N; const x2 = c.getContext("2d"); const img = x2.createImageData(N, N);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const i = y * N + x, dx = h[y * N + ((x + 1) % N)] - h[y * N + ((x - 1 + N) % N)], dy = h[((y + 1) % N) * N + x] - h[((y - 1 + N) % N) * N + x];
+    const s = kind === "plaster" || kind === "sand" ? 2.5 : 1.2, nx = -dx * s, ny = -dy * s, nz = 1, l = Math.hypot(nx, ny, nz);
+    img.data.set([((nx / l) * 0.5 + 0.5) * 255, ((ny / l) * 0.5 + 0.5) * 255, ((nz / l) * 0.5 + 0.5) * 255, 255], i * 4);
+  }
+  x2.putImageData(img, 0, 0);
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); _nm[key] = t; return t;
+}
+function addNormal(m, kind, rep = 4, strength = 0.6) {
+  if (!FX3D() || !m || !("normalMap" in m) || MODE === "toon" || MODE === "toon2" || MODE === "ps2") return m;
+  m.normalMap = normalTex(kind, rep); m.normalScale = new THREE.Vector2(strength, strength); m.needsUpdate = true; return m;
+}
+
+// contact shadows: soft dark decals where furniture, cars and props touch the ground
+let _cblob = null;
+function contactShadow(parent, x, z, w, d, y = 0.008, o = 0.5) {
+  if (!FX3D()) return null;
+  if (!_cblob) _cblob = canvasTex(128, 128, (c) => { const g = c.createRadialGradient(64, 64, 6, 64, 64, 62); g.addColorStop(0, "rgba(15,12,10,.7)"); g.addColorStop(0.6, "rgba(15,12,10,.3)"); g.addColorStop(1, "rgba(15,12,10,0)"); c.fillStyle = g; c.fillRect(0, 0, 128, 128); });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: _cblob, transparent: true, depthWrite: false, opacity: o }));
+  m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); m.renderOrder = 1; parent.add(m); return m;
+}
+
+// volumetric light: additive cones with soft edges and a vertical falloff (fake god rays)
+const shaftMat = (color, o) => new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false,
+  uniforms: { col: { value: new THREE.Color(color) }, op: { value: o }, t: { value: 0 } },
+  vertexShader: "varying vec3 vN; varying vec3 vV; varying float vY; void main(){ vec4 wp = modelMatrix*vec4(position,1.); vN = normalize(mat3(modelMatrix)*normal); vV = normalize(cameraPosition-wp.xyz); vY = uv.y; gl_Position = projectionMatrix*viewMatrix*wp; }",
+  fragmentShader: "uniform vec3 col; uniform float op; uniform float t; varying vec3 vN; varying vec3 vV; varying float vY; void main(){ float rim = pow(abs(dot(normalize(vN), normalize(vV))), 1.6); float fall = smoothstep(0.0, 1.0, vY); float flick = 0.92 + 0.08*sin(t*2.3 + vY*6.); gl_FragColor = vec4(col * rim * fall * op * flick, 1.0); }",
+});
+const SHAFTS = [];
+function lightShaft(parent, x, y, z, h, r, color = 0xfff1d6, o = 0.16, nightOnly = false) {
+  if (!FX3D()) return null;
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.18, r, h, 28, 1, true), shaftMat(color, o));
+  m.position.set(x, y - h / 2, z); m.renderOrder = 5; m.userData.night = nightOnly; parent.add(m); SHAFTS.push(m); return m;
+}
+
+// planar reflections under semi-transparent floors (shiny floors, wet roads)
+const REFLECTORS = [];
+function reflectFloor(floorMesh, x, y, z, w, d, through = 0.18, onlyRain = false) {
+  if (!FX3D() || MODE === "ps2" || !floorMesh) return null;
+  const rf = new Reflector(new THREE.PlaneGeometry(w, d), { textureWidth: 384, textureHeight: 384, color: 0x9a9a9a, clipBias: 0.003 });
+  rf.rotation.x = -Math.PI / 2; rf.position.set(x, y - 0.004, z); scene.add(rf);
+  const fm = floorMesh.material; fm.transparent = true; fm.opacity = 1 - through; fm.depthWrite = true; fm.needsUpdate = true;
+  rf.userData = { onlyRain, floor: floorMesh, through }; REFLECTORS.push(rf); return rf;
+}
+
+// GPU particles: dust motes drifting in the light, computed entirely in the vertex shader
+function buildDust() {
+  if (!FX3D()) return;
+  const n = 1400, pos = new Float32Array(n * 3), seed = new Float32Array(n);
+  for (let i = 0; i < n; i++) { pos.set([R() * 2 - 1, R(), R() * 2 - 1], i * 3); seed[i] = R() * 100; }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("seed", new THREE.BufferAttribute(seed, 1));
+  FX.dust = new THREE.Points(g, new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false,
+    uniforms: { t: { value: 0 }, center: { value: new THREE.Vector3() }, size: { value: new THREE.Vector3(5, 3.2, 5) }, col: { value: new THREE.Color(0xfff3dc) }, amt: { value: 0.55 } },
+    vertexShader: "attribute float seed; uniform float t; uniform vec3 center; uniform vec3 size; varying float vA; void main(){ vec3 p = position; p.x += sin(t*0.21 + seed)*0.06 + t*0.012; p.y = fract(p.y + t*0.015 + sin(seed)*0.1); p.z += cos(t*0.17 + seed*1.3)*0.06; p.x = fract(p.x*0.5+0.5)*2.-1.; vec3 w = center + vec3(p.x*size.x, p.y*size.y, p.z*size.z); vec4 mv = viewMatrix*vec4(w,1.); gl_Position = projectionMatrix*mv; gl_PointSize = (2.0 + 2.5*fract(seed*7.13)) * (6.0 / -mv.z); vA = 0.45 + 0.55*sin(t*1.7 + seed*3.0); }",
+    fragmentShader: "uniform vec3 col; uniform float amt; varying float vA; void main(){ vec2 c = gl_PointCoord - 0.5; float d = dot(c,c); if (d > 0.25) discard; gl_FragColor = vec4(col * (1.0 - d*4.0) * vA * amt, 1.0); }",
+  }));
+  FX.dust.frustumCulled = false; scene.add(FX.dust);
+}
+
+// interior mapping: windows that show real-looking rooms with depth (walls, floor, ceiling, lights at night)
+let INTERIOR_MATS = [];
+function interiorMat(cols, rows, seed, base) {
+  const m = new THREE.ShaderMaterial({
+    uniforms: { cols: { value: cols }, rows: { value: rows }, seed: { value: seed }, nightK: { value: 0 }, wallC: { value: new THREE.Color(base) } },
+    vertexShader: "varying vec2 vUv; varying vec3 vView; void main(){ vUv = uv; vec4 wp = modelMatrix*vec4(position,1.); vec3 V = wp.xyz - cameraPosition; mat3 nm = mat3(modelMatrix); vec3 T = normalize(nm*vec3(1.,0.,0.)), B = normalize(nm*vec3(0.,1.,0.)), N = normalize(nm*vec3(0.,0.,1.)); vView = vec3(dot(V,T), dot(V,B), dot(V,N)); gl_Position = projectionMatrix*viewMatrix*wp; }",
+    fragmentShader: `uniform float cols; uniform float rows; uniform float seed; uniform float nightK; uniform vec3 wallC; varying vec2 vUv; varying vec3 vView;
+      float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)) + seed) * 43758.5453); }
+      void main(){
+        vec2 g = vUv * vec2(cols, rows); vec2 id = floor(g); vec2 c = fract(g);
+        if (c.x < 0.16 || c.x > 0.84 || c.y < 0.14 || c.y > 0.8) { gl_FragColor = vec4(wallC * (0.92 + 0.08*h(id)), 1.0); return; }
+        vec2 w = vec2((c.x - 0.16) / 0.68, (c.y - 0.14) / 0.66);
+        vec3 d = normalize(vec3(vView.x, vView.y, -abs(vView.z)));
+        vec3 p = vec3(w * 2.0 - 1.0, 1.0);
+        vec3 tt = vec3((sign(d.x) - p.x) / d.x, (sign(d.y) - p.y) / d.y, (-1.0 - p.z) / d.z);
+        float t = min(min(tt.x, tt.y), tt.z); vec3 q = p + d * t;
+        float r = h(id), lit = step(0.35, h(id + 7.0));
+        vec3 room = mix(vec3(0.93,0.88,0.78), vec3(0.78,0.86,0.93), step(0.5, r));
+        vec3 col;
+        if (t == tt.z) col = room * (0.78 + 0.22 * step(0.6, fract(q.x * 1.5 + r))) ;
+        else if (t == tt.y) col = d.y < 0.0 ? vec3(0.55,0.42,0.32) : room * 1.05;
+        else col = room * 0.86;
+        float depth = (1.0 - q.z) * 0.5;
+        col *= 0.95 - depth * 0.35;
+        vec3 dayC = mix(col * 0.75, vec3(0.75,0.85,0.95), 0.25);
+        vec3 nightC = lit > 0.5 ? col * vec3(1.25,1.05,0.75) : col * 0.12;
+        vec3 outC = mix(dayC, nightC, nightK);
+        float fres = pow(1.0 - abs(normalize(vView).z), 2.0) * 0.35 * (1.0 - nightK * 0.7);
+        gl_FragColor = vec4(outC + fres, 1.0);
+      }`,
+  });
+  INTERIOR_MATS.push(m); return m;
+}
+function windowFacade(x, y, z, w, h, cols, rows, base) {
+  if (!FX3D()) return;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), interiorMat(cols, rows, R() * 50, base));
+  m.position.set(x, y, z); scene.add(m);
+}
+
+function buildFXPost(RW, RH) {
+  if (!FX3D() || composer) return;
+  composer = new EffectComposer(renderer); composer.setPixelRatio(1); composer.setSize(RW, RH);
+  composer.addPass(new RenderPass(scene, camera));
+  composer.addPass(new UnrealBloomPass(new THREE.Vector2(RW, RH), MODE === "ps2" ? 0.3 : 0.4, 0.42, MODE === "ps2" ? 1.6 : 1.45));
+  composer.addPass(new OutputPass());
+}
+function updateFX(t, night, rain) {
+  SHAFTS.forEach((s) => { s.material.uniforms.t.value = t; s.visible = !s.userData.night || night; });
+  INTERIOR_MATS.forEach((m) => (m.uniforms.nightK.value = night ? 1 : 0));
+  REFLECTORS.forEach((r) => { const on = !r.userData.onlyRain || rain; r.visible = on; const fm = r.userData.floor.material; fm.opacity = on ? 1 - r.userData.through : 1; fm.transparent = on; });
+  if (FX.dust) { FX.dust.material.uniforms.t.value = t; const L = FOCUS || camera.position; FX.dust.material.uniforms.center.value.set(L.x, (L.y || 1) - 0.6, L.z + 0.6);
+    FX.dust.material.uniforms.col.value.set(night ? 0xbcd2ff : 0xfff3dc); FX.dust.material.uniforms.amt.value = night ? 0.35 : 0.5; }
+}
 
 // ------------------------------------------------------------------ setup
 async function setup(job) {
@@ -82,7 +223,7 @@ async function setup(job) {
   renderer.shadowMap.enabled = MODE !== "flat"; renderer.shadowMap.type = THREE.PCFShadowMap;
   scene = new THREE.Scene();
   camera = new THREE.PerspectiveCamera(38, W / H, 0.1, 300);
-  if (MODE === "cgi" || MODE === "lego") { const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = MODE === "cgi" ? 0.18 : 0.3; }
+  if (MODE !== "flat") { const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = MODE === "cgi" ? 0.18 : MODE === "std" ? 0.16 : 0.22; }
   if (MODE === "cgi") {
     composer = new EffectComposer(renderer); composer.setPixelRatio(1); composer.setSize(RW, RH);
     composer.addPass(new RenderPass(scene, camera));
@@ -100,7 +241,8 @@ async function setup(job) {
   if (used.has("stage")) buildStage();
   for (const [k, fn] of Object.entries(PLACE_BUILDERS)) if (used.has(k)) fn(S);
   if (!Object.keys(SETS).length) { buildStreet(); buildShop(S); }
-  buildFX(); buildWeather(); buildCast(S);
+  buildFX(); buildWeather(); buildDust(); buildCast(S);
+  buildFXPost(RW, RH);
   if (MODE === "ps2") scene.fog = new THREE.Fog(0xc8d8e8, 14, 48);
   return { total: S.total, shots: S.shots };
 }
@@ -140,7 +282,8 @@ function buildStreet() {
   tiles.wrapS = THREE.RepeatWrapping; tiles.repeat.set(60, 1);
   add(scene, new THREE.BoxGeometry(120, WALK, 1.05), mat(0xffffff, { map: tiles }), 8, WALK / 2, 0.5, false);
   add(scene, new THREE.BoxGeometry(120, 0.12, 0.1), mat(0xd3cdc1), 8, 0.06, 1.05, false);
-  add(scene, new THREE.PlaneGeometry(120, 14), mat(0x3e424b, { r: 0.95 }), 8, 0.004, 8.1, false).rotation.x = -Math.PI / 2;
+  const road = add(scene, new THREE.PlaneGeometry(120, 14), mat(0x3e424b, { r: 0.95 }), 8, 0.004, 8.1, false); road.rotation.x = -Math.PI / 2;
+  reflectFloor(road, 8, 0.004, 8.1, 120, 14, 0.3, true);
   const dm = mat(0xf3e7b4);
   for (let x = -50; x < 66; x += 1.4) add(scene, new THREE.BoxGeometry(0.7, 0.006, 0.09), dm, x, 0.008, 3.4, false);
 }
@@ -157,10 +300,14 @@ function cutaway(x0, w, d, h, wallC, floorTex) {
   const g = group(scene, x0);
   const wall = MODE === "lego" ? mat(wallC, { map: brickTex() }) : mat(wallC);
   add(g, box(w + 0.3, FLOOR, d + 0.2, 0.01), mat(0xd9d2c4), 0, FLOOR / 2, -d / 2 + 0.05);
-  const fl = add(g, new THREE.PlaneGeometry(w - 0.1, d), mat(0xffffff, { map: floorTex, r: 0.6 }), 0, FLOOR + 0.002, -d / 2, false); fl.rotation.x = -Math.PI / 2;
+  const fl = add(g, new THREE.PlaneGeometry(w - 0.1, d), addNormal(mat(0xffffff, { map: floorTex, r: 0.5 }), "tiles", 6, 0.5), 0, FLOOR + 0.002, -d / 2, false); fl.rotation.x = -Math.PI / 2;
+  addNormal(wall, MODE === "lego" ? "brick" : "plaster", 3, 0.5);
   add(g, new THREE.BoxGeometry(w, h, 0.15), wall, 0, FLOOR + h / 2, -d - 0.02);
   for (const s of [-1, 1]) add(g, new THREE.BoxGeometry(0.16, h + 0.02, d + 0.1), wall, s * (w / 2), FLOOR + h / 2, -d / 2 + 0.03);
   add(g, new THREE.BoxGeometry(w + 0.34, 0.2, d + 0.4), mat(0xf7f1e6), 0, FLOOR + h + 0.1, -d / 2 + 0.06);
+  g.userData.floor = fl; g.userData.dims = [w, d, h];
+  reflectFloor(fl, x0, FLOOR + 0.002, -d / 2, w - 0.1, d, 0.14);
+  for (const lx of [-w / 4, w / 4]) lightShaft(g, lx, FLOOR + h, -d / 2, h, 0.9, 0xfff0d2, 0.035);
   return g;
 }
 function facade(g, w, h, signText, signCol, awningCol) {
@@ -201,7 +348,8 @@ function plant(g, x, y, z, s = 1) {
   return p;
 }
 function sofa(color, len) {
-  const g = new THREE.Group(); const m = mat(color, { r: 0.85 });
+  const g = new THREE.Group(); const m = addNormal(mat(color, { r: 0.85 }), "fabric", 6, 0.35);
+  contactShadow(g, 0, 0.02, len + 0.5, 0.95, 0.008, 0.55);
   add(g, box(len, 0.24, 0.55, 0.06), m, 0, 0.28, 0);
   add(g, box(len, 0.55, 0.16, 0.07), m, 0, 0.5, -0.22);
   for (const s of [-1, 1]) add(g, box(0.16, 0.38, 0.58, 0.06), m, s * (len / 2 - 0.02), 0.36, 0);
@@ -211,14 +359,14 @@ function sofa(color, len) {
   return g;
 }
 function chair(g, x, z, ry = 0, col = 0x2b3532) {
-  const c = group(g, x, FLOOR, z); c.rotation.y = ry;
+  const c = group(g, x, FLOOR, z); c.rotation.y = ry; contactShadow(c, 0, 0, 0.7, 0.7, 0.008, 0.45);
   add(c, cyl(0.2, 0.24, 0.04, 20), mat(0x444448, { m: 0.6, r: 0.4 }), 0, 0.02, 0); add(c, cyl(0.035, 0.035, 0.3, 10), mat(0x777777, { m: 0.7 }), 0, 0.2, 0);
   add(c, box(0.46, 0.1, 0.44, 0.04), mat(col), 0, 0.4, 0); add(c, box(0.46, 0.5, 0.08, 0.04), mat(col), 0, 0.7, -0.2);
   return c;
 }
 function desk(g, x, z, w = 1.1) {
-  const d = group(g, x, FLOOR, z);
-  add(d, box(w, 0.05, 0.6, 0.01), mat(0xd8b88c, { r: 0.5 }), 0, 0.74, 0);
+  const d = group(g, x, FLOOR, z); contactShadow(d, 0, 0, w + 0.3, 0.9, 0.008, 0.4);
+  add(d, box(w, 0.05, 0.6, 0.01), addNormal(mat(0xd8b88c, { r: 0.42 }), "wood", 2, 0.4), 0, 0.74, 0);
   for (const s of [-1, 1]) add(d, box(0.05, 0.72, 0.56, 0.01), mat(0xbfa07a), s * (w / 2 - 0.04), 0.36, 0);
   add(d, box(w - 0.1, 0.4, 0.03, 0.01), mat(0xcfae84), 0, 0.5, 0.27);
   return d;
@@ -499,8 +647,8 @@ function buildStage() {
 }
 
 function car(x, z, color, dir) {
-  const g = group(scene, x, 0, z); g.rotation.y = dir > 0 ? 0 : Math.PI;
-  add(g, box(1.15, 0.3, 0.52, 0.08), mat(color, { r: 0.35, m: 0.2 }), 0, 0.3, 0);
+  const g = group(scene, x, 0, z); g.rotation.y = dir > 0 ? 0 : Math.PI; contactShadow(g, 0, 0, 1.6, 0.85, 0.012, 0.65);
+  add(g, box(1.15, 0.3, 0.52, 0.08), mat(color, { r: 0.3, m: 0.35, cc: 1.0 }), 0, 0.3, 0);
   add(g, box(0.62, 0.24, 0.47, 0.07), mat(0x26323f, { r: 0.15, m: 0.3 }), -0.06, 0.55, 0);
   add(g, box(0.5, 0.04, 0.44, 0.02), mat(color, { r: 0.35, m: 0.2 }), -0.06, 0.68, 0);
   for (const a of [-0.38, 0.38]) for (const b of [-0.25, 0.25]) add(g, cyl(0.12, 0.12, 0.08, 14), mat(0x1b1b1f, { r: 0.9 }), a, 0.12, b).rotation.x = Math.PI / 2;
@@ -545,13 +693,15 @@ function ground(X, w, d, color, tex, z = 0) {
 function room(X, w, d, h, wallC, floorTex, o = {}) {
   const g = group(scene, X);
   add(g, box(w + 0.3, FLOOR, d + 0.2, 0.01), mat(0x8d8a84), 0, FLOOR / 2, -d / 2 + 0.05);
-  const fl = add(g, new THREE.PlaneGeometry(w - 0.1, d), mat(0xffffff, { map: floorTex, r: 0.6 }), 0, FLOOR + 0.002, -d / 2, false); fl.rotation.x = -Math.PI / 2;
-  const wall = mat(wallC, o.wallTex ? { map: o.wallTex } : {});
+  const fl = add(g, new THREE.PlaneGeometry(w - 0.1, d), addNormal(mat(0xffffff, { map: floorTex, r: 0.45 }), "tiles", 6, 0.5), 0, FLOOR + 0.002, -d / 2, false); fl.rotation.x = -Math.PI / 2;
+  reflectFloor(fl, X, FLOOR + 0.002, -d / 2, w - 0.1, d, 0.2);
+  const wall = addNormal(mat(wallC, o.wallTex ? { map: o.wallTex } : {}), "plaster", 3, 0.45);
   add(g, new THREE.BoxGeometry(w, h, 0.15), wall, 0, FLOOR + h / 2, -d - 0.02);
   for (const s of [-1, 1]) add(g, new THREE.BoxGeometry(0.16, h + 0.02, d + 0.1), wall, s * (w / 2), FLOOR + h / 2, -d / 2 + 0.03);
   const ceil = add(g, new THREE.BoxGeometry(w + 0.3, 0.12, d + 0.2), mat(o.ceilC ?? 0xf2f0ec), 0, FLOOR + h + 0.06, -d / 2, false); ceil.castShadow = false;
   add(scene, new THREE.PlaneGeometry(40, 40), mat(0x2a2c31, { r: 1 }), X, -0.01, 0, false).rotation.x = -Math.PI / 2;
   for (const x of o.lights || [-1.2, 1.2]) { const pl = new THREE.PointLight(o.lightC ?? 0xfff2dc, o.lightI ?? 1.1, 6, 1.5); pl.position.set(X + x, FLOOR + h - 0.4, -d / 2); scene.add(pl);
+    lightShaft(g, x, FLOOR + h - 0.05, -d / 2, h - 0.1, 0.85, o.lightC ?? 0xfff0d2, 0.04);
     add(g, box(0.8, 0.04, 0.25, 0.01), mat(0xffffff, { e: 0xffffff, ei: 0.9 }), x, FLOOR + h - 0.02, -d / 2, false); }
   return g;
 }
@@ -902,10 +1052,13 @@ function updateWeather(kind, t) {
 function buildNeighbours() {
   const win = (c) => canvasTex(256, 512, (x, w, h) => { x.fillStyle = c; x.fillRect(0, 0, w, h);
     for (let r = 0; r < 5; r++) for (let k = 0; k < 3; k++) { x.fillStyle = "#cfe6f2"; x.fillRect(30 + k * 75, 40 + r * 95, 48, 60); x.fillStyle = "rgba(255,255,255,.5)"; x.fillRect(30 + k * 75, 40 + r * 95, 48, 8); } });
-  const bld = (x, w, h, c) => add(scene, box(w, h, 2.4, 0.04), mat(0xffffff, { map: win(c) }), x, h / 2, -2.5);
+  const bld = (x, w, h, c) => { const b = add(scene, box(w, h, 2.4, 0.04), mat(0xffffff, { map: win(c) }), x, h / 2, -2.5);
+    windowFacade(x, h / 2 + 0.1, -1.29, w - 0.2, h - 0.5, Math.max(2, Math.round(w / 1.2)), Math.max(3, Math.round(h / 1.1)), new THREE.Color(c)); return b; };
   bld(-6.0, 4.6, 4.4, "#e8cfa9"); bld(20.3, 3.6, 5.0, "#cfdfe9"); bld(33.5, 4.2, 4.2, "#e9d7e4"); bld(-20.5, 5, 5.6, "#dfe9cf");
   const far = ["#bcd8ee", "#cfe4f3", "#f0dcc8", "#d5e9d8", "#e9d5e6"];
-  for (let i = 0; i < 26; i++) { const fh = 3.5 + R() * 6; add(scene, box(2 + R() * 2.5, fh, 2, 0.02), mat(0xffffff, { map: win(far[i % 5]), r: 1 }), -34 + i * 3.0 + R(), fh / 2, -12 - R() * 6, false); }
+  for (let i = 0; i < 26; i++) { const fh = 3.5 + R() * 6, fw = 2 + R() * 2.5, fx = -34 + i * 3.0 + R(), fz = -12 - R() * 6;
+    add(scene, box(fw, fh, 2, 0.02), mat(0xffffff, { map: win(far[i % 5]), r: 1 }), fx, fh / 2, fz, false);
+    windowFacade(fx, fh / 2 + 0.15, fz + 1.01, fw - 0.15, fh - 0.5, Math.max(2, Math.round(fw / 1.1)), Math.max(3, Math.round(fh / 1.0)), new THREE.Color(far[i % 5])); }
   for (const x of [3.9, 10.6, 17.9, 23.0, 30.4, -9.4]) tree(x, 0.32);
   for (const x of [-2.9, 5.7, 12.0, 22.3]) lamp(x);
 }
@@ -919,6 +1072,7 @@ function lamp(x) {
   const g = group(scene, x, WALK, 0.85);
   add(g, cyl(0.04, 0.05, 2.6, 10), mat(0x2f3a36, { m: 0.4 }), 0, 1.3, 0);
   night.lamps.push(add(g, sph(0.12, 14, 10), mat(0xfff7e0, { e: 0xffe6b0, ei: 0.3 }), 0, 2.66, 0));
+  lightShaft(g, 0, 2.62, 0, 2.6, 0.9, 0xffd9a0, 0.22, true);
 }
 
 // ------------------------------------------------------------------ FX props
@@ -1315,6 +1469,8 @@ function renderFrame(t) {
   for (const m of movers) { const span = 36, k = ((m.off + m.sp * t) % span + span) % span; m.g.visible = !inside && camera.position.z > 10.5;
     m.g.position.x = m.dir > 0 ? camera.position.x - span / 2 + k : camera.position.x + span / 2 - k; }
   if (FX.traffic) { const ph = Math.floor(t / 2.5) % 3; FX.traffic.forEach((b, i) => { if (b.material.emissiveIntensity !== undefined) b.material.emissiveIntensity = i === [2, 1, 0][ph] ? 2.2 : 0.08; }); }
+  const nightNow = (shot.time === "night" || (SETS[shot.set] || {}).night) && !(SETS[shot.set] || {}).interior;
+  updateFX(t, !!nightNow, shot.weather === "rain");
   if (composer) { if (bokeh && FOCUS) bokeh.uniforms.focus.value = camera.position.distanceTo(FOCUS); composer.render(); }
   else renderer.render(scene, camera);
   return grab();
