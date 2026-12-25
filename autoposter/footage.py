@@ -44,16 +44,18 @@ SHOTS: 6 to 8, each one clip. Per shot:
 - Only things that are really easy to find filmed: people, hands, phones, laptops, shops, cafes, kitchens, streets, faces.
   Never ask for logos, brand names, text on screens, celebrities, drawings, 3D or robots.
 - Stock clips show different people, so do NOT follow one named hero. Speak to the viewer ("you") or about "a customer".
+- Queries describe an ACTION in a real workplace or home ("barista handing coffee to customer", "hairdresser cutting hair salon",
+  "florist wrapping flowers shop"), not a feeling or a portrait ("happy man", "successful businesswoman").
 - Vary the framing: close-up of hands, a face, a wide place, over the shoulder. Two shots in a row must not look alike.
 - The clips are illustrations. Never present the people in them as our clients, and no testimonials or fake results.
 - ui (at most 3 shots have one): {{"type":"notifications","items":["max 6 words",...]}} |
   {{"type":"chat","messages":[{{"from":"customer"|"ai","text":"max 9 words"}},...],"badge":"max 5 words"}} |
   {{"type":"checklist","title":"max 4 words","items":["max 5 words",...]}} | {{"type":"timer","label":"max 3 words","from":"4 hours","to":"30 sec"}}
 - The FIRST line is the hook (max 8 words) and its clip shows the problem already happening, with movement or a strong face.
-- The LAST shot is a calm, happy moment with the call to action: {cta_rule}.
+- The LAST shot is a calm, happy moment in the same kind of business (owner closing up, serving a customer, drinking coffee) with the call to action: {cta_rule}.
 
 hooks: 3 alternative FIRST lines {{"text": max 8 words, "type": question|bold_claim|number|pain|curiosity|myth, "spoken": the same line said naturally}};
-"best_hook": 0-2. business: one word for the kind of business shown. cta: max 7 words.
+"best_hook": 0-2. business: one word for the kind of business shown (e.g. salon, cafe, bakery; never "service"). cta: max 7 words.
 Caption: 2-3 very short lines: the hook, the one lesson, a question that invites comments. Max 2 emojis. hashtags: exactly {hashtags_count}.
 Return ONLY JSON: {{"topic","business","shots","hooks","best_hook","cta","caption","hashtags"}}
 """
@@ -191,14 +193,14 @@ def _best_file(v: dict) -> dict | None:
 def _candidates(shot: dict, need: float, taken: set) -> list:
     out, seen = [], set()
     for q, orient in ((shot["query"], "portrait"), (shot["alt"], "portrait"), (shot["query"], None)):
-        if not q or len(out) >= 6:
+        if not q or len(out) >= 10:
             continue
         for v in _search(q, orient):
             if v["id"] in seen or v["id"] in taken or (v.get("duration") or 0) < need + 0.3 or not _best_file(v):
                 continue
             seen.add(v["id"])
             out.append(v)
-    return out[:6]
+    return out[:10]
 
 
 def _sheet(cands: list) -> bytes | None:
@@ -243,7 +245,9 @@ def _choose(post: dict, cands: list, cfg: dict) -> list:
             "You are the editor of a short live-action film. Each image shows the numbered candidate clips for one shot.\n" + lines +
             "\nPick ONE option per shot. Prefer: clearly matches the line; looks naturally filmed, not posed or advert-like; real "
             "people in believable places; similar light and colours across the film; neighbouring shots framed differently. "
-            "Avoid: 3D or animation, green screens, visible logos or watermarks, people staring and smiling at the camera.\n"
+            "Strongly avoid: plain coloured studio backdrops, people posing or with crossed arms, staring or smiling at the camera, fashion shots, "
+            "beaches or holidays unless the line is about them, 3D or animation, green screens, visible logos or watermarks. "
+            "Best: someone caught in the middle of doing something in a real shop, cafe, kitchen, office, home or street.\n"
             'Return ONLY JSON: {"picks": [option number for shot 0, shot 1, ...]}',
             cfg, kind="light", images=sheets, attempts=3,
             validate=lambda o: [int(x) for x in o["picks"]][len(cands) - 1])
