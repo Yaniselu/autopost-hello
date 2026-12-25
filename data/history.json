@@ -14989,5 +14989,77 @@
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261225-232724-8pdAV376l8LpcuPfWrzU0XSriuZvch.mp4",
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261225-232724-yXDnNW5p8WrOwhiZExZZ4kLQswRDVw.jpg"
   ]
+ },
+ {
+  "time": "2026-12-26T01:34+02:00",
+  "type": "reel",
+  "mode": "test",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/51864019783",
+  "topic": "why showing prices and answers upfront gets more sales",
+  "pillar": "why showing prices and answers upfront gets more sales",
+  "hook": "Why do visitors leave your website?",
+  "caption": "Clear details upfront keep people on your page.\nWhen questions get instant answers, visitors stay.\nHow do you handle late night questions?\n\n#businessautomation #customercare #smallbiz #gymowner #websitetips",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Why do visitors leave your website?",
+    "type": "question"
+   },
+   {
+    "text": "Hidden prices lose you paying members.",
+    "type": "bold_claim"
+   },
+   {
+    "text": "Most website visitors leave in silence.",
+    "type": "pain"
+   }
+  ],
+  "style": "real_footage",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "plan": {
+   "style": "real_footage",
+   "look": "real_footage",
+   "theme": "light",
+   "palette": "tangerine",
+   "business": "gym",
+   "story_type": "psychology",
+   "clips": [
+    {
+     "id": "pixabay-148208",
+     "url": "https://pixabay.com/videos/id-148208/",
+     "by": "blackmarketmusic"
+    },
+    {
+     "id": "pixabay-148212",
+     "url": "https://pixabay.com/videos/id-148212/",
+     "by": "blackmarketmusic"
+    },
+    {
+     "id": "pixabay-148201",
+     "url": "https://pixabay.com/videos/id-148201/",
+     "by": "blackmarketmusic"
+    },
+    {
+     "id": "pixabay-116336",
+     "url": "https://pixabay.com/videos/id-116336/",
+     "by": "Ahmed020"
+    },
+    {
+     "id": "pixabay-135160",
+     "url": "https://pixabay.com/videos/id-135160/",
+     "by": "blackmarketmusic"
+    },
+    {
+     "id": "pixabay-148209",
+     "url": "https://pixabay.com/videos/id-148209/",
+     "by": "blackmarketmusic"
+    }
+   ]
+  },
+  "status": "test",
+  "previews": [
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261225-233424-dj3BCMPPH5wxDacaQBKwGByA7iQSj8.mp4",
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261225-233424-rICJyKo6remE3FptIkr2AmIMwE2pok.jpg"
+  ]
  }
 ]
