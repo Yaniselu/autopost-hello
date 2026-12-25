@@ -14326,5 +14326,77 @@
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261225-222946-iwyKBfsNPicx2sTP2lpYiK8SWabQFW.mp4",
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261225-222946-UkpTBd3ECRDGtPAixe1GT17sBv11WN.jpg"
   ]
+ },
+ {
+  "time": "2026-12-26T00:36+02:00",
+  "type": "reel",
+  "mode": "test",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/51857591191",
+  "topic": "why showing prices and answers upfront gets more sales",
+  "pillar": "why showing prices and answers upfront gets more sales",
+  "hook": "Why do visitors leave your website instantly?",
+  "caption": "Why do visitors leave your website instantly?\nClear answers get you paid faster. Save this for later.\n\nComment DEMO and we'll send you a free demo in DM.\n\n#smallbusiness #websitetips #businessgrowth #entrepreneur #salestips",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Why do visitors leave your website instantly?",
+    "type": "question"
+   },
+   {
+    "text": "Hidden prices quietly kill your online sales.",
+    "type": "pain"
+   },
+   {
+    "text": "Stop hiding your prices from website buyers.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "real_footage",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "plan": {
+   "style": "real_footage",
+   "look": "real_footage",
+   "theme": "light",
+   "palette": "tangerine",
+   "business": "gym",
+   "story_type": "before_after",
+   "clips": [
+    {
+     "id": "pixabay-86866",
+     "url": "https://pixabay.com/videos/id-86866/",
+     "by": "atiqurrahman0047"
+    },
+    {
+     "id": "pixabay-78640",
+     "url": "https://pixabay.com/videos/id-78640/",
+     "by": "Engin_Akyurt"
+    },
+    {
+     "id": "pixabay-87593",
+     "url": "https://pixabay.com/videos/id-87593/",
+     "by": "oybekostanov"
+    },
+    {
+     "id": "pixabay-174005",
+     "url": "https://pixabay.com/videos/id-174005/",
+     "by": "Amorn_mimi"
+    },
+    {
+     "id": "pixabay-171044",
+     "url": "https://pixabay.com/videos/id-171044/",
+     "by": "magicmore"
+    },
+    {
+     "id": "pixabay-135154",
+     "url": "https://pixabay.com/videos/id-135154/",
+     "by": "blackmarketmusic"
+    }
+   ]
+  },
+  "status": "test",
+  "previews": [
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261225-223624-EK3D8RoSCJ2eSIORg77Cgv2jn6R5it.mp4",
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261225-223624-u2WtMR2thYNqLqsfvfNpScrnjXVvXc.jpg"
+  ]
  }
 ]
