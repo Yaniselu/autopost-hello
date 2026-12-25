@@ -76,9 +76,10 @@ data/         istoric postări, comentarii la care s-a răspuns
 
 ## Stilul „Filmat real”
 
-Reel-uri montate din clipuri filmate cu adevărat (Pixabay), nu din grafică 3D. Programul alege întâi un tip de afacere pentru care
-există filmări bune (cafenea, frizerie, sală…), adună clipurile, preferă o singură sesiune de filmare, iar AI-ul scrie textul și montează filmul doar din ele
-(`autoposter/footage.py`). Grafica de brand (titlu, subtitrări pe fraze, carduri de sticlă mată, final cu logo) e în `autoposter/film_overlay.py`.
+Reel-uri montate din clipuri filmate cu adevărat (Pixabay), nu din grafică 3D. Fiecare replică se scrie pentru o scenă anume (clientul scrie pe telefon, așteaptă,
+proprietarul e ocupat, clientul citește răspunsul și zâmbește…), iar programul caută clipuri care arată exact asta (`SCENES` în `autoposter/footage.py`).
+Un model AI alege clipurile, apoi verifică din nou cadrele reale și le respinge pe cele care nu se potrivesc cu textul, au alte mărci sau copii.
+Grafica de brand (titlu, subtitrări pe fraze, carduri de sticlă mată, final cu logo) e în `autoposter/film_overlay.py`.
 
 1. Fă cont pe Pixabay, ia cheia gratuită de pe https://pixabay.com/api/docs/ și salveaz-o în panou, la „Cheia Pixabay”. (Merge și o cheie Pexels existentă.)
 2. Alege în panou stilul „🎥 Filmat real”. Fără cheie, sau dacă un clip nu se găsește la o postare programată, se postează un reel 3D.
