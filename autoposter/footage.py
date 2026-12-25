@@ -164,7 +164,7 @@ def _pixabay(query: str) -> list:
             continue
         sizes = [f for f in (h.get("videos") or {}).values() if f.get("url")]
         thumb = next((f["thumbnail"] for f in sizes if f.get("thumbnail")), None)
-        out.append({"id": f"pixabay-{h['id']}", "duration": h.get("duration"), "url": h.get("pageURL"), "image": thumb, "user": {"name": h.get("user")},
+        out.append({"id": f"pixabay-{h['id']}", "duration": h.get("duration"), "url": h.get("pageURL"), "tags": h.get("tags") or "", "image": thumb, "user": {"name": h.get("user")},
                     "video_files": [{"width": f.get("width"), "height": f.get("height"), "link": f["url"]} for f in sizes]})
     _cache[query] = out
     return out
@@ -205,17 +205,56 @@ def _best_file(v: dict) -> dict | None:
     return min(ok, key=lambda x: x[:2])[2] if ok else None
 
 
-def _candidates(shot: dict, need: float, taken: set) -> list:
-    out, seen = [], set()
-    for q, orient in ((shot["query"], "portrait"), (shot["alt"], "portrait"), (shot["query"], None)):
-        if not q or len(out) >= 10:
+STOP = set("a an the of in on at to and or with for from by her his their person people video clip shot closeup close up view looking".split())
+# always believable for our topics; used when the search has too little that matches the line
+SAFE = ("small business owner shop", "barista coffee shop customer", "typing message smartphone", "working laptop office")
+
+
+def _words(text) -> set:
+    out = set()
+    for w in re.findall(r"[a-z]+", str(text or "").lower()):
+        if w in STOP or len(w) < 3:
             continue
-        for v in _search(q, orient):
-            if v["id"] in seen or v["id"] in taken or (v.get("duration") or 0) < need + 0.3 or not _best_file(v):
+        w = {"smartphone": "phone", "mobile": "phone", "cellphone": "phone", "notebook": "laptop", "computer": "laptop", "store": "shop",
+             "boutique": "shop", "customer": "client", "hairdresser": "hair", "hairstylist": "hair", "stylist": "hair", "cafe": "coffee",
+             "barista": "coffee", "bakery": "bake", "baker": "bake"}.get(w, w)
+        for end in ("ing", "ers", "er", "ed", "es", "s", "e"):
+            if w.endswith(end) and len(w) - len(end) >= 3:
+                w = w[: -len(end)]
+                break
+        out.add(w)
+    return out
+
+
+def _match(v: dict, *queries) -> int:
+    """How many of the searched words the clip is really tagged with. Stock search also returns loosely related clips."""
+    if "tags" not in v:
+        v["tags"] = str(v.get("url") or "").replace("-", " ")   # Pexels: the page address describes the clip
+    return max(len(_words(q) & _words(v["tags"])) for q in queries)
+
+
+def _candidates(shot: dict, need: float, taken: set) -> list:
+    """Up to 8 clips, best match first. The last ones are safe everyday work scenes, so there is always something sensible."""
+    def collect(queries, fits):
+        found = {}
+        for q, orient in queries:
+            if not q or len(found) >= 12:
                 continue
-            seen.add(v["id"])
-            out.append(v)
-    return out[:10]
+            for v in _search(q, orient):
+                if v["id"] in taken or (v.get("duration") or 0) < need + 0.3 or not _best_file(v):
+                    continue
+                v = {**v, "fit": fits(v, q)}
+                if v["fit"] >= 2 and v["fit"] > found.get(v["id"], {"fit": 0})["fit"]:
+                    found[v["id"]] = v
+        return sorted(found.values(), key=lambda v: -v["fit"])
+    q, alt = shot["query"], shot["alt"]
+    out = collect(((q, "portrait"), (alt, "portrait"), (q, None), (alt, None)), lambda v, _: _match(v, q, alt))[:6]
+    if len(out) < 6:
+        have = {v["id"] for v in out}
+        k = sum(map(ord, q)) % len(SAFE)   # different shots start from different safe scenes
+        safe = collect([(x, "portrait") for x in SAFE[k:] + SAFE[:k]], lambda v, x: _match(v, x))
+        out += [v for v in safe if v["id"] not in have][: 8 - len(out)]
+    return out
 
 
 _thumbs: dict = {}
@@ -283,11 +322,11 @@ def _choose(post: dict, cands: list, cfg: dict) -> list:
             "\nPick ONE option per shot. Prefer: clearly matches the line; looks naturally filmed, not posed or advert-like; real "
             "people in believable places; similar light and colours across the film; neighbouring shots framed differently. "
             "Strongly avoid: plain coloured studio backdrops, people posing or with crossed arms, staring or smiling at the camera, fashion shots, "
-            "beaches or holidays unless the line is about them, 3D or animation, green screens, visible logos or watermarks. "
+            "beaches or holidays unless the line is about them, 3D or animation, green screens, server rooms and cables, animals, very dark clips, visible logos or watermarks. "
             "Best: someone caught in the middle of doing something in a real shop, cafe, kitchen, office, home or street.\n"
-            'Return ONLY JSON: {"picks": [option number for shot 0, shot 1, ...]}',
+            f'Return ONLY JSON with exactly {len(cands)} numbers: {{"picks": [option number for shot 0, shot 1, ...]}}',
             cfg, kind="light", images=sheets, attempts=3,
-            validate=lambda o: [int(x) for x in o["picks"]][len(cands) - 1])
+            validate=lambda o: [int(x) for x in o["picks"]][(len(cands) - 1) // 2])
         for i, p in enumerate(ans["picks"][: len(cands)]):
             if 0 <= int(p) < len(cands[i]):
                 picks[i] = int(p)
@@ -339,8 +378,8 @@ def _framing(clip: Path, ss: float, span: float) -> tuple[str, float]:
     from PIL import Image
     raw = []
     for k in (0.1, 0.5, 0.9):
-        out = subprocess.run([FFMPEG, "-v", "error", "-ss", f"{ss + span * k:.2f}", "-i", str(clip), "-frames:v", "1", "-f", "image2pipe",
-                              "-c:v", "png", "-"], capture_output=True).stdout
+        out = subprocess.run([FFMPEG, "-v", "error", "-ss", f"{ss + span * k:.2f}", "-i", str(clip), "-frames:v", "1", "-vf", "scale=960:-2", "-f", "image2pipe",
+                              "-c:v", "png", "-"], capture_output=True, timeout=60).stdout
         if out:
             raw.append(np.asarray(Image.open(io.BytesIO(out)).convert("RGB"), np.float32))
     if not raw:
@@ -359,7 +398,8 @@ def _framing(clip: Path, ss: float, span: float) -> tuple[str, float]:
     crop = ""
     if (y0, y1, x0, x1) != (0, h, 0, w):
         y0, y1, x0, x1 = [v + d for v, d in zip((y0, y1, x0, x1), (2 if y0 else 0, -2 if y1 < h else 0, 2 if x0 else 0, -2 if x1 < w else 0))]
-        crop = f"crop={(x1 - x0) // 2 * 2}:{(y1 - y0) // 2 * 2}:{x0}:{y0},"
+        crop = (f"crop=trunc(iw*{(x1 - x0) / w:.4f}/2)*2:trunc(ih*{(y1 - y0) / h:.4f}/2)*2:"
+                f"iw*{x0 / w:.4f}:ih*{y0 / h:.4f},")
         a = a[:, y0:y1, x0:x1]
     h, w = a.shape[1:3]
     win = round(h * W / H)
