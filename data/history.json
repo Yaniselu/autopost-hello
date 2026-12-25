@@ -14177,5 +14177,77 @@
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261225-221746-GPSye2fcPv3y0cRibLbV1g5OmFlmGH.mp4",
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261225-221746-pWrnRMtx4olLRPBeRxvMumByBokxKY.jpg"
   ]
+ },
+ {
+  "time": "2026-12-26T00:22+02:00",
+  "type": "reel",
+  "mode": "test",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/51856705996",
+  "topic": "one-minute fixes that make a business look more professional online",
+  "pillar": "one-minute fixes that make a business look more professional online",
+  "hook": "Does your website actually look professional?",
+  "caption": "Think a fancy redesign makes your shop look professional?\nReal trust comes from answering questions right when buyers ask.\nComment DEMO and we will send you a free demo in DM.\n\n#smallbusiness #boutiqueowner #customerexperience #websitetips #smallbusinessowner",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Think a fancy website makes you professional?",
+    "type": "myth"
+   },
+   {
+    "text": "Does your website actually look professional?",
+    "type": "question"
+   },
+   {
+    "text": "Expensive redesigns do not fix slow replies.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "real_footage",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "plan": {
+   "style": "real_footage",
+   "look": "real_footage",
+   "theme": "light",
+   "palette": "tangerine",
+   "business": "boutique",
+   "story_type": "myth",
+   "clips": [
+    {
+     "id": "pixabay-203260",
+     "url": "https://pixabay.com/videos/id-203260/",
+     "by": "Natures_Embrace"
+    },
+    {
+     "id": "pixabay-111280",
+     "url": "https://pixabay.com/videos/id-111280/",
+     "by": "AttilaPergel"
+    },
+    {
+     "id": "pixabay-209854",
+     "url": "https://pixabay.com/videos/id-209854/",
+     "by": "conte_public"
+    },
+    {
+     "id": "pixabay-61298",
+     "url": "https://pixabay.com/videos/id-61298/",
+     "by": "Engin_Akyurt"
+    },
+    {
+     "id": "pixabay-14900",
+     "url": "https://pixabay.com/videos/id-14900/",
+     "by": "cipnt"
+    },
+    {
+     "id": "pixabay-210511",
+     "url": "https://pixabay.com/videos/id-210511/",
+     "by": "blackmarketmusic"
+    }
+   ]
+  },
+  "status": "test",
+  "previews": [
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261225-222215-t2epo5RHO8RO55hBPJk8iwJSaoSiLK.mp4",
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261225-222215-ZG48np5gFh7cnrvcuTlP7MCBHHd3HU.jpg"
+  ]
  }
 ]
