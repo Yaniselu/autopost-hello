@@ -13812,5 +13812,54 @@
   "fb_link": "https://www.facebook.com/1491182390739007_122121305853546258",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-25T18:35+02:00",
+  "type": "reel",
+  "mode": "test",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/51815382196",
+  "topic": "simple things a small business can put on autopilot this week, no tech skills",
+  "pillar": "simple things a small business can put on autopilot this week, no tech skills",
+  "hook": "Drowning in holiday questions right now?",
+  "caption": "Drowning in repetitive customer questions this season? Set your prices, hours, and booking link to answer automatically so you can actually enjoy your evenings. Comment DEMO and we will send you a free demo in DM.\n\n#smallbiztips #businesstips #holidayrush #customerfirst #salonlife",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Drowning in holiday questions right now?",
+    "type": "question"
+   },
+   {
+    "text": "Stop answering these three messages manually",
+    "type": "pain"
+   },
+   {
+    "text": "How to handle holiday bookings without stress",
+    "type": "curiosity"
+   }
+  ],
+  "style": "cgi_motion",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "plan": {
+   "style": "cgi_motion",
+   "look": "cgi_motion",
+   "theme": "light",
+   "palette": "cobalt",
+   "business": "salon",
+   "story_type": "holiday_rush",
+   "sets": [
+    "cabin",
+    "market"
+   ],
+   "names": [
+    "Toby",
+    "Nina",
+    "Liam"
+   ]
+  },
+  "status": "test",
+  "previews": [
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261225-163539-0P7lKfyU44iqY7pcf4ilNcXiPaLp6v.mp4",
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261225-163539-KXfVRNSvgKjH8SG0OOOfUNLZqjHaUo.jpg"
+  ]
  }
 ]

@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-25T11:01+00:00",
- "posts_measured": 277,
+ "updated": "2026-12-25T16:35+00:00",
+ "posts_measured": 279,
  "basic_only": false,
  "by_type": {
   "reel": {
-   "avg": 137.9,
-   "n": 203
+   "avg": 138.0,
+   "n": 204
   },
   "carousel": {
    "avg": 140.6,
-   "n": 74
+   "n": 75
   }
  },
  "by_style": {
@@ -26,44 +26,44 @@
    "n": 105
   },
   "pixel_art": {
-   "avg": 147.8,
+   "avg": 147.9,
    "n": 2
   },
   "chalkboard": {
-   "avg": 151.9,
+   "avg": 152.6,
    "n": 2
   },
   "glow_sketch": {
-   "avg": 157.1,
+   "avg": 157.2,
    "n": 2
   },
   "ps2": {
-   "avg": 141.6,
+   "avg": 142.2,
    "n": 2
   },
   "comic": {
-   "avg": 149.3,
+   "avg": 149.5,
    "n": 2
   },
   "flat_vector": {
-   "avg": 158.6,
+   "avg": 158.9,
    "n": 3
   },
   "minimal_line": {
-   "avg": 151.4,
+   "avg": 151.7,
    "n": 2
   },
   "cgi_motion": {
-   "avg": 158.5,
+   "avg": 159.4,
    "n": 3
   },
   "lego": {
-   "avg": 131.9,
+   "avg": 132.5,
    "n": 2
   },
   "explainer_3d": {
-   "avg": 128.1,
-   "n": 1
+   "avg": 139.6,
+   "n": 2
   }
  },
  "by_pillar": {
@@ -100,11 +100,11 @@
    "n": 10
   },
   "simple things a small business can put on autopilot this week, no tech skills": {
-   "avg": 147.1,
+   "avg": 147.4,
    "n": 11
   },
   "what to do when you get too many messages to answer": {
-   "avg": 130.1,
+   "avg": 130.8,
    "n": 1
   },
   "customer service stories with a twist ending": {
@@ -112,15 +112,15 @@
    "n": 1
   },
   "what happens behind the scenes when an AI assistant answers a customer": {
-   "avg": 143.7,
+   "avg": 144.2,
    "n": 2
   },
   "funny, relatable moments of running a small business (customers, messages, late replies)": {
-   "avg": 145.7,
+   "avg": 145.9,
    "n": 1
   },
   "one quick tip to turn more Instagram DMs and comments into customers": {
-   "avg": 151.9,
+   "avg": 152.2,
    "n": 1
   },
   "what customers really think when a business replies late (simple psychology)": {
@@ -128,35 +128,35 @@
    "n": 1
   },
   "how to stop losing customers on evenings and weekends": {
-   "avg": 147.8,
-   "n": 2
+   "avg": 143.6,
+   "n": 3
   },
   "a small business day with vs without an assistant that answers for you": {
-   "avg": 152.9,
+   "avg": 153.1,
    "n": 1
   },
   "small website mistakes that make visitors leave without asking": {
-   "avg": 165.5,
+   "avg": 165.6,
    "n": 1
   },
   "why showing prices and answers upfront gets more sales": {
-   "avg": 143.2,
-   "n": 1
+   "avg": 147.7,
+   "n": 2
   },
   "how to answer the same customer questions once and never again": {
-   "avg": 136.4,
+   "avg": 137.0,
    "n": 1
   },
   "myths about AI for small businesses, explained like to a friend": {
-   "avg": 169.1,
+   "avg": 169.7,
    "n": 1
   },
   "tiny habits that make customers come back": {
-   "avg": 154.0,
+   "avg": 154.2,
    "n": 1
   },
   "how big brands reply in seconds and how a small shop can do the same": {
-   "avg": 144.0,
+   "avg": 144.9,
    "n": 1
   }
  },
@@ -166,8 +166,8 @@
    "n": 81
   },
   "question": {
-   "avg": 142.2,
-   "n": 70
+   "avg": 142.3,
+   "n": 71
   },
   "bold_claim": {
    "avg": 113.3,
@@ -178,7 +178,7 @@
    "n": 4
   },
   "number": {
-   "avg": 141.6,
+   "avg": 141.7,
    "n": 24
   },
   "curiosity": {
@@ -204,7 +204,7 @@
    "n": 1
   },
   "19:02": {
-   "avg": 154.3,
+   "avg": 154.4,
    "n": 3
   },
   "20:01": {
@@ -225,7 +225,7 @@
   },
   "13:01": {
    "avg": 139.9,
-   "n": 39
+   "n": 40
   },
   "18:54": {
    "avg": 147.5,
@@ -244,8 +244,8 @@
    "n": 27
   },
   "19:01": {
-   "avg": 142.1,
-   "n": 35
+   "avg": 142.5,
+   "n": 36
   },
   "20:54": {
    "avg": 137.2,
@@ -348,15 +348,15 @@
    "n": 1
   },
   "11:39": {
-   "avg": 152.0,
+   "avg": 152.9,
    "n": 1
   },
   "11:41": {
-   "avg": 157.5,
+   "avg": 157.6,
    "n": 1
   },
   "11:44": {
-   "avg": 130.3,
+   "avg": 131.4,
    "n": 1
   },
   "11:47": {
@@ -364,7 +364,7 @@
    "n": 1
   },
   "11:49": {
-   "avg": 156.3,
+   "avg": 156.8,
    "n": 1
   },
   "11:52": {
@@ -372,7 +372,7 @@
    "n": 1
   },
   "11:54": {
-   "avg": 155.0,
+   "avg": 155.9,
    "n": 1
   },
   "11:57": {
@@ -384,7 +384,7 @@
    "n": 1
   },
   "19:03": {
-   "avg": 154.0,
+   "avg": 154.2,
    "n": 1
   }
  },
@@ -1128,6 +1128,23 @@
    "metrics": {
     "views": 272,
     "reach": 173,
+    "likes": 4,
+    "comments": 0,
+    "saved": 1,
+    "shares": 1,
+    "total_interactions": 8,
+    "avg_watch_s": 3.47
+   }
+  },
+  {
+   "hook": "Think AI is too hard to use?",
+   "type": "reel",
+   "style": "cgi_motion",
+   "score": 169.66,
+   "permalink": "https://www.instagram.com/reel/DhP7EkwAegL/",
+   "metrics": {
+    "views": 278,
+    "reach": 175,
     "likes": 4,
     "comments": 0,
     "saved": 1,
