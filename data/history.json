@@ -14100,5 +14100,82 @@
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261225-221424-CVEg0afbDLVM1cUO3WKHXifg2sNj95.mp4",
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261225-221424-IfOyVa9jRsrWLRs21BNLXHR7CNuORp.jpg"
   ]
+ },
+ {
+  "time": "2026-12-26T00:17+02:00",
+  "type": "reel",
+  "mode": "test",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/51856199312",
+  "topic": "simple things a small business can put on autopilot this week, no tech skills",
+  "pillar": "simple things a small business can put on autopilot this week, no tech skills",
+  "hook": "What happens when you make them wait?",
+  "caption": "What happens when a customer waits? They leave for someone who answers first.\nPut simple questions and bookings on autopilot today.\nComment DEMO and we'll send you a free demo in DM.\n\n#smallbusinessowner #salonowner #customerservice #businesstips #salontips",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "What happens when you make them wait?",
+    "type": "question"
+   },
+   {
+    "text": "Waiting two minutes feels like twenty.",
+    "type": "pain"
+   },
+   {
+    "text": "Silence turns warm leads into lost sales.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "real_footage",
+  "voice": "en-US-BrianMultilingualNeural",
+  "plan": {
+   "style": "real_footage",
+   "look": "real_footage",
+   "theme": "light",
+   "palette": "coral",
+   "business": "salon",
+   "story_type": "psychology",
+   "clips": [
+    {
+     "id": "pixabay-186535",
+     "url": "https://pixabay.com/videos/id-186535/",
+     "by": "Amorn_mimi"
+    },
+    {
+     "id": "pixabay-47158",
+     "url": "https://pixabay.com/videos/id-47158/",
+     "by": "Engin_Akyurt"
+    },
+    {
+     "id": "pixabay-47743",
+     "url": "https://pixabay.com/videos/id-47743/",
+     "by": "crew_jak"
+    },
+    {
+     "id": "pixabay-43459",
+     "url": "https://pixabay.com/videos/id-43459/",
+     "by": "Nicolas_Garay"
+    },
+    {
+     "id": "pixabay-50741",
+     "url": "https://pixabay.com/videos/id-50741/",
+     "by": "chuduyen215"
+    },
+    {
+     "id": "pixabay-204526",
+     "url": "https://pixabay.com/videos/id-204526/",
+     "by": "conte_public"
+    },
+    {
+     "id": "pixabay-270065",
+     "url": "https://pixabay.com/videos/id-270065/",
+     "by": "u_8dz2kb64aq"
+    }
+   ]
+  },
+  "status": "test",
+  "previews": [
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261225-221746-GPSye2fcPv3y0cRibLbV1g5OmFlmGH.mp4",
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261225-221746-pWrnRMtx4olLRPBeRxvMumByBokxKY.jpg"
+  ]
  }
 ]
