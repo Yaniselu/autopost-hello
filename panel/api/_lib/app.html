@@ -180,10 +180,18 @@ a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
       <div id="igChoose"></div>
       <button class="primary small" id="igConnect">Conectează Instagram</button>
 
+      <div>
+        <div style="height:10px"></div>
+        <label>Cheia Pixabay <span id="pixabayState"></span></label>
+        <p class="sub">Gratuită, pentru stilul „Filmat real”. Fă-ți cont pe Pixabay, apoi o găsești pe <a href="https://pixabay.com/api/docs/" target="_blank" rel="noopener">pixabay.com/api/docs</a>, la „key”.</p>
+        <div class="row" style="flex-wrap:nowrap">
+          <input type="password" id="pixabayKey" placeholder="cheie Pixabay">
+          <button class="small" id="pixabaySave">Salvează</button>
+        </div>
+      </div>
       <div id="pexelsBox">
         <div style="height:10px"></div>
-        <label>Cheia Pexels <span id="pexelsState"></span></label>
-        <p class="sub">Gratuită, pentru stilul „Filmat real”. O iei de pe <a href="https://www.pexels.com/api/" target="_blank" rel="noopener">pexels.com/api</a>.</p>
+        <label>Cheia Pexels (opțional, dacă ai deja una) <span id="pexelsState"></span></label>
         <div class="row" style="flex-wrap:nowrap">
           <input type="password" id="pexelsKey" placeholder="cheie Pexels">
           <button class="small" id="pexelsSave">Salvează</button>
@@ -263,7 +271,7 @@ a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
           </div>
           <div class="two">
             <div><label>Stil video</label>
-              <select id="style"><option value="real_footage">🎥 Filmat real (clipuri filmate, cere cheia Pexels)</option><option value="rotate">🔁 Rotație: câte unul din fiecare stil bifat, apoi mai des ce merge</option><option value="pixel_art">👾 Pixel art</option><option value="chalkboard">🖍 Chalkboard</option><option value="glow_sketch">✨ Glow sketch</option><option value="ps2">🎮 PS2</option><option value="comic">💥 Comic</option><option value="flat_vector">🟦 Flat vector</option><option value="minimal_line">✏️ Minimal line</option><option value="cgi_motion">🎬 CGI motion</option><option value="lego">🧱 LEGO-style</option><option value="explainer_3d">🏙 Explainer 3D</option><option value="cinematic">📱 Cinematic 3D (iPhone + Mac)</option><option value="liquid_glass">🫧 Liquid Glass</option></select></div>
+              <select id="style"><option value="real_footage">🎥 Filmat real (clipuri filmate, cere cheia Pixabay)</option><option value="rotate">🔁 Rotație: câte unul din fiecare stil bifat, apoi mai des ce merge</option><option value="pixel_art">👾 Pixel art</option><option value="chalkboard">🖍 Chalkboard</option><option value="glow_sketch">✨ Glow sketch</option><option value="ps2">🎮 PS2</option><option value="comic">💥 Comic</option><option value="flat_vector">🟦 Flat vector</option><option value="minimal_line">✏️ Minimal line</option><option value="cgi_motion">🎬 CGI motion</option><option value="lego">🧱 LEGO-style</option><option value="explainer_3d">🏙 Explainer 3D</option><option value="cinematic">📱 Cinematic 3D (iPhone + Mac)</option><option value="liquid_glass">🫧 Liquid Glass</option></select></div>
             <div><label>Culori</label>
               <select id="palette">
                 <option value="random">🎲 Diferite la fiecare video</option><option value="aurora">Aurora (cyan, mov, roz)</option>
@@ -426,6 +434,7 @@ function render() {
   else setPill($("igPill"), "warn", "Instagram neconectat");
   $("geminiState").textContent = hasGemini ? "· ✓ salvată" : "· lipsește";
   $("igState").textContent = hasIg ? `· ✓ conectat${s && s.instagram_username ? " ca @" + s.instagram_username : ""}${sec.has("FB_PAGE_ID") && s.facebook_page ? " + Facebook: " + s.facebook_page : ""}` : "· neconectat";
+  $("pixabayState").textContent = sec.has("PIXABAY_API_KEY") ? "· ✓ salvată" : "· lipsește";
   $("pexelsState").textContent = sec.has("PEXELS_API_KEY") ? "· ✓ salvată" : "· lipsește";
   $("groqState").textContent = sec.has("GROQ_API_KEY") ? "· ✓ salvată" : "· nesetată";
 
@@ -646,6 +655,9 @@ $("groqSave").onclick = (e) => withBtn(e.currentTarget, async () => {
 });
 $("geminiSave").onclick = (e) => withBtn(e.currentTarget, async () => {
   await api("gemini", { key: $("geminiKey").value }); $("geminiKey").value = ""; toast("✓ Cheia Gemini funcționează și e salvată"); await load(true);
+});
+$("pixabaySave").onclick = (e) => withBtn(e.currentTarget, async () => {
+  await api("pixabay", { key: $("pixabayKey").value }); $("pixabayKey").value = ""; toast("✓ Cheia Pixabay salvată"); await load(true);
 });
 $("pexelsSave").onclick = (e) => withBtn(e.currentTarget, async () => {
   await api("pexels", { key: $("pexelsKey").value }); $("pexelsKey").value = ""; toast("✓ Cheia Pexels salvată"); await load(true);

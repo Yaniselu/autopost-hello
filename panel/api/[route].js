@@ -53,7 +53,7 @@ const ALL_STYLES = ["pixel_art", "chalkboard", "glow_sketch", "ps2", "comic", "f
   "explainer_3d", "cinematic", "liquid_glass", "real_footage"];
 const BUSINESSES = ["salon", "cafe", "clinic", "restaurant", "store", "gym"];
 const PALETTES = ["random", "aurora", "sunset", "ocean", "neon", "mint", "cobalt", "tangerine", "emerald", "violet", "coral"];
-const SECRET_NAMES = ["GEMINI_API_KEY", "IG_USER_ID", "IG_ACCESS_TOKEN", "FB_PAGE_ID", "BLOB_READ_WRITE_TOKEN", "PEXELS_API_KEY", "GROQ_API_KEY"];
+const SECRET_NAMES = ["GEMINI_API_KEY", "IG_USER_ID", "IG_ACCESS_TOKEN", "FB_PAGE_ID", "BLOB_READ_WRITE_TOKEN", "PEXELS_API_KEY", "PIXABAY_API_KEY", "GROQ_API_KEY"];
 const KINDS = ["reel", "carousel", "story", "comments"];
 
 class UserError extends Error {}
@@ -406,6 +406,14 @@ const routes = {
     const r = await fetch("https://api.groq.com/openai/v1/models", { headers: { Authorization: `Bearer ${key}` } });
     if (!r.ok) throw new UserError(`Cheia Groq nu funcționează (${r.status}). Verifică dacă ai copiat-o complet.`);
     await gh.setSecret("GROQ_API_KEY", key);
+    return { ok: true };
+  },
+  async pixabay(req) {
+    const key = str((req.body || {}).key, 200);
+    if (!key) throw new UserError("Lipește cheia Pixabay.");
+    const r = await fetch(`https://pixabay.com/api/videos/?key=${encodeURIComponent(key)}&q=coffee&per_page=3`);
+    if (!r.ok) throw new UserError(`Cheia Pixabay nu funcționează (${r.status}). Verifică dacă ai copiat-o complet.`);
+    await gh.setSecret("PIXABAY_API_KEY", key);
     return { ok: true };
   },
   async pexels(req) {

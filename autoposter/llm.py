@@ -29,7 +29,7 @@ def redact(text: str) -> str:
     """Removes any secret value that might appear in an error message."""
     text = str(text)
     for name in ("GEMINI_API_KEY", "GROQ_API_KEY", "IG_ACCESS_TOKEN", "FB_PAGE_TOKEN",
-                 "PEXELS_API_KEY", "BLOB_READ_WRITE_TOKEN"):
+                 "PEXELS_API_KEY", "PIXABAY_API_KEY", "BLOB_READ_WRITE_TOKEN"):
         val = os.environ.get(name, "")
         if len(val) > 6:
             text = text.replace(val, "***")

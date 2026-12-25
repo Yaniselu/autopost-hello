@@ -1,4 +1,4 @@
-"""'Real footage' reels: genuinely filmed clips (Pexels, free for commercial use), cut to our own story.
+"""'Real footage' reels: genuinely filmed clips (Pixabay or Pexels, free for commercial use), cut to our own story.
 
 The LLM writes a short live-action script where every shot carries a search query for a clip that a camera
 operator could really have filmed. We fetch candidates, let the vision model look at them and pick the most
@@ -26,7 +26,7 @@ class FootageError(RuntimeError):
 
 
 def available() -> bool:
-    return bool(env("PEXELS_API_KEY", required=False))
+    return bool(env("PIXABAY_API_KEY", required=False) or env("PEXELS_API_KEY", required=False))
 
 
 SCRIPT = """
@@ -126,7 +126,38 @@ def generate_footage_story(cfg: dict, history: list) -> dict:
 
 
 # ====================================================================== finding clips
+FAKE = ("3d", "animation", "animated", "render", "cartoon", "ai generated", "ai-generated", "motion graphics", "green screen", "greenscreen")
+_cache: dict = {}
+
+
+def _pixabay(query: str) -> list:
+    """Filmed clips from Pixabay, converted to the Pexels shape the rest of the module uses."""
+    if query in _cache:
+        return _cache[query]
+    try:
+        r = requests.get("https://pixabay.com/api/videos/", timeout=30, params={
+            "key": env("PIXABAY_API_KEY"), "q": query[:100], "video_type": "film", "min_height": 1080, "safesearch": "true", "per_page": 40})
+    except requests.RequestException as e:
+        raise FootageError(f"Pixabay search failed ({type(e).__name__})") from None
+    if r.status_code != 200:   # never include the URL: it carries the key
+        raise FootageError(f"Pixabay search failed (HTTP {r.status_code})")
+    out = []
+    for h in r.json().get("hits", []):
+        if h.get("isAiGenerated") or any(w in (h.get("tags") or "").lower() for w in FAKE):
+            continue
+        sizes = [f for f in (h.get("videos") or {}).values() if f.get("url")]
+        thumb = next((f["thumbnail"] for f in sizes if f.get("thumbnail")), None)
+        out.append({"id": f"pixabay-{h['id']}", "duration": h.get("duration"), "url": h.get("pageURL"), "image": thumb, "user": {"name": h.get("user")},
+                    "video_files": [{"width": f.get("width"), "height": f.get("height"), "link": f["url"]} for f in sizes]})
+    _cache[query] = out
+    return out
+
+
 def _search(query: str, orientation: str | None = "portrait") -> list:
+    if env("PIXABAY_API_KEY", required=False):
+        found = _pixabay(query)
+        # Pixabay cannot filter by orientation: "portrait" keeps clips that stay sharp when cropped to 9:16
+        return [v for v in found if _upscale(v) <= 1.3] if orientation else found
     params = {"query": query, "per_page": 20, **({"orientation": orientation} if orientation else {})}
     last = None
     for url in APIS:
@@ -141,6 +172,10 @@ def _search(query: str, orientation: str | None = "portrait") -> list:
     raise FootageError(f"Pexels search failed ({last})")
 
 
+def _upscale(v: dict) -> float:
+    return min((max(W / f["width"], H / f["height"]) for f in v["video_files"] if f.get("width") and f.get("height")), default=99.0)
+
+
 def _best_file(v: dict) -> dict | None:
     """Smallest mp4 that still fills 1080x1920 without visible upscaling."""
     ok = []
@@ -148,7 +183,7 @@ def _best_file(v: dict) -> dict | None:
         w, h = f.get("width") or 0, f.get("height") or 0
         if w and h and f.get("link") and "mp4" in (f.get("file_type") or "mp4"):
             up = max(W / w, H / h)
-            if up <= 1.55:
+            if up <= 1.8:   # 1.78 = a 1920x1080 clip cropped to vertical
                 ok.append((up > 1.01, w * h if up <= 1.01 else -w * h, f))
     return min(ok, key=lambda x: x[:2])[2] if ok else None
 
@@ -183,7 +218,7 @@ def _sheet(cands: list) -> bytes | None:
             x, y = (t.width - 216) // 2, (t.height - 384) // 2
             im.paste(t.crop((x, y, x + 216, y + 384)), (i * 220 + 2, 3))
             got += 1
-        except (requests.RequestException, OSError, KeyError):
+        except (requests.RequestException, OSError, KeyError, TypeError):
             pass
         d.rectangle((i * 220 + 2, 3, i * 220 + 50, 53), fill="black")
         d.text((i * 220 + 14, 5), str(i), font=font, fill="white")

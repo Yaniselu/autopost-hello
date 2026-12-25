@@ -65,7 +65,7 @@ def pick_style(cfg: dict, history: list) -> str:
     style = cfg["video"].get("style", "rotate")
     from .footage import available
     if style == "real_footage" and not available():
-        print("[reel] real footage needs PEXELS_API_KEY -> using the style rotation")
+        print("[reel] real footage needs PIXABAY_API_KEY -> using the style rotation")
         style = "rotate"
     if style != "rotate":
         return "explainer_3d" if style == "story" else style
@@ -201,7 +201,7 @@ def run_job(cfg: dict, kind: str, mode: str) -> dict:
                     from .footage import FootageError, available, generate_footage_story, render_footage_reel
                     from .story import make_story_voice
                     if not available():
-                        raise FootageError("PEXELS_API_KEY is missing")
+                        raise FootageError("PIXABAY_API_KEY is missing")
                     post = generate_footage_story(cfg, history)
                     vo = make_story_voice(post, cfg, seed, work, history)
                     video = render_footage_reel(post, cfg, OUTPUT / f"reel-{stamp}.mp4", work, seed, vo, history)
