@@ -57,7 +57,8 @@ SCENES (the only pictures that exist):
 - Never ask for logos, brand names, text on screens, children, celebrities, drawings, 3D or robots.
 - Vary the framing: close-up of hands, a face, a wide place, over the shoulder. Two shots in a row must not look alike.
 - The clips are illustrations. Never present the people in them as our clients, and no testimonials or fake results.
-- ui (exactly 2 shots have one; its text is the SAME question the film is about, full, polite, specific to a {world}). "chat" is required, on "asks" or "reply";
+- ui (exactly 2 shots have one; its text is the SAME question the film is about, full, polite, specific to a {world}). "chat" is required, on "reply", and holds BOTH the
+  customer's question and the ai answer in one card;
   the other may be "notifications" on "busy", "timer" on "reply" or "checklist" on "owner": {{"type":"notifications","items":["max 6 words",...]}} |
   {{"type":"chat","messages":[{{"from":"customer"|"ai","text":"max 9 words"}},...],"badge":"max 5 words"}} |
   {{"type":"checklist","title":"max 4 words","items":["max 5 words",...]}} | {{"type":"timer","label":"max 3 words","from":"4 hours","to":"30 sec"}}
@@ -93,6 +94,20 @@ def _secs(text) -> float:
     return float(m.group(1).strip(".") or 0) * unit
 
 
+def _join_chat(shots: list) -> None:
+    """Writers often put the question on one shot and the answer on another: show both together, where the answer arrives."""
+    said = [(i, m) for i, s in enumerate(shots) if s["ui"]["type"] == "chat" for m in s["ui"]["messages"]]
+    if not said or any({m["from"] for m in s["ui"]["messages"]} == {"customer", "ai"} for s in shots if s["ui"]["type"] == "chat"):
+        return
+    q, a = (next((m for _, m in said if m["from"] == who), None) for who in ("customer", "ai"))
+    for s in shots:
+        if s["ui"]["type"] == "chat":
+            s["ui"] = {"type": "none"}
+    if q and a:
+        spot = next((s for s in shots[:-1] if s.get("scene") == "reply"), None) or shots[max(0, min(len(shots) - 2, max(i for i, _ in said)))]
+        spot["ui"] = {"type": "chat", "messages": [q, a], "badge": ""}
+
+
 def normalize(o: dict) -> dict:
     from .story import _short, _ui
     shots = []
@@ -104,14 +119,13 @@ def normalize(o: dict) -> dict:
             ui = {"type": "none"}
         if ui["type"] == "timer" and _secs(ui.get("from")) <= _secs(ui.get("to")):
             ui = {"type": "none"}   # the timer only makes sense when the wait gets shorter
-        if ui["type"] == "chat" and {m["from"] for m in ui["messages"]} != {"customer", "ai"}:
-            ui = {"type": "none"}   # half a conversation looks broken
         shots.append({"scene": str(s.get("scene") or "").strip().lower(), "query": _short(s["query"], 80), "alt": _short(s.get("alt"), 60), "line": _short(s["line"], 160), "ui": ui,
                       "mood": s.get("mood") if s.get("mood") in ("bad", "good", "neutral") else "neutral",
                       # fields the shared timeline / overlay expects
                       "set": "real", "era": "now", "time": "day", "transition": "cut", "icon": "star", "cast": [], "props": []})
     if len(shots) < 6:
         raise ValueError(f"only {len(shots)} usable shots, need 6-8")
+    _join_chat(shots)
     shots[-1]["ui"], shots[-1]["mood"] = {"type": "endcard"}, "good"
     o["shots"], o["cast"] = shots, []
     o["_voice_rate"] = "+0%"   # calm, unhurried read
