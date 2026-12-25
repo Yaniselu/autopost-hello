@@ -179,15 +179,15 @@ WORLDS = {
 PHONE = "phone smartphone mobile cellphone texting"
 LAPTOP = "laptop computer notebook macbook tablet"
 SCENES = {
-    "asks": ("a customer typing a question on a phone", (PHONE,),
+    "asks": ("a customer writing on a phone: the person or their hands with the phone clearly recognisable", (PHONE,),
              ("woman typing smartphone", "man texting phone", "hands typing phone", "person using smartphone", "woman phone cafe")),
     "browses": ("a customer looking at a website on a laptop or phone", (LAPTOP + " " + PHONE,),
                 ("woman using laptop home", "man browsing laptop", "online shopping laptop", "person laptop sofa", "woman laptop cafe")),
     "night": ("someone on a phone or laptop late in the evening, after closing time", (LAPTOP + " " + PHONE, "night evening bed bedroom dark lamp late sofa"),
               ("woman phone bed night", "man laptop night", "person phone dark room", "working late laptop night", "phone evening sofa")),
-    "waits": ("a customer waiting for an answer that does not come, phone or laptop in front of them",
+    "waits": ("a person looking at a phone or laptop with a serious, thoughtful or impatient face, as if no answer came",
               (LAPTOP + " " + PHONE, "waiting bored sad serious thinking worried tired stress stressed frustrated upset problem confused pensive"),
-              ("woman waiting phone", "bored man phone", "frustrated laptop", "worried woman phone", "thinking man laptop", "stressed laptop")),
+              ("woman waiting phone", "bored man phone", "serious woman smartphone", "worried woman phone", "thinking man laptop", "tired woman laptop", "man looking phone street")),
     "busy": ("the owner or staff of the {world} busy with work or customers", None, ()),
     "owner": ("the business owner at a laptop, reading or answering customers", (LAPTOP, "business work working office entrepreneur owner businesswoman businessman freelancer job"),
               ("small business owner laptop", "entrepreneur working laptop", "businesswoman laptop office", "man working laptop office", "freelancer laptop")),
@@ -253,7 +253,8 @@ def world_pool(name: str, recent: set, size: int = 24) -> list:
 
 
 # ====================================================================== finding clips
-FAKE = ("3d", "animation", "animated", "render", "cartoon", "ai generated", "ai-generated", "motion graphics", "green screen", "greenscreen")
+FAKE = ("3d", "animation", "animated", "render", "cartoon", "ai generated", "ai-generated", "motion graphics", "green screen", "greenscreen",
+        "glitch", "neon", "effect", "horror", "psychedelic", "surreal", "hacker", "matrix", "vr", "silhouette")
 # real children never appear in the company's adverts
 CHILDREN = set("child children kid kids boy boys baby babies toddler infant teen teenager teenagers schoolboy schoolgirl pupil pupils kindergarten "
                "school daughter son".split())
@@ -438,9 +439,13 @@ def _scene_clips(shot: dict, need: float, world: list, recent: set) -> list:
         im = _thumb(v)
         if im is not None and not _studio(im):
             out.append(v)
-        if len(out) == 8:
+        if len(out) == 10:
             break
     return out
+
+
+def _ranks(ans: dict) -> list:
+    return [[int(k) for k in (x if isinstance(x, list) else [x])] for x in ans["picks"]]
 
 
 def _cast(post: dict, tl: dict, cfg: dict, world: list, recent: set) -> list:
@@ -462,18 +467,19 @@ def _cast(post: dict, tl: dict, cfg: dict, world: list, recent: set) -> list:
         ans = generate(
             f"You are the editor of a brand film for a large technology company. Each image shows the numbered candidate clips for one shot.\n{lines}\n"
             "Choose ONE option per image. Rules, most important first: 1) the picture shows exactly what the voice says, so that someone watching without sound "
-            "follows the story; 2) NEVER a child or teenager, a visible brand name, a revealing picture, or someone posing for the camera; 3) natural, real "
-            "places, good light; 4) the shots look good next to each other: similar light and colours, clips by the same author where they fit equally well, "
-            "never the same clip twice; 5) image 1 is the strongest picture.\n"
-            f'Return ONLY JSON with exactly {n} numbers: {{"picks": [option for image 1, option for image 2, ...]}}',
-            cfg, kind="light", images=[_sheet(c) for c in cands], attempts=5, validate=lambda o: [int(x) for x in o["picks"]][(n - 1) // 2])
-        picks = [int(x) for x in ans["picks"]]
+            "follows the story, with a person or their hands clearly recognisable; 2) NEVER a child or teenager, a visible brand name, a revealing picture, or someone posing for the camera; 3) natural, real "
+            "places and natural light: no coloured or neon light, filters, glitches or other effects; 4) the shots look good next to each other: similar light and colours, clips by the same author where they fit equally well, "
+            "never the same clip twice; 5) image 1 is the strongest picture, understood in "
+            "half a second: a person with a phone or laptop, not just the back of a device.\n"
+            f'Return ONLY JSON: {{"picks": [[best, second, third option for image 1], [... for image 2], ...]}} with exactly {n} lists.',
+            cfg, kind="light", images=[_sheet(c) for c in cands], attempts=5, validate=lambda o: _ranks(o)[(n - 1) // 2])
+        picks = _ranks(ans)
     except Exception as e:  # noqa: BLE001 - the order by tags is a fair start, and the check below looks at every picture
         print(f"[footage] visual pick skipped ({type(e).__name__})")
     out = []
     for i, c in enumerate(cands):
-        k = picks[i] if i < len(picks) and 0 <= picks[i] < len(c) else 0
-        out.append([c[k]] + c[:k] + c[k + 1:])
+        top = list(dict.fromkeys(k for k in (picks[i] if i < len(picks) else []) if 0 <= k < len(c)))
+        out.append([c[k] for k in top] + [v for k, v in enumerate(c) if k not in top])
     return out
 
 
@@ -510,9 +516,10 @@ def _reject(post: dict, paths: list[Path], tl: dict, cfg: dict) -> dict:
         "You are the brand-safety and quality reviewer of a large technology company. Each numbered column shows three moments of one shot of a short film:\n"
         f"{lines}\nReject a shot ONLY for one of these reasons: \"child\" (a child or teenager is visible), \"brand\" (a readable name or logo of a "
         "company or product is prominent), \"mismatch\" (the picture does not show what is listed for that shot, for example no phone or laptop where a customer "
-        "should be writing), \"unclear\" (you cannot tell what is shown, or it is very blurred or nearly black), \"unsafe\" (injury, alcohol focus, revealing "
+        "should be writing), \"unclear\" (you cannot tell what is shown, or only the back or edge of a device, or it is very blurred or nearly black), \"effect\" (coloured or neon light, filters, "
+        "glitches, double exposure or anything that does not look like natural filming), \"unsafe\" (injury, alcohol focus, revealing "
         "or suggestive, or framed on a body part such as chest, hips or stomach instead of the person or the work).\n"
-        'Return ONLY JSON: {"rejected": [{"shot": number, "reason": "child|brand|mismatch|unclear|unsafe"}]} with an empty list if all shots are fine.',
+        'Return ONLY JSON: {"rejected": [{"shot": number, "reason": "child|brand|mismatch|unclear|effect|unsafe"}]} with an empty list if all shots are fine.',
         cfg, kind="light", images=[_final_frames(paths, tl)], attempts=6, validate=lambda o: [int(x["shot"]) for x in o["rejected"]])
     return {int(x["shot"]) - 1: str(x.get("reason"))[:20] for x in ans["rejected"] if 0 < int(x["shot"]) <= len(paths)}
 
