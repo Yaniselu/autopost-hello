@@ -14547,5 +14547,77 @@
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261225-225130-jzflY2maHFfMo4bdSQhyY0M6dcb8HI.mp4",
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261225-225130-imMYBpP8H94bNNHArNNZp97ulG0aqi.jpg"
   ]
+ },
+ {
+  "time": "2026-12-26T00:56+02:00",
+  "type": "reel",
+  "mode": "test",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/51860189042",
+  "topic": "one-minute fixes that make a business look more professional online",
+  "pillar": "one-minute fixes that make a business look more professional online",
+  "hook": "Why do online visitors leave so fast?",
+  "caption": "When visitors wait on your site, silence feels like an empty front desk. An instant response looks professional and keeps them from booking somewhere else.\nHow quickly does your website answer questions today?\nComment DEMO and we'll send you a free demo in DM.\n\n#barbershopbusiness #smallbusinesstips #customerservice #onlinebooking #websiteconversion",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Why do online visitors leave so fast?",
+    "type": "question"
+   },
+   {
+    "text": "Silence makes your business feel closed.",
+    "type": "bold_claim"
+   },
+   {
+    "text": "What happens while website visitors wait?",
+    "type": "curiosity"
+   }
+  ],
+  "style": "real_footage",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "plan": {
+   "style": "real_footage",
+   "look": "real_footage",
+   "theme": "light",
+   "palette": "cobalt",
+   "business": "barber shop",
+   "story_type": "psychology",
+   "clips": [
+    {
+     "id": "pixabay-378913",
+     "url": "https://pixabay.com/videos/id-378913/",
+     "by": "mostafa_meraji"
+    },
+    {
+     "id": "pixabay-51910",
+     "url": "https://pixabay.com/videos/id-51910/",
+     "by": "chuduyen215"
+    },
+    {
+     "id": "pixabay-378908",
+     "url": "https://pixabay.com/videos/id-378908/",
+     "by": "mostafa_meraji"
+    },
+    {
+     "id": "pixabay-50735",
+     "url": "https://pixabay.com/videos/id-50735/",
+     "by": "chuduyen215"
+    },
+    {
+     "id": "pixabay-50736",
+     "url": "https://pixabay.com/videos/id-50736/",
+     "by": "chuduyen215"
+    },
+    {
+     "id": "pixabay-378906",
+     "url": "https://pixabay.com/videos/id-378906/",
+     "by": "mostafa_meraji"
+    }
+   ]
+  },
+  "status": "test",
+  "previews": [
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261225-225646-zMxwpwvJCrnom5kfABU3vwNveXdFoL.mp4",
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261225-225646-xCtcRxhGDmEuackrIABAuc2cHPAkn6.jpg"
+  ]
  }
 ]
