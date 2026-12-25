@@ -14398,5 +14398,82 @@
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261225-223624-EK3D8RoSCJ2eSIORg77Cgv2jn6R5it.mp4",
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261225-223624-u2WtMR2thYNqLqsfvfNpScrnjXVvXc.jpg"
   ]
+ },
+ {
+  "time": "2026-12-26T00:46+02:00",
+  "type": "reel",
+  "mode": "test",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/51859447532",
+  "topic": "why showing prices and answers upfront gets more sales",
+  "pillar": "why showing prices and answers upfront gets more sales",
+  "hook": "Why do visitors leave without asking questions?",
+  "caption": "Most website visitors will not reach out to ask for basic information. Showing upfront details and answering questions instantly builds trust before a competitor can.\n\nDo your website visitors find pricing right away?\n\nComment DEMO and we will send you a free demo in DM.\n\n#smallbusiness #websiteai #leadgeneration #customerinquiries #businessautomation",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Hiding your pricing makes buyers walk away.",
+    "type": "bold_claim"
+   },
+   {
+    "text": "Why do visitors leave without asking questions?",
+    "type": "question"
+   },
+   {
+    "text": "Missing pricing turns website visitors into lost sales.",
+    "type": "pain"
+   }
+  ],
+  "style": "real_footage",
+  "voice": "en-US-BrianMultilingualNeural",
+  "plan": {
+   "style": "real_footage",
+   "look": "real_footage",
+   "theme": "light",
+   "palette": "violet",
+   "business": "bike shop",
+   "story_type": "do_this",
+   "clips": [
+    {
+     "id": "pixabay-150353",
+     "url": "https://pixabay.com/videos/id-150353/",
+     "by": "blackmarketmusic"
+    },
+    {
+     "id": "pixabay-137257",
+     "url": "https://pixabay.com/videos/id-137257/",
+     "by": "blackmarketmusic"
+    },
+    {
+     "id": "pixabay-177164",
+     "url": "https://pixabay.com/videos/id-177164/",
+     "by": "ArtFlores99"
+    },
+    {
+     "id": "pixabay-140595",
+     "url": "https://pixabay.com/videos/id-140595/",
+     "by": "jadeallencook"
+    },
+    {
+     "id": "pixabay-70732",
+     "url": "https://pixabay.com/videos/id-70732/",
+     "by": "xat-ch"
+    },
+    {
+     "id": "pixabay-150317",
+     "url": "https://pixabay.com/videos/id-150317/",
+     "by": "blackmarketmusic"
+    },
+    {
+     "id": "pixabay-83865",
+     "url": "https://pixabay.com/videos/id-83865/",
+     "by": "SYG_Anime"
+    }
+   ]
+  },
+  "status": "test",
+  "previews": [
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261225-224609-XRdRG2QYpEsR7m9bSlQFkXyHsYzgRg.mp4",
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261225-224609-IpPtn1mzFTuwbuPT5KSuv1P2PsFyTZ.jpg"
+  ]
  }
 ]
