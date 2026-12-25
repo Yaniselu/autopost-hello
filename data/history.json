@@ -14249,5 +14249,82 @@
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261225-222215-t2epo5RHO8RO55hBPJk8iwJSaoSiLK.mp4",
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261225-222215-ZG48np5gFh7cnrvcuTlP7MCBHHd3HU.jpg"
   ]
+ },
+ {
+  "time": "2026-12-26T00:29+02:00",
+  "type": "reel",
+  "mode": "test",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/51857583103",
+  "topic": "what happens behind the scenes when an AI assistant answers a customer",
+  "pillar": "what happens behind the scenes when an AI assistant answers a customer",
+  "hook": "Ever wonder what happens behind your website chat?",
+  "caption": "What actually happens behind your website chat?\nYour site answers questions, checks availability, and books visitors while you work.\nHow long does it usually take you to answer messages?\nComment DEMO and we'll send you a free demo in DM.\n\n#smallbusinessowner #gymowner #customerservice #leadgeneration #businesstips",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "What happens behind your website chat?",
+    "type": "question"
+   },
+   {
+    "text": "Your website works while you train clients.",
+    "type": "bold_claim"
+   },
+   {
+    "text": "3 things happen the second visitors ask.",
+    "type": "curiosity"
+   }
+  ],
+  "style": "real_footage",
+  "voice": "en-US-BrianMultilingualNeural",
+  "plan": {
+   "style": "real_footage",
+   "look": "real_footage",
+   "theme": "light",
+   "palette": "tangerine",
+   "business": "gym",
+   "story_type": "three_signs",
+   "clips": [
+    {
+     "id": "pixabay-135161",
+     "url": "https://pixabay.com/videos/id-135161/",
+     "by": "blackmarketmusic"
+    },
+    {
+     "id": "pixabay-38084",
+     "url": "https://pixabay.com/videos/id-38084/",
+     "by": "mephala1980"
+    },
+    {
+     "id": "pixabay-135159",
+     "url": "https://pixabay.com/videos/id-135159/",
+     "by": "blackmarketmusic"
+    },
+    {
+     "id": "pixabay-169446",
+     "url": "https://pixabay.com/videos/id-169446/",
+     "by": "magicmore"
+    },
+    {
+     "id": "pixabay-135162",
+     "url": "https://pixabay.com/videos/id-135162/",
+     "by": "blackmarketmusic"
+    },
+    {
+     "id": "pixabay-87592",
+     "url": "https://pixabay.com/videos/id-87592/",
+     "by": "oybekostanov"
+    },
+    {
+     "id": "pixabay-135156",
+     "url": "https://pixabay.com/videos/id-135156/",
+     "by": "blackmarketmusic"
+    }
+   ]
+  },
+  "status": "test",
+  "previews": [
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261225-222946-iwyKBfsNPicx2sTP2lpYiK8SWabQFW.mp4",
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261225-222946-UkpTBd3ECRDGtPAixe1GT17sBv11WN.jpg"
+  ]
  }
 ]
