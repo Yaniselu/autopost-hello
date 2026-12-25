@@ -14840,5 +14840,82 @@
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261225-231436-RyqEUWSAxANPes8wOrNRSRO1cuUK9W.mp4",
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261225-231436-s96iswAPdY7KGEH4teGc93id096ILO.jpg"
   ]
+ },
+ {
+  "time": "2026-12-26T01:20+02:00",
+  "type": "reel",
+  "mode": "test",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/51863292055",
+  "topic": "one-minute fixes that make a business look more professional online",
+  "pillar": "one-minute fixes that make a business look more professional online",
+  "hook": "Does your website answer when you are busy?",
+  "caption": "The fastest way to look like an established company is answering right away. When visitors get clear answers on your site, trust builds immediately. What is the question you answer most often? Comment DEMO and we will send you a free demo in DM.\n\n#smallbusinessowner #customworkshop #websitetips #servicebusiness #customercommunication",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Does your website answer when you are busy?",
+    "type": "question"
+   },
+   {
+    "text": "Silence on your website looks like closed doors.",
+    "type": "bold_claim"
+   },
+   {
+    "text": "POV: a customer asks a question right now.",
+    "type": "curiosity"
+   }
+  ],
+  "style": "real_footage",
+  "voice": "en-US-AvaMultilingualNeural",
+  "plan": {
+   "style": "real_footage",
+   "look": "real_footage",
+   "theme": "light",
+   "palette": "emerald",
+   "business": "workshop",
+   "story_type": "pov",
+   "clips": [
+    {
+     "id": "pixabay-150311",
+     "url": "https://pixabay.com/videos/id-150311/",
+     "by": "blackmarketmusic"
+    },
+    {
+     "id": "pixabay-80762",
+     "url": "https://pixabay.com/videos/id-80762/",
+     "by": "rcitskin"
+    },
+    {
+     "id": "pixabay-150348",
+     "url": "https://pixabay.com/videos/id-150348/",
+     "by": "blackmarketmusic"
+    },
+    {
+     "id": "pixabay-150347",
+     "url": "https://pixabay.com/videos/id-150347/",
+     "by": "blackmarketmusic"
+    },
+    {
+     "id": "pixabay-150319",
+     "url": "https://pixabay.com/videos/id-150319/",
+     "by": "blackmarketmusic"
+    },
+    {
+     "id": "pixabay-150313",
+     "url": "https://pixabay.com/videos/id-150313/",
+     "by": "blackmarketmusic"
+    },
+    {
+     "id": "pixabay-57082",
+     "url": "https://pixabay.com/videos/id-57082/",
+     "by": "sensorycznyTata"
+    }
+   ]
+  },
+  "status": "test",
+  "previews": [
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261225-232041-Rp03EApO1yYTVaoBn6wU572UnHNzbP.mp4",
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261225-232041-FscG4el7Q7oxA6gvS2k3jmmF5XhEE0.jpg"
+  ]
  }
 ]
