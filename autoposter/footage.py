@@ -6,6 +6,7 @@ natural and consistent ones, then cut them to the voiceover. No 3D and no filter
 punch-in cuts, captions and the same phone / notification UI as the other story reels.
 """
 import io
+import re
 import json
 import random
 import subprocess
@@ -52,6 +53,7 @@ SHOTS: 6 to 8, each one clip. Per shot:
 - ui (at most 3 shots have one): {{"type":"notifications","items":["max 6 words",...]}} |
   {{"type":"chat","messages":[{{"from":"customer"|"ai","text":"max 9 words"}},...],"badge":"max 5 words"}} |
   {{"type":"checklist","title":"max 4 words","items":["max 5 words",...]}} | {{"type":"timer","label":"max 3 words","from":"4 hours","to":"30 sec"}}
+  (timer = a wait getting SHORTER, slow way first; never use it to count up)
 - The FIRST line is the hook (max 8 words) and its clip shows the problem already happening, with movement or a strong face.
 - The LAST shot is a calm, happy moment in the same kind of business (owner closing up, serving a customer, drinking coffee) with the call to action: {cta_rule}.
 
@@ -72,6 +74,14 @@ SHAPES = {
 }
 
 
+def _secs(text) -> float:
+    m = re.search(r"([\d.]+)\s*([a-z]*)", str(text or "").lower())
+    if not m:
+        return 0.0
+    unit = {"s": 1, "m": 60, "h": 3600, "d": 86400, "w": 604800}.get(m.group(2)[:1], 1)
+    return float(m.group(1).strip(".") or 0) * unit
+
+
 def normalize(o: dict) -> dict:
     from .story import _short, _ui
     shots = []
@@ -81,6 +91,8 @@ def normalize(o: dict) -> dict:
         ui = _ui(s.get("ui"))
         if ui["type"] not in ("notifications", "chat", "checklist", "timer"):
             ui = {"type": "none"}
+        if ui["type"] == "timer" and _secs(ui.get("from")) <= _secs(ui.get("to")):
+            ui = {"type": "none"}   # the timer only makes sense when the wait gets shorter
         if ui["type"] == "chat" and {m["from"] for m in ui["messages"]} != {"customer", "ai"}:
             ui = {"type": "none"}   # half a conversation looks broken
         shots.append({"query": _short(s["query"], 80), "alt": _short(s.get("alt"), 60), "line": _short(s["line"], 160), "ui": ui,
@@ -322,6 +334,52 @@ def _duration(p: Path) -> float:
     return int(m[1]) * 3600 + int(m[2]) * 60 + float(m[3]) if m else 0.0
 
 
+def _framing(clip: Path, ss: float, span: float) -> tuple[str, float]:
+    """(crop filter that removes black bars, horizontal position 0..1 of the vertical window around the people)."""
+    from PIL import Image
+    raw = []
+    for k in (0.1, 0.5, 0.9):
+        out = subprocess.run([FFMPEG, "-v", "error", "-ss", f"{ss + span * k:.2f}", "-i", str(clip), "-frames:v", "1", "-f", "image2pipe",
+                              "-c:v", "png", "-"], capture_output=True).stdout
+        if out:
+            raw.append(np.asarray(Image.open(io.BytesIO(out)).convert("RGB"), np.float32))
+    if not raw:
+        return "", 0.5
+    a = np.stack(raw)
+    h, w = a.shape[1:3]
+    lum = a.max(axis=3)
+    rows, cols = np.percentile(lum, 98, axis=(0, 2)) > 24, np.percentile(lum, 98, axis=(0, 1)) > 24
+    y0, y1 = (int(np.argmax(rows)), h - int(np.argmax(rows[::-1]))) if rows.any() else (0, h)
+    x0, x1 = (int(np.argmax(cols)), w - int(np.argmax(cols[::-1]))) if cols.any() else (0, w)
+    # real letterboxing is on both sides; a dark scene is usually dark on one side only
+    if min(y0, h - y1) < 4 or y1 - y0 < h * 0.6:
+        y0, y1 = 0, h
+    if min(x0, w - x1) < 4 or x1 - x0 < w * 0.3:
+        x0, x1 = 0, w
+    crop = ""
+    if (y0, y1, x0, x1) != (0, h, 0, w):
+        y0, y1, x0, x1 = [v + d for v, d in zip((y0, y1, x0, x1), (2 if y0 else 0, -2 if y1 < h else 0, 2 if x0 else 0, -2 if x1 < w else 0))]
+        crop = f"crop={(x1 - x0) // 2 * 2}:{(y1 - y0) // 2 * 2}:{x0}:{y0},"
+        a = a[:, y0:y1, x0:x1]
+    h, w = a.shape[1:3]
+    win = round(h * W / H)
+    if win >= w - 2:
+        return crop, 0.5
+    small = np.stack([np.asarray(Image.fromarray(f.astype(np.uint8)).resize((160, 90)), np.float32) for f in a])
+    R, G, B = small[..., 0], small[..., 1], small[..., 2]
+    skin = (R > 60) & (R > G * 1.08) & (G > B * 1.02) & (R - B > 18) & (R - B < 130)
+    g = small.mean(axis=3)
+    detail = np.abs(np.diff(g, axis=2, prepend=g[..., :1])) + np.abs(np.diff(g, axis=1, prepend=g[:, :1]))
+    move = np.abs(g - g.mean(axis=0, keepdims=True))
+    norm = lambda x: x.sum(axis=(0, 1)) / (x.sum() + 1e-6)  # noqa: E731
+    col = norm(detail) + 1.3 * norm(skin.astype(np.float32)) + 0.7 * norm(move)
+    n = max(1, round(win / w * 160))
+    score = np.convolve(col, np.hanning(n + 2)[1:-1], mode="valid")
+    pos = np.arange(len(score)) / max(1, len(score) - 1)
+    score = score * (1 - 0.12 * np.abs(pos - 0.5) * 2)   # when in doubt stay near the middle
+    return crop, float(pos[int(np.argmax(score))])
+
+
 def cut_frames(clips: list[Path], tl: dict, fps: int, out: Path) -> list[Path]:
     """Cuts every clip to its shot. Shots over 3.4 s get a punch-in half way, so the picture keeps changing."""
     out.mkdir(parents=True, exist_ok=True)
@@ -330,12 +388,13 @@ def cut_frames(clips: list[Path], tl: dict, fps: int, out: Path) -> list[Path]:
     for i, clip in enumerate(clips):
         n = starts[i + 1] - starts[i]
         ss = max(0.0, min((_duration(clip) - n / fps) * 0.35, 4.0))
+        crop, px = _framing(clip, ss, n / fps)
         parts = [(n, 1.0)] if n / fps <= 3.4 else [(n // 2, 1.0), (n - n // 2, 1.16)]
         got, last = 0, None
         for k, (m, zoom) in enumerate(parts):
             zw, zh = int(W * zoom) // 2 * 2, int(H * zoom) // 2 * 2
             subprocess.run([FFMPEG, "-y", "-v", "error", "-ss", f"{ss + got / fps:.3f}", "-i", str(clip), "-an", "-vf",
-                            f"fps={fps},scale={zw}:{zh}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H}:(iw-{W})/2:(ih-{H})*0.4,{GRADE}",
+                            f"fps={fps},{crop}scale={zw}:{zh}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H}:(iw-{W})*{px:.3f}:(ih-{H})*0.4,{GRADE}",
                             "-frames:v", str(m), "-q:v", "2", str(out / f"s{i:02d}_{k}_%04d.jpg")], check=True)
             files = sorted(out.glob(f"s{i:02d}_{k}_*.jpg"))[:m]
             last = files[-1] if files else last
