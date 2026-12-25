@@ -53,10 +53,12 @@ SHOTS: 6 to 8, each one clip. Per shot:
 - ui (at most 3 shots have one): {{"type":"notifications","items":["max 6 words",...]}} |
   {{"type":"chat","messages":[{{"from":"customer"|"ai","text":"max 9 words"}},...],"badge":"max 5 words"}} |
   {{"type":"checklist","title":"max 4 words","items":["max 5 words",...]}} | {{"type":"timer","label":"max 3 words","from":"4 hours","to":"30 sec"}}
+  (checklist = GOOD things that get done, each one is ticked green; never list problems or missing things in it)
   (timer = a wait getting SHORTER, slow way first; never use it to count up)
 - The FIRST line is the hook (max 8 words) and its clip shows the problem already happening, with movement or a strong face.
 - The LAST shot is a calm, happy moment in the same kind of business (owner closing up, serving a customer, drinking coffee) with the call to action: {cta_rule}.
 
+Never promise results or how fast they come (no "overnight", "double your sales", "more clients guaranteed"): describe what the tool does.
 hooks: 3 alternative FIRST lines {{"text": max 8 words, "type": question|bold_claim|number|pain|curiosity|myth, "spoken": the same line said naturally}};
 "best_hook": 0-2. business: one word for the kind of business shown (e.g. salon, cafe, bakery; never "service"). cta: max 7 words.
 Caption: 2-3 very short lines: the hook, the one lesson, a question that invites comments. Max 2 emojis. hashtags: exactly {hashtags_count}.
