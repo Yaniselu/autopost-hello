@@ -13861,5 +13861,56 @@
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261225-163539-0P7lKfyU44iqY7pcf4ilNcXiPaLp6v.mp4",
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261225-163539-KXfVRNSvgKjH8SG0OOOfUNLZqjHaUo.jpg"
   ]
+ },
+ {
+  "time": "2026-12-25T19:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-25T19:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/51818482706",
+  "topic": "simple things a small business can put on autopilot this week, no tech skills",
+  "pillar": "simple things a small business can put on autopilot this week, no tech skills",
+  "hook": "Are missed replies ruining your time off?",
+  "caption": "Taking a vacation shouldn't mean constantly checking customer messages.\nAnswering basic questions upfront keeps your pipeline full while you relax.\nHow do you handle website questions when you're off the clock? 🏖️\n\nComment DEMO and we'll send you a free demo in DM.\n\n#smallbusiness #businessowner #customercare #growthtips #vacationmode",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Taking a vacation shouldn't mean losing customers.",
+    "type": "pain"
+   },
+   {
+    "text": "POV: your phone buzzes on the beach.",
+    "type": "curiosity"
+   },
+   {
+    "text": "Are missed replies ruining your time off?",
+    "type": "question"
+   }
+  ],
+  "style": "chalkboard",
+  "voice": "en-US-BrianMultilingualNeural",
+  "plan": {
+   "style": "chalkboard",
+   "look": "chalkboard",
+   "theme": "light",
+   "palette": "violet",
+   "business": "gym",
+   "story_type": "vacation",
+   "sets": [
+    "beach",
+    "cabin",
+    "shop"
+   ],
+   "names": [
+    "Leo",
+    "Chloe"
+   ]
+  },
+  "ig_id": "18113821631529976",
+  "permalink": "https://www.instagram.com/reel/DhYR3meO4-B/",
+  "fb_id": "2339823736816205",
+  "fb_link": "https://www.facebook.com/reel/2339823736816205",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
