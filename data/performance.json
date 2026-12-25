@@ -5959,5 +5959,27 @@
   "hour": "13:01",
   "time": "2026-12-25T13:01+02:00",
   "permalink": "https://www.instagram.com/p/DhXoBGSmhFh/"
+ },
+ "18113821631529976": {
+  "fetched": "2026-12-25T22:10:19.070847+00:00",
+  "metrics": {
+   "views": 121,
+   "reach": 79,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 0,
+   "avg_watch_s": 2.7
+  },
+  "score": 130.9,
+  "type": "reel",
+  "style": "chalkboard",
+  "pillar": "simple things a small business can put on autopilot this week, no tech skills",
+  "hook_type": "question",
+  "hook": "Are missed replies ruining your time off?",
+  "hour": "19:01",
+  "time": "2026-12-25T19:01+02:00",
+  "permalink": "https://www.instagram.com/reel/DhYR3meO4-B/"
  }
 }
