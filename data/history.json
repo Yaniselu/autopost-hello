@@ -14475,5 +14475,77 @@
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261225-224609-XRdRG2QYpEsR7m9bSlQFkXyHsYzgRg.mp4",
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261225-224609-IpPtn1mzFTuwbuPT5KSuv1P2PsFyTZ.jpg"
   ]
+ },
+ {
+  "time": "2026-12-26T00:51+02:00",
+  "type": "reel",
+  "mode": "test",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/51859456840",
+  "topic": "simple things a small business can put on autopilot this week, no tech skills",
+  "pillar": "simple things a small business can put on autopilot this week, no tech skills",
+  "hook": "POV: your phone buzzes while your hands are full.",
+  "caption": "Stopping hands-on work to answer basic inquiries slows your entire day down. An AI assistant on your website answers questions and collects booking details on autopilot.\n\nWhich question do you find yourself answering most often?\n\nComment DEMO and we will send you a free demo in DM.\n\n#smallbusinessowner #bakerylife #businessautomation #customerservicetips #leadcapture",
+  "hook_type": "pain",
+  "hook_options": [
+   {
+    "text": "POV: your phone buzzes while your hands are full.",
+    "type": "pain"
+   },
+   {
+    "text": "Stop answering the same three customer questions.",
+    "type": "bold_claim"
+   },
+   {
+    "text": "What if orders booked themselves while you worked?",
+    "type": "question"
+   }
+  ],
+  "style": "real_footage",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "plan": {
+   "style": "real_footage",
+   "look": "real_footage",
+   "theme": "light",
+   "palette": "coral",
+   "business": "bakery",
+   "story_type": "pov",
+   "clips": [
+    {
+     "id": "pixabay-43653",
+     "url": "https://pixabay.com/videos/id-43653/",
+     "by": "aghyadnajjar"
+    },
+    {
+     "id": "pixabay-137257",
+     "url": "https://pixabay.com/videos/id-137257/",
+     "by": "blackmarketmusic"
+    },
+    {
+     "id": "pixabay-207994",
+     "url": "https://pixabay.com/videos/id-207994/",
+     "by": "NGUYENTHONG7997"
+    },
+    {
+     "id": "pixabay-140595",
+     "url": "https://pixabay.com/videos/id-140595/",
+     "by": "jadeallencook"
+    },
+    {
+     "id": "pixabay-207991",
+     "url": "https://pixabay.com/videos/id-207991/",
+     "by": "NGUYENTHONG7997"
+    },
+    {
+     "id": "pixabay-46989",
+     "url": "https://pixabay.com/videos/id-46989/",
+     "by": "NickyPe"
+    }
+   ]
+  },
+  "status": "test",
+  "previews": [
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261225-225130-jzflY2maHFfMo4bdSQhyY0M6dcb8HI.mp4",
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261225-225130-imMYBpP8H94bNNHArNNZp97ulG0aqi.jpg"
+  ]
  }
 ]
