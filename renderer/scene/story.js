@@ -430,7 +430,7 @@ function realPose(c, p, t, moving, seated, o) {
   } else if (seated) {
     c.root.position.y = o.seat - c.hipH + 0.09; c.legs.forEach((l, i) => { l.rotation.x = -1.42; l.rotation.z = (i ? 1 : -1) * 0.06; }); K.forEach((k) => (k.rotation.x = 1.42));
   }
-  if (p === "celebrate") { K[0].rotation.x = -c.legs[0].rotation.x * 2; K[1].rotation.x = -c.legs[1].rotation.x * 2; }
+  if (p === "celebrate" && !seated) { K[0].rotation.x = -c.legs[0].rotation.x * 2; K[1].rotation.x = -c.legs[1].rotation.x * 2; }
   const sideIn = (i, v) => (A[i].rotation.y = (i ? -1 : 1) * v);
   if (p === "phone") { A.forEach((a, i) => { a.rotation.x = -0.4; a.rotation.z = (i ? -1 : 1) * 0.12; sideIn(i, 0.5); }); E.forEach((e) => (e.rotation.x = -1.5)); c.head.rotation.x = 0.38; }
   if (p === "call") { A[1].rotation.set(-0.5, 0, 0.42); E[1].rotation.x = -2.5; c.head.rotation.z = -0.12; }
@@ -440,7 +440,8 @@ function realPose(c, p, t, moving, seated, o) {
   if (p === "wave") { A[1].rotation.set(0, 0, 2.2); E[1].rotation.set(0, 0, 0.35 + Math.sin(t * 10) * 0.45); }
   if (p === "point") { A[1].rotation.set(-1.45, 0, 0.15); E[1].rotation.x = -0.05; }
   if (p === "carry") { A.forEach((a, i) => { a.rotation.x = -0.75; a.rotation.z = (i ? -1 : 1) * 0.08; }); E.forEach((e) => (e.rotation.x = -0.75)); }
-  if (p === "celebrate") { A.forEach((a, i) => (a.rotation.z = (i ? 1 : -1) * (2.6 - Math.sin(t * 7) * 0.2))); E.forEach((e) => (e.rotation.x = -0.2)); }
+  if (p === "celebrate" && seated) { A.forEach((a, i) => a.rotation.set(-0.9, 0, (i ? 1 : -1) * 0.25)); E.forEach((e) => (e.rotation.x = -1.6 + Math.sin(t * 7) * 0.12)); }
+  else if (p === "celebrate") { A.forEach((a, i) => (a.rotation.z = (i ? 1 : -1) * (2.6 - Math.sin(t * 7) * 0.2))); E.forEach((e) => (e.rotation.x = -0.2)); }
   if (p === "facepalm") { A[1].rotation.set(-0.95, -0.2, 0.35); E[1].rotation.x = -2.25; c.head.rotation.x = 0.3; }
   if (p === "shrug") { const k = Math.abs(Math.sin(t * 2.5)); A.forEach((a, i) => { a.rotation.set(-0.15, 0, (i ? 1 : -1) * (0.35 + k * 0.15)); }); E.forEach((e, i) => e.rotation.set(-1.35, 0, (i ? 1 : -1) * 0.5)); c.head.rotation.z = 0.12; }
   if (p === "panic") { A.forEach((a, i) => (a.rotation.z = (i ? 1 : -1) * (2.3 + Math.sin(t * 18 + i) * 0.3))); E.forEach((e) => (e.rotation.x = -0.7)); }
@@ -1474,7 +1475,8 @@ function put(c, o) {
   c.mouth.rotation.set(0, 0, c.real ? 0 : Math.PI); c.mouth.scale.set(1, 1, 1); c.mouth.position.y = c.mouthY ?? -0.075;
   const breath = Math.sin(t * 2.4 + c.ph) * 0.01;
   const moving = p === "walk" || p === "run";
-  const seated = o.seat !== undefined && o.seat !== null && !moving && p !== "celebrate";
+  const inCar = Math.abs(o.x - PLACE_X.car) < 1;   // nobody stands up inside a car
+  const seated = o.seat !== undefined && o.seat !== null && !moving && (p !== "celebrate" || inCar);
   if (moving) {
     const f = p === "run" ? 17 : 11, s = Math.sin(t * f + c.ph), a = p === "run" ? 0.9 : 0.65;
     c.legs[0].rotation.x = s * a; c.legs[1].rotation.x = -s * a; c.arms[0].rotation.x = -s * a * 0.85; c.arms[1].rotation.x = s * a * 0.85;
@@ -1490,7 +1492,7 @@ function put(c, o) {
   if (p === "wave") c.arms[1].rotation.z = 2.5 + Math.sin(t * 10) * 0.35;
   if (p === "point") { c.arms[1].rotation.x = -1.45; c.arms[1].rotation.z = 0.2; }
   if (p === "carry") { c.arms.forEach((a, i) => { a.rotation.x = -1.2; a.rotation.z = (i ? -1 : 1) * 0.15; }); c.carry.visible = true; }
-  if (p === "celebrate") { const j = Math.abs(Math.sin(t * 7)); c.root.position.y += j * 0.22; c.arms[0].rotation.z = -2.6 + Math.sin(t * 7) * 0.2; c.arms[1].rotation.z = 2.6 - Math.sin(t * 7) * 0.2; c.legs[0].rotation.x = -j * 0.4; c.legs[1].rotation.x = -j * 0.3; }
+  if (p === "celebrate") { const j = inCar ? 0 : Math.abs(Math.sin(t * 7)); c.root.position.y += j * 0.22; c.arms[0].rotation.z = -2.6 + Math.sin(t * 7) * 0.2; c.arms[1].rotation.z = 2.6 - Math.sin(t * 7) * 0.2; c.legs[0].rotation.x = -j * 0.4; c.legs[1].rotation.x = -j * 0.3; }
   if (p === "facepalm") { c.arms[1].rotation.set(-2.2, 0, 0.75); c.head.rotation.x = 0.35; c.head.rotation.y = Math.sin(t * 3) * 0.15; }
   if (p === "sleep") { c.head.rotation.z = 0.35; c.head.rotation.x = 0.25; c.body.rotation.z = 0.05; }
   if (p === "shrug") { const k = Math.abs(Math.sin(t * 2.5)); c.arms.forEach((a, i) => { a.rotation.z = (i ? 1 : -1) * (0.9 + k * 0.3); a.rotation.x = -0.4; }); c.head.rotation.z = 0.12; }
@@ -1513,7 +1515,7 @@ function put(c, o) {
     const s = 0.34 * k * (1 + 0.04 * Math.sin(t * 5)); c.bubble.scale.set(s, s, 1); c.bubble.position.set(-0.22, yTop + Math.sin(t * 3) * 0.02, 0); }
   else c.bubble.visible = false;
   if (o.say) { const k = eob(o.sk ?? 1); const tex = sayTex(o.say, o.think); c.say.visible = k > 0.01; c.say.material.map = tex; c.say.material.needsUpdate = true;
-    const sw = tex.userData.w / 340, sh = tex.userData.h / 340; c.say.scale.set(sw * k, sh * k, 1); c.say.center.set(0.5, 0.0);
+    const sw = tex.userData.w / 340 * SAY_K, sh = tex.userData.h / 340 * SAY_K; c.say.scale.set(sw * k, sh * k, 1); c.say.center.set(0.5, 0.0);
     c.say.position.set(0, yTop + 0.06 + (o.bubble ? 0.3 : 0), 0.1); }
   else c.say.visible = false;
 }
@@ -1542,7 +1544,7 @@ function setSky(time) {
 }
 function setEra(era) { const past = era === "past"; ERA.now.forEach((g) => (g.visible = !past)); ERA.past.forEach((g) => (g.visible = past)); }
 
-let ANGLE = "front", ANGLE_MAX = 0.6;
+let ANGLE = "front", ANGLE_MAX = 0.6, SAY_K = 1;   // SAY_K: smaller speech bubbles when the camera is close
 function camTo(spec, k, t, pull) {
   const e = eio(k), push = (spec.push ?? 0.7) * (pull ? e : 1 - e);
   camera.up.set(0, 1, 0);
@@ -1608,6 +1610,7 @@ function animatePlace(set, t, lt) {
 
 function renderShot(shot, lt, d, t) {
   ANGLE = shot.angle || "front";
+  SAY_K = REAL_HUMANS() && (shot.camera === "close" || shot.set === "car") ? 0.45 : 1;
   if (shot.set === "street") { ANGLE_MAX = 0.3; return renderStreet(shot, lt, d, t); }
   const set = SETS[shot.set] || SETS.shop || Object.values(SETS)[0];
   ANGLE_MAX = ["shop", "home", "office", "warehouse", "cabin"].includes(set.name) ? 0.28 : 0.6;
@@ -1694,6 +1697,9 @@ function renderShot(shot, lt, d, t) {
       camTo({ p: [fp.x + 0.1, fy + 1.66, fp.z + 2.15], l: [fp.x, fy + 1.44, fp.z], push: 0.3 }, camK, t); }
     else { const fy = fSeat ? focus.s.seat - 0.27 : focus.fl;
     camTo({ p: [fp.x + 0.15, fy + (fSeat ? 1.55 : 1.2), fp.z + 4.3], l: [fp.x, fy + (fSeat ? 0.95 : 0.85), fp.z], push: 0.5 }, camK, t); }
+  } else if (shot.camera !== "wide" && focus && set.name !== "car") {   // medium: lean towards the person the shot is about
+    const m = set.cams.medium, dx = (fp.x - m.l[0]) * 0.55;
+    camTo({ p: [m.p[0] + dx, m.p[1], m.p[2]], l: [m.l[0] + dx, m.l[1], m.l[2]], push: 0.8 }, camK, t, !!shot.pull);
   } else camTo({ ...set.cams[shot.camera === "wide" ? "wide" : "medium"], push: shot.camera === "wide" ? 1.4 : 0.8 }, camK, t, !!shot.pull);
 }
 
