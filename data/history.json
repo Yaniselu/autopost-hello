@@ -15285,5 +15285,77 @@
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261226-001256-Dk61somlUdARQ4ABrNANOoiufVDdqO.mp4",
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261226-001256-zhRLvxJHVgZJMiMDC2ZcpzmVSvxJAN.jpg"
   ]
+ },
+ {
+  "time": "2026-12-26T02:17+02:00",
+  "type": "reel",
+  "mode": "test",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/51869587068",
+  "topic": "simple things a small business can put on autopilot this week, no tech skills",
+  "pillar": "simple things a small business can put on autopilot this week, no tech skills",
+  "hook": "Think setting up AI takes weeks?",
+  "caption": "Running a business keeps you busy enough without answering the same questions all day. Let your website handle routine details while you focus on your craft.\n\nComment DEMO and we will send you a free demo in DM.\n\n#smallbusiness #barbershop #automation #customercare #businessgrowth",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Automation does not require a tech team.",
+    "type": "myth"
+   },
+   {
+    "text": "Think setting up AI takes weeks?",
+    "type": "question"
+   },
+   {
+    "text": "Fixing your website takes zero code.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "real_footage",
+  "voice": "en-US-BrianMultilingualNeural",
+  "plan": {
+   "style": "real_footage",
+   "look": "real_footage",
+   "theme": "light",
+   "palette": "coral",
+   "business": "barber shop",
+   "story_type": "myth",
+   "clips": [
+    {
+     "id": "pixabay-61704",
+     "url": "https://pixabay.com/videos/id-61704/",
+     "by": "Engin_Akyurt"
+    },
+    {
+     "id": "pixabay-183448",
+     "url": "https://pixabay.com/videos/id-183448/",
+     "by": "Amorn_mimi"
+    },
+    {
+     "id": "pixabay-233387",
+     "url": "https://pixabay.com/videos/id-233387/",
+     "by": "Yasir1120"
+    },
+    {
+     "id": "pixabay-137909",
+     "url": "https://pixabay.com/videos/id-137909/",
+     "by": "jadeallencook"
+    },
+    {
+     "id": "pixabay-174009",
+     "url": "https://pixabay.com/videos/id-174009/",
+     "by": "Amorn_mimi"
+    },
+    {
+     "id": "pixabay-51909",
+     "url": "https://pixabay.com/videos/id-51909/",
+     "by": "chuduyen215"
+    }
+   ]
+  },
+  "status": "test",
+  "previews": [
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261226-001706-Utda6dweDopj1D65aPPz7MDDzez0UP.mp4",
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261226-001706-hdD4w4JQfk1fCiAimLxcvtrFrSLuak.jpg"
+  ]
  }
 ]
