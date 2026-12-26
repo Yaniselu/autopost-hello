@@ -15141,5 +15141,77 @@
   "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/51866597382",
   "status": "error",
   "error": "LLMError: text generation failed: Gemini gemini-3.8-flash: HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+ },
+ {
+  "time": "2026-12-26T01:54+02:00",
+  "type": "reel",
+  "mode": "test",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/51867118022",
+  "topic": "one-minute fixes that make a business look more professional online",
+  "pillar": "one-minute fixes that make a business look more professional online",
+  "hook": "People decide if you look real in seconds.",
+  "caption": "Looking professional online starts with how quickly you reply to visitors. When people wait hours for simple details, they move to a competitor. Adding an automated assistant keeps your shop open and responsive all day.\n\nComment DEMO and we will send you a free demo in DM.\n\n#smallbusiness #bakeryowner #customerservice #websiteautomation #businessgrowth",
+  "hook_type": "bold_claim",
+  "hook_options": [
+   {
+    "text": "People decide if you look real in seconds.",
+    "type": "bold_claim"
+   },
+   {
+    "text": "Stop leaving website questions unanswered.",
+    "type": "pain"
+   },
+   {
+    "text": "How to look more professional online today.",
+    "type": "curiosity"
+   }
+  ],
+  "style": "real_footage",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "plan": {
+   "style": "real_footage",
+   "look": "real_footage",
+   "theme": "light",
+   "palette": "cobalt",
+   "business": "bakery",
+   "story_type": "do_this",
+   "clips": [
+    {
+     "id": "pixabay-136273",
+     "url": "https://pixabay.com/videos/id-136273/",
+     "by": "blackmarketmusic"
+    },
+    {
+     "id": "pixabay-183448",
+     "url": "https://pixabay.com/videos/id-183448/",
+     "by": "Amorn_mimi"
+    },
+    {
+     "id": "pixabay-209418",
+     "url": "https://pixabay.com/videos/id-209418/",
+     "by": "NGUYENTHONG7997"
+    },
+    {
+     "id": "pixabay-137263",
+     "url": "https://pixabay.com/videos/id-137263/",
+     "by": "blackmarketmusic"
+    },
+    {
+     "id": "pixabay-92864",
+     "url": "https://pixabay.com/videos/id-92864/",
+     "by": "Surprising_Media"
+    },
+    {
+     "id": "pixabay-254753",
+     "url": "https://pixabay.com/videos/id-254753/",
+     "by": "xBriantcx"
+    }
+   ]
+  },
+  "status": "test",
+  "previews": [
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261225-235453-HSdY9PEwAwxSZ6Ph1b7QW3gjZosyrK.mp4",
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261225-235453-iYPvX23wnOyjwLkNML7OdfZKbcqqyx.jpg"
+  ]
  }
 ]
