@@ -15,7 +15,7 @@ from pathlib import Path
 import numpy as np
 import requests
 
-from .config import env
+from .config import ROOT, env
 from .ff import FFMPEG
 
 LOOK = "real_footage"
@@ -183,7 +183,6 @@ WORLDS = {
     "barber shop": ("barber hairdresser haircut beard salon shave", ("barber shop", "barber cutting hair", "beard trimming barber", "haircut scissors", "hairdresser salon")),
     "restaurant": ("chef restaurant kitchen cook cooking waiter plate", ("chef cooking restaurant", "restaurant kitchen", "chef plating food", "waiter restaurant", "restaurant table food")),
     "bakery": ("bakery baker bread dough pastry flour", ("bakery baker", "baker dough hands", "bread oven bakery", "pastry chef", "fresh bread")),
-    "flower shop": ("florist flower flowers bouquet", ("florist flower shop", "florist bouquet", "flower arrangement hands", "woman flowers shop", "wrapping bouquet")),
     "design studio": ("office team meeting coworking business laptop startup", ("office team meeting", "coworking office", "business team laptop", "startup office people", "colleagues discussing office")),
 }
 
@@ -219,10 +218,15 @@ def _has_people(v: dict) -> bool:
 
 def pick_world(history: list) -> tuple[str, list]:
     """Chooses the kind of business from what can really be filmed well now, and returns its clips."""
-    recent = {c.get("id") for h in (history or [])[-60:] for c in ((h.get("plan") or {}).get("clips") or [])}
+    recent, lib = _last_used(history), library()
     used = [(h.get("plan") or {}).get("business") for h in (history or []) if (h.get("plan") or {}).get("look") == LOOK][-3:]
     names = [n for n in WORLDS if n not in used]
     random.shuffle(names)
+    for n in names:
+        pool = approved(n, recent) if lib.get(n) else []
+        if len(pool) >= 3:
+            print(f"[footage] {n}: approved clips")
+            return n, pool
     best = ("", [])
     for n in names[:4]:
         pool = world_pool(n, recent)
@@ -241,7 +245,7 @@ def _shoot_size(pool: list) -> int:
     return max((names.count(a) for a in set(names)), default=0)
 
 
-def world_pool(name: str, recent: set, size: int = 24) -> list:
+def world_pool(name: str, recent: dict, size: int = 24) -> list:
     must, queries = WORLDS[name]
     must, found = _words(must), {}
     for k, q in enumerate(queries):
@@ -280,15 +284,54 @@ def _child(tags) -> bool:
 
 
 
-def _pixabay(query: str) -> list:
+LIBRARY = ROOT / "data" / "clip_library.json"
+
+
+def library() -> dict:
+    """Clips a person has looked at and approved, by scene and by kind of business: {name: [Pixabay ids]}."""
+    if not env("PIXABAY_API_KEY", required=False):
+        return {}
+    try:
+        return json.loads(LIBRARY.read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def _last_used(history: list) -> dict:
+    """{clip id: how recently it was used, higher = more recent}"""
+    return {c.get("id"): i for i, h in enumerate((history or [])[-60:]) for c in ((h.get("plan") or {}).get("clips") or [])}
+
+
+def approved(name: str, used: dict, need: float = 0.0, size: int = 6) -> list:
+    """Approved clips for a scene or business, the ones not seen for the longest time first."""
+    ids = [f"pixabay-{i}" for i in library().get(name, [])]
+    random.shuffle(ids)
+    out = []
+    for i in sorted(ids, key=lambda i: used.get(i, -1)):
+        v = _by_id(i)
+        if v and (v.get("duration") or 0) >= need + 0.3 and _best_file(v):
+            out.append(v)
+        if len(out) == size:
+            break
+    return out
+
+
+def _by_id(vid: str) -> dict | None:
+    return next((v for v in _pixabay("", vid.removeprefix("pixabay-")) if v["id"] == vid), None)
+
+
+def _pixabay(query: str, vid: str = "") -> list:
     """Filmed clips from Pixabay, converted to the Pexels shape the rest of the module uses."""
-    if query in _cache:
-        return _cache[query]
+    if (query, vid) in _cache:
+        return _cache[query, vid]
+    what = {"id": vid} if vid else {"q": query[:100], "video_type": "film", "min_height": 1080, "per_page": 40}
     try:
         r = requests.get("https://pixabay.com/api/videos/", timeout=30, params={
-            "key": env("PIXABAY_API_KEY"), "q": query[:100], "video_type": "film", "min_height": 1080, "safesearch": "true", "per_page": 40})
+            "key": env("PIXABAY_API_KEY"), "safesearch": "true", **what})
     except requests.RequestException as e:
         raise FootageError(f"Pixabay search failed ({type(e).__name__})") from None
+    if vid and r.status_code in (400, 404):   # the author has taken this clip down
+        return []
     if r.status_code != 200:   # never include the URL: it carries the key
         raise FootageError(f"Pixabay search failed (HTTP {r.status_code})")
     out = []
@@ -299,7 +342,7 @@ def _pixabay(query: str) -> list:
         thumb = next((f["thumbnail"] for f in sizes if f.get("thumbnail")), None)
         out.append({"id": f"pixabay-{h['id']}", "duration": h.get("duration"), "url": h.get("pageURL"), "tags": h.get("tags") or "", "image": thumb, "user": {"name": h.get("user")},
                     "video_files": [{"width": f.get("width"), "height": f.get("height"), "link": f["url"]} for f in sizes]})
-    _cache[query] = out
+    _cache[query, vid] = out
     return out
 
 
@@ -427,9 +470,14 @@ def _one_shoot(cands: list) -> list:
     return [sorted(c, key=lambda v: -(v.get("fit", 0) + min(1.5, 0.5 * (count[_author(v)] - 1)))) for c in cands]
 
 
-def _scene_clips(shot: dict, need: float, world: list, recent: set) -> list:
+def _scene_clips(shot: dict, need: float, world: list, recent: dict, business: str = "") -> list:
     """Up to 8 clips that really show the scene of this shot, the closest to its own description first."""
     _, groups, queries = SCENES[shot["scene"]]
+    if library():
+        name = shot["scene"] if groups else business
+        good = approved(name, recent, need)
+        if len(good) >= 3:
+            return good
     ok = lambda v: v["id"] not in recent and (v.get("duration") or 0) >= need + 0.3 and _best_file(v)  # noqa: E731
     if groups is None:   # the business itself: its own pool
         out = [{**v, "fit": v["fit"] + 2 * _match(v, shot["query"], shot["alt"])} for v in world if ok(v) and _has_people(v)]
@@ -462,11 +510,11 @@ def _ranks(ans: dict) -> list:
     return [[int(k) for k in (x if isinstance(x, list) else [x])] for x in ans["picks"]]
 
 
-def _cast(post: dict, tl: dict, cfg: dict, world: list, recent: set) -> list:
+def _cast(post: dict, tl: dict, cfg: dict, world: list, recent: dict) -> list:
     """Per shot: its candidates, the chosen one first. All shots are chosen together, each for its own line."""
     cands = []
     for s, ts in zip(post["shots"], tl["shots"]):
-        c = _scene_clips(s, ts["dur"], world, recent)
+        c = _scene_clips(s, ts["dur"], world, recent, post["business"])
         print(f"[footage] scene {s['scene']}: {len(c)} clips")
         if not c:
             raise FootageError(f"no clips for the scene '{s['scene']}'")
@@ -538,7 +586,7 @@ def _reject(post: dict, paths: list[Path], tl: dict, cfg: dict) -> dict:
     return {int(x["shot"]) - 1: str(x.get("reason"))[:20] for x in ans["rejected"] if 0 < int(x["shot"]) <= len(paths)}
 
 
-def _film(post: dict, tl: dict, cfg: dict, world: list, recent: set, work: Path) -> list[Path]:
+def _film(post: dict, tl: dict, cfg: dict, world: list, recent: dict, work: Path) -> list[Path]:
     """Chooses, then checks the real pictures and swaps what fails. Unchecked or failing clips are never used."""
     cands, used = _cast(post, tl, cfg, world, recent), set()
 
@@ -551,6 +599,10 @@ def _film(post: dict, tl: dict, cfg: dict, world: list, recent: set, work: Path)
     chosen = [take(i) for i in range(len(cands))]
     for turn in range(5):
         paths = _download(post, [[v] for v in chosen], [0] * len(chosen), work)
+        ok = {f"pixabay-{i}" for ids in library().values() for i in ids}
+        if all(v["id"] in ok for v in chosen):   # a person has already looked at every one of these
+            print("[footage] all clips are from the approved library")
+            return paths
         bad = _reject(post, paths, tl, cfg)
         print(f"[footage] quality check {turn + 1}: " + (", ".join(f"shot {i} {why}" for i, why in sorted(bad.items())) or "all shots pass"))
         if not bad:
@@ -560,7 +612,7 @@ def _film(post: dict, tl: dict, cfg: dict, world: list, recent: set, work: Path)
     raise FootageError("the clips did not pass the quality check")
 
 
-def find_clips(post: dict, tl: dict, cfg: dict, work: Path, recent: set) -> list[Path]:
+def find_clips(post: dict, tl: dict, cfg: dict, work: Path, recent: dict) -> list[Path]:
     """Downloads one checked clip per shot. Each clip is used once and not again in later reels."""
     world = post.pop("_pool", None) or world_pool(post["business"], recent)
     return _film(post, tl, cfg, world, recent, work)
@@ -704,7 +756,7 @@ def render_footage_reel(post: dict, cfg: dict, out: Path, work: Path, seed: int,
     fps = 30
     pal_name, pal = pick_light_palette(cfg, random.Random(seed))
     tl = build_timeline(post, vo)
-    recent = {c.get("id") for h in (history or [])[-60:] for c in ((h.get("plan") or {}).get("clips") or [])}
+    recent = _last_used(history)
     clips = clips or find_clips(post, tl, cfg, work, recent)
     post["_plan"] = {"style": LOOK, "look": LOOK, "theme": "light", "palette": pal_name, "business": post["business"],
                      "story_type": post.get("story_type"), "clips": post.get("_clips", [])}
