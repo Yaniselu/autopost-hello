@@ -15615,5 +15615,13 @@
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261226-123745-YI9hQUIcDHZVbtt7SqiTBwoU8q2BeD.mp4",
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261226-123745-JiYqyrU5XmMeWfPaE40gGWTVzyBJRd.jpg"
   ]
+ },
+ {
+  "time": "2026-12-26T15:16+02:00",
+  "type": "reel",
+  "mode": "test",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/51952972253",
+  "status": "error",
+  "error": "LLMError: text generation failed: Gemini gemini-3.8-flash: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
  }
 ]
