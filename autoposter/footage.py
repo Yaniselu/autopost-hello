@@ -57,7 +57,7 @@ SCENES (the only pictures that exist):
 - Never ask for logos, brand names, text on screens, children, celebrities, drawings, 3D or robots.
 - Vary the framing: close-up of hands, a face, a wide place, over the shoulder. Two shots in a row must not look alike.
 - The clips are illustrations. Never present the people in them as our clients, and no testimonials or fake results.
-- ui (exactly 2 shots have one; its text is the SAME question the film is about, full, polite, specific to a {world}). "chat" is required, on "reply", and holds BOTH the
+- ui (exactly 2 shots have one; its text is the SAME question the film is about, full, polite, specific to a {world}). Never write a price or an amount of money anywhere, also not in the caption. "chat" is required, on "reply", and holds BOTH the
   customer's question and the ai answer in one card;
   the other may be "notifications" on "busy", "timer" on "reply" or "checklist" on "owner": {{"type":"notifications","items":["max 6 words",...]}} |
   {{"type":"chat","messages":[{{"from":"customer"|"ai","text":"max 9 words"}},...],"badge":"max 5 words"}} |
@@ -134,6 +134,10 @@ def normalize(o: dict) -> dict:
     return o
 
 
+MONEY = re.compile(r"[$€£]\s?\d|\b(dollars?|euros?|bucks|usd|eur|lei|pounds?)\b", re.I)
+ASLEEP = re.compile(r"\b(sleep|asleep|midnight|overnight|at night|after hours)\b", re.I)
+
+
 def generate_footage_story(cfg: dict, history: list) -> dict:
     from .content import BRAND, _ctx, _need
     from .learning import choose_hook
@@ -152,11 +156,17 @@ def generate_footage_story(cfg: dict, history: list) -> dict:
     def check(o):
         _need(o, "topic", "shots", "caption", "hashtags")
         normalize(o)
+        for x in o["shots"][:-1]:
+            if x["scene"] in ("owner", "browses") and ASLEEP.search(x["line"]):
+                x["scene"] = "night"
         sc = [x["scene"] for x in o["shots"]]
         if any(x not in SCENES for x in sc):
             raise ValueError(f"unknown scene in {sc}")
         if sc[0] in ("busy", "visit", "owner", "reply") or sc[-1] != "visit" or max(sc.count("busy"), sc.count("visit")) > 1 or len(set(sc)) < 4:
             raise ValueError(f"scenes do not tell the story: {sc}")
+        shown = " ".join([x["line"] + " " + json.dumps(x["ui"]) for x in o["shots"]] + [str(o["caption"])])
+        if MONEY.search(shown):   # the viewer would take an invented price for a real one
+            raise ValueError("no prices or amounts of money")
         if not any(x["ui"]["type"] == "chat" for x in o["shots"]):
             raise ValueError("the chat is missing")
         hooks = [h for h in (o.get("hooks") or []) if isinstance(h, dict) and h.get("text")]
