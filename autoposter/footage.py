@@ -48,7 +48,7 @@ Recent questions to avoid: {avoid}
 
 FIRST decide the customer's question. It is about: {ask}. Write it the way a real customer types (4-9 words, ends with "?").
 "answer": what the assistant replies (4-10 words): it really answers THAT question and moves it forward (a time, a choice, a next step).
-"moment": weekday and time of the story, e.g. "Friday, 7:40 PM", a time when a {world} is open and busy.
+"moment": weekday and time of the story, written like "Weekday, H:MM AM/PM": the hour when a {world} is really at its busiest.
 "lines": exactly 5, one per picture, 5-10 words each, simple spoken English:
  line 1: the headline, shown large. It names the work seen in picture 1 and the problem, so that a viewer knows in two seconds that this is about a
    {world} and unanswered customers (pattern: "Your hands are in the dough. A customer is waiting.").
@@ -59,7 +59,7 @@ FIRST decide the customer's question. It is about: {ask}. Write it the way a rea
 Someone who only HEARS it understands the story; someone who only SEES it understands the same story. Never talk about anything that is not in the
 picture or on the screen. "you" is always the owner of the {world}. The lines follow from each other like one thought.
 TONE: calm and precise like a film by Apple or Shopify. No hype, no slang, no jokes, no exclamation marks. Correct punctuation.
-Never write prices or amounts of money, names of people or businesses, results or promises ("more clients", "double"), and never present this as a real client.
+Never write prices or amounts of money, names of people or businesses, results or promises ("more clients", "double", "answers every question"); only say that something is booked if the answer on screen books it, and never present this as a real client.
 hooks: 3 alternatives for line 1, each fitting picture 1 {{"text": 5-10 words, "type": question|bold_claim|number|pain|curiosity|myth}}; "best_hook": 0-2.
 cta: max 7 words. topic: max 8 words.
 Caption: 2-3 short lines in the same calm voice about this same story in a {world}, ending with a real question for owners. No emojis. hashtags: exactly {hashtags_count}.
