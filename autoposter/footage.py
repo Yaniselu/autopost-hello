@@ -135,6 +135,7 @@ def normalize(o: dict) -> dict:
 
 
 MONEY = re.compile(r"[$€£]\s?\d|\b(dollars?|euros?|bucks|usd|eur|lei|pounds?)\b", re.I)
+AT_WORK = re.compile(r"\b(while|when) you('re| are)? (?!wait|think)\w+|\bwith (a )?(client|customer)s?\b", re.I)
 ASLEEP = re.compile(r"\b(sleep|asleep|midnight|overnight|at night|after hours)\b", re.I)
 
 
@@ -159,6 +160,9 @@ def generate_footage_story(cfg: dict, history: list) -> dict:
         for x in o["shots"][:-1]:
             if x["scene"] in ("owner", "browses") and ASLEEP.search(x["line"]):
                 x["scene"] = "night"
+        for x in o["shots"][1:-1]:   # "while you cut hair" needs the work itself in the picture
+            if AT_WORK.search(x["line"]) and not ASLEEP.search(x["line"]) and all(y["scene"] != "busy" for y in o["shots"]):
+                x["scene"] = "busy"
         sc = [x["scene"] for x in o["shots"]]
         if any(x not in SCENES for x in sc):
             raise ValueError(f"unknown scene in {sc}")
