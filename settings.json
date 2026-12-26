@@ -35,7 +35,7 @@
   ],
   "video": {
     "theme": "light",
-    "style": "rotate",
+    "style": "real_footage",
     "palette": "random",
     "background": "liquid"
   },
