@@ -103,8 +103,8 @@ def sheets(names: list, limit: int = 54) -> None:
             d.text((x + 4, y), str(i), font=font, fill="white")
         slug = name.replace(" ", "-")
         im.save(work / f"{slug}.jpg", quality=88)
-        (work / f"{slug}.json").write_text(json.dumps([{"id": v["id"], "by": F._author(v), "tags": v["tags"], "dur": v["duration"]} for v, _ in ok]))
-        print(f"[library] {name}: {len(ok)} clips {blob_upload(work / f'{slug}.jpg', 'curation')} {blob_upload(work / f'{slug}.json', 'curation')}", flush=True)
+        print(f"[library] {name}: {len(ok)} clips {blob_upload(work / f'{slug}.jpg', 'curation')}")
+        print(f"[ids] {name}: " + " ".join(str(v["id"]).replace("pixabay-", "") for v, _ in ok), flush=True)
 
 
 if __name__ == "__main__":
