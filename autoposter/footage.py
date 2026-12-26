@@ -52,7 +52,7 @@ FIRST decide the customer's question. It is about: {ask}. Write it the way a rea
 "lines": exactly 5, one per picture, 5-10 words each, simple spoken English:
  line 1: the headline, shown large. It names the work seen in picture 1 and the problem, so that a viewer knows in two seconds that this is about a
    {world} and unanswered customers (pattern: "Your hands are in the dough. A customer is waiting.").
- line 2: what this customer wants to know, in plain words. Mention the website.
+ line 2: what this customer wants to know, in plain words, repeating the main word of the question. Mention the website.
  line 3: why nobody answers: the hands are busy with exactly what picture 3 shows.
  line 4: the assistant on the website answers, and what the customer can do now (same subject as the question).
  line 5: {cta_rule}.
@@ -112,8 +112,10 @@ def check_script(o: dict, film: dict) -> None:
         raise ValueError("the question or the answer is not usable")
     if MONEY.search(" ".join([o["question"], o["answer"], str(o.get("caption")), *o["lines"]])):   # an invented price would be taken for a real one
         raise ValueError("no prices or amounts of money")
-    if not _keywords(o["question"]) & (_keywords(o["lines"][1]) | _keywords(o["lines"][3])):
-        raise ValueError("the voice does not talk about the customer's question")
+    # the same subject in the voice and on the screen; the first letters are enough ("wedding" / "weddings", "color" / "coloring")
+    stem = lambda *t: {w[:4] for x in t for w in _keywords(x)}  # noqa: E731
+    if not stem(o["question"], o["answer"]) & stem(*o["lines"][1:4]):
+        raise ValueError(f"the voice does not talk about the customer's question: {o['question']} / {o['lines'][1]} / {o['lines'][3]}")
     if not any(w in " ".join(o["lines"][1:4]).lower() for w in ("website", "site", "page", "online")):
         raise ValueError("the website is never mentioned")
 
