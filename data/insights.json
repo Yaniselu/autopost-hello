@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-26T11:01+00:00",
- "posts_measured": 280,
+ "updated": "2026-12-26T12:32+00:00",
+ "posts_measured": 281,
  "basic_only": false,
  "by_type": {
   "reel": {
-   "avg": 138.1,
-   "n": 205
+   "avg": 138.0,
+   "n": 206
   },
   "carousel": {
    "avg": 140.7,
@@ -14,8 +14,8 @@
  },
  "by_style": {
   "cinematic": {
-   "avg": 129.2,
-   "n": 40
+   "avg": 129.1,
+   "n": 41
   },
   "liquid_glass": {
    "avg": 129.4,
@@ -26,7 +26,7 @@
    "n": 105
   },
   "pixel_art": {
-   "avg": 147.9,
+   "avg": 148.2,
    "n": 2
   },
   "chalkboard": {
@@ -76,7 +76,7 @@
    "n": 40
   },
   "turning website visitors into leads and booked demos": {
-   "avg": 136.4,
+   "avg": 136.5,
    "n": 35
   },
   "answering customers in any language automatically": {
@@ -158,6 +158,10 @@
   "how big brands reply in seconds and how a small shop can do the same": {
    "avg": 146.4,
    "n": 1
+  },
+  "one-minute fixes that make a business look more professional online": {
+   "avg": 125.4,
+   "n": 1
   }
  },
  "by_hook_type": {
@@ -166,8 +170,8 @@
    "n": 81
   },
   "question": {
-   "avg": 142.5,
-   "n": 72
+   "avg": 142.2,
+   "n": 73
   },
   "bold_claim": {
    "avg": 113.3,
@@ -224,8 +228,8 @@
    "n": 28
   },
   "13:01": {
-   "avg": 140.1,
-   "n": 40
+   "avg": 139.8,
+   "n": 41
   },
   "18:54": {
    "avg": 147.5,
@@ -344,7 +348,7 @@
    "n": 1
   },
   "11:37": {
-   "avg": 149.9,
+   "avg": 150.5,
    "n": 1
   },
   "11:39": {
