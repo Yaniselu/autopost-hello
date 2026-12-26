@@ -15357,5 +15357,77 @@
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261226-001706-Utda6dweDopj1D65aPPz7MDDzez0UP.mp4",
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261226-001706-hdD4w4JQfk1fCiAimLxcvtrFrSLuak.jpg"
   ]
+ },
+ {
+  "time": "2026-12-26T02:21+02:00",
+  "type": "reel",
+  "mode": "test",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/51870000289",
+  "topic": "one-minute fixes that make a business look more professional online",
+  "pillar": "one-minute fixes that make a business look more professional online",
+  "hook": "Your website is silent when customers visit.",
+  "caption": "Clear answers build trust before a customer ever reaches out. Let your website handle the routine details while you focus on running your business.\n\nComment DEMO and we'll send you a free demo in DM.\n\n#smallbusiness #customerexperience #businessowner #websitetips #automation",
+  "hook_type": "pain",
+  "hook_options": [
+   {
+    "text": "Your website is silent when customers visit.",
+    "type": "pain"
+   },
+   {
+    "text": "POV: a customer has a question after hours.",
+    "type": "pain"
+   },
+   {
+    "text": "Stop letting slow replies turn visitors away.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "real_footage",
+  "voice": "en-US-AvaMultilingualNeural",
+  "plan": {
+   "style": "real_footage",
+   "look": "real_footage",
+   "theme": "light",
+   "palette": "violet",
+   "business": "restaurant",
+   "story_type": "pov",
+   "clips": [
+    {
+     "id": "pixabay-233387",
+     "url": "https://pixabay.com/videos/id-233387/",
+     "by": "Yasir1120"
+    },
+    {
+     "id": "pixabay-215189",
+     "url": "https://pixabay.com/videos/id-215189/",
+     "by": "conte_public"
+    },
+    {
+     "id": "pixabay-69952",
+     "url": "https://pixabay.com/videos/id-69952/",
+     "by": "zameenaasman172"
+    },
+    {
+     "id": "pixabay-366163",
+     "url": "https://pixabay.com/videos/id-366163/",
+     "by": "GIUSEPPE-DE-BERGOLIS"
+    },
+    {
+     "id": "pixabay-183448",
+     "url": "https://pixabay.com/videos/id-183448/",
+     "by": "Amorn_mimi"
+    },
+    {
+     "id": "pixabay-79907",
+     "url": "https://pixabay.com/videos/id-79907/",
+     "by": "TPMotion"
+    }
+   ]
+  },
+  "status": "test",
+  "previews": [
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261226-002113-yadc5ZVz39WPlZMUJWMco2Qs8gAGdf.mp4",
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261226-002113-0qRmZoQRP4F2nNHxk4lO1HpDr4qBKR.jpg"
+  ]
  }
 ]
