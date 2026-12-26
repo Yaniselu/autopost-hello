@@ -1,14 +1,78 @@
 {
- "asks": [79338, 366163, 130647, 169446],
- "browses": [78640, 227133, 215189, 137909, 233387, 201511, 114122],
- "night": [137910, 137909, 215189, 202987],
- "waits": [215189, 215188, 137909, 366163, 204421, 371743],
- "owner": [95122, 66667, 69952, 233393, 233387, 137186, 201511, 198445],
- "reply": [130650, 174005, 174009, 183448, 130647],
- "coffee shop": [133988, 177164, 166186, 166199, 166196, 166193, 166187, 166198, 166197],
- "gym": [135156, 116336, 157175, 135161, 135158, 135162, 116342],
- "barber shop": [378906, 378909, 378905, 378921, 378920, 378911, 50737, 51909, 51907, 51905],
- "restaurant": [174220, 132050, 79907, 227134, 129575, 24999, 227131, 181546],
- "bakery": [205889, 258562, 254753, 207993, 49549, 63066, 207991],
- "design studio": [137186, 87593, 201511, 69952, 198445, 137260, 137249, 137248, 137264, 349093]
+ "places": {
+  "restaurant": {"can_ask": "a table for tonight, a group booking, vegetarian dishes, allergies, the terrace, a birthday dinner",
+   "work": [
+    {"id": 227134, "shows": "a pan over high flames in the restaurant kitchen"},
+    {"id": 227131, "shows": "a cook stirring meat in a flaming wok"},
+    {"id": 24999, "shows": "vegetables tossed in a hot pan"},
+    {"id": 129575, "shows": "two pans flaming on the stove during a busy service"},
+    {"id": 174220, "shows": "a chef in a red hat cooking on a hot plate in front of guests"}],
+   "end": [
+    {"id": 181546, "shows": "the dining room of the restaurant, warm lights, tables ready"},
+    {"id": 174220, "shows": "a chef in a red hat cooking in front of guests"}]},
+  "coffee shop": {"can_ask": "oat milk, a table for a small group, opening time on Sunday, beans to take home, a birthday cake order, laptop seats",
+   "work": [
+    {"id": 166186, "shows": "a cup under the espresso machine as the coffee starts to run"},
+    {"id": 166199, "shows": "a barista's hands steaming milk"},
+    {"id": 166196, "shows": "a barista pressing ground coffee"},
+    {"id": 166193, "shows": "espresso running into a cup"},
+    {"id": 166197, "shows": "a barista's hand holding fresh ground coffee at the grinder"}],
+   "end": [
+    {"id": 133988, "shows": "a barista preparing filter coffee behind the counter of the coffee shop"},
+    {"id": 177164, "shows": "a barista carefully pouring coffee"}]},
+  "barber shop": {"can_ask": "a free slot today, a beard trim, a walk-in, a haircut before a wedding, Saturday appointments",
+   "work": [
+    {"id": 378906, "shows": "a barber's hands cutting hair, close up"},
+    {"id": 378905, "shows": "scissors and comb cutting short hair, close up"},
+    {"id": 378921, "shows": "a barber with curly hair working on a client's haircut"},
+    {"id": 378920, "shows": "a barber's hands styling a client's dark hair"},
+    {"id": 378909, "shows": "a barber combing and cutting longer hair"}],
+   "end": [
+    {"id": 378911, "shows": "a bearded barber concentrated on his client"},
+    {"id": 378921, "shows": "a barber working on a client's haircut"}]},
+  "hair salon": {"can_ask": "a free slot this week, hair coloring, a wedding hairstyle, a haircut for long hair, how long a treatment takes",
+   "work": [
+    {"id": 50737, "shows": "a hairdresser washing a client's hair at the basin"},
+    {"id": 51905, "shows": "a hairdresser drying and shaping long hair"},
+    {"id": 51909, "shows": "a hairdresser working on a woman's long hair"}],
+   "end": [
+    {"id": 51907, "shows": "a woman in the salon having her long hair finished"},
+    {"id": 51909, "shows": "a hairdresser finishing a woman's long hair"}]},
+  "bakery": {"can_ask": "a birthday cake for Saturday, gluten free bread, an order for an office, bread left this evening, a custom cake",
+   "work": [
+    {"id": 205889, "shows": "a baker's hands cutting a large piece of dough"},
+    {"id": 258562, "shows": "hands decorating a cake with chocolate"},
+    {"id": 254753, "shows": "a baker with loaves ready for the oven"},
+    {"id": 49549, "shows": "a baker's hands kneading dough"},
+    {"id": 207993, "shows": "hands slicing fresh bread"}],
+   "end": [
+    {"id": 258562, "shows": "a finished cake getting its chocolate topping"},
+    {"id": 63066, "shows": "a fresh golden loaf being cut"}]},
+  "gym": {"can_ask": "a free trial class, a personal trainer, a class for beginners, opening time on Sunday, training after an injury",
+   "work": [
+    {"id": 116336, "shows": "a group class lifting dumbbells"},
+    {"id": 157175, "shows": "a trainer coaching a woman on the rowing machine"},
+    {"id": 135162, "shows": "a man training on the pull-down machine"},
+    {"id": 135161, "shows": "a trainer in the gym next to the machines"},
+    {"id": 135156, "shows": "people training between the weights"}],
+   "end": [
+    {"id": 157175, "shows": "a trainer coaching a woman on the rowing machine"},
+    {"id": 116336, "shows": "a group class training together"}]},
+  "design studio": {"can_ask": "a new website for a small shop, a logo redesign, a first meeting this week, how a project starts, a brochure for an event",
+   "work": [
+    {"id": 137260, "shows": "a hand writing a plan on a flipchart"},
+    {"id": 137248, "shows": "a pencil on page sketches for a new website"},
+    {"id": 87593, "shows": "two designers going through papers together"},
+    {"id": 69952, "shows": "colleagues working at laptops in the studio"}],
+   "end": [
+    {"id": 198445, "shows": "a team laughing together over a laptop"},
+    {"id": 87593, "shows": "two designers going through papers together"}]}
+ },
+ "customers": [
+  {"who": "a woman at home", "ask": 130647, "reply": 130650},
+  {"who": "a woman outdoors", "ask": 174005, "reply": 174005},
+  {"who": "a young woman outside", "ask": 174009, "reply": 174009},
+  {"who": "a young man outdoors", "ask": 183448, "reply": 183448},
+  {"who": "a man with glasses", "ask": 366163, "reply": 366163}
+ ]
 }

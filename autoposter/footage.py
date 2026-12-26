@@ -32,164 +32,181 @@ def available() -> bool:
 
 
 SCRIPT = """
-Write ONE live-action Instagram Reel about: "{pillar}". It is edited from REAL filmed stock clips plus a voiceover.
-17-22 seconds. The standard is a brand film by a large technology company (think of the calm films of Apple, Google, Stripe or Shopify):
-one clear idea, real people, few words, total confidence. No hype, no slang, no jokes, no exclamation marks, no "Stop scrolling".
-VOICE: short, precise, complete sentences that connect to each other and read as ONE thought from first to last line. Concrete nouns and
-verbs. Correct punctuation and sentence case. Every line must make sense to someone who has never heard of the product.
-Structure: a true observation about the viewer's customers -> why it happens -> what changes with an AI assistant on the website -> invitation.
-STORY SHAPE for this reel: {shape}
-Recent topics/businesses to avoid: {avoid}
+Write ONE live-action Instagram Reel about: "{pillar}". The film is ALREADY SHOT. You write the voiceover for these five pictures, in this order.
+It is ONE small true-to-life story in ONE {world}: people there have their hands full, a customer asks something on the website, nobody can answer,
+then the assistant on the website answers.
 
-SHOTS: 6 or 7, each one clip. Per shot:
- {{"scene": one name from SCENES, "query": 2-5 plain English words describing what the camera SEES in that scene (e.g. "woman typing phone sofa"),
-  "alt": a second, simpler query for the same picture,
-  "line": what the narrator says (4-9 words, simple spoken English),
-  "mood": bad|good|neutral, "ui": one on-screen moment or {{"type":"none"}}}}
-SCENES (the only pictures that exist):
-{scenes}
-- PICTURE = WORDS. Write each line FOR its scene: someone watching without sound must understand the same story. If the line is about a customer
-  asking, we see a customer writing; if it is about nobody answering, we see the customer waiting; if it is about the owner, we see the owner.
-  Never put a line about websites, questions or answers on "busy" or "visit": there the line is about the people working or being served.
-- One continuous little story: a customer has a question for a {world} -> nobody can answer -> the website assistant answers -> the customer is happy.
-  Use at least 5 different scenes, "busy" and "visit" at most once each. The first shot is "asks", "browses", "night" or "waits".
-- Different people appear, so say "a customer", "someone", "you"; no names. "you" is always the business owner.
-- Never ask for logos, brand names, text on screens, children, celebrities, drawings, 3D or robots.
-- Vary the framing: close-up of hands, a face, a wide place, over the shoulder. Two shots in a row must not look alike.
-- The clips are illustrations. Never present the people in them as our clients, and no testimonials or fake results.
-- ui (exactly 2 shots have one; its text is the SAME question the film is about, full, polite, specific to a {world}). Never write a price or an amount of money anywhere, also not in the caption. "chat" is required, on "reply", and holds BOTH the
-  customer's question and the ai answer in one card;
-  the other may be "notifications" on "busy", "timer" on "reply" or "checklist" on "owner": {{"type":"notifications","items":["max 6 words",...]}} |
-  {{"type":"chat","messages":[{{"from":"customer"|"ai","text":"max 9 words"}},...],"badge":"max 5 words"}} |
-  {{"type":"checklist","title":"max 4 words","items":["max 5 words",...]}} | {{"type":"timer","label":"max 3 words","from":"4 hours","to":"30 sec"}}
-  (checklist = GOOD things that get done, each one is ticked green; never list problems or missing things in it)
-  (timer = a wait getting SHORTER, slow way first; only on the shot whose line is about the instant answer, never on a line about the problem)
-- The FIRST line is the headline, shown large (4-8 words): a calm, surprising truth, not a gimmick. It must fit the scene of shot 1 (a customer with a phone or laptop);
-  so must the 3 hook alternatives.
-- The LAST shot is the scene "visit" with the call to action: {cta_rule}.
+THE FILM
+1. IN THE {world_caps}: {work1}.
+2. THE CUSTOMER: {who} typing the question on a phone. On screen: the question.
+3. BACK IN THE {world_caps}: {work2}. On screen: the same question, still without a reply.
+4. THE SAME CUSTOMER reading the phone. On screen: the question, then the answer of the website assistant.
+5. IN THE {world_caps}: {end}. Then the logo.
 
-Never promise results or how fast they come (no "overnight", "double your sales", "more clients guaranteed"): describe what the tool does.
-hooks: 3 alternative FIRST lines {{"text": max 8 words, "type": question|bold_claim|number|pain|curiosity|myth, "spoken": the same line said naturally}};
-"best_hook": 0-2. business: "{world}". cta: max 7 words.
-Caption: 2-3 short lines in the same calm voice: the idea, the one lesson, a real question. No emojis. hashtags: exactly {hashtags_count}.
-Return ONLY JSON: {{"topic","business","shots","hooks","best_hook","cta","caption","hashtags"}}
+STORY SHAPE: {shape}
+Recent questions to avoid: {avoid}
+
+FIRST decide the customer's question. It is about: {ask}. Write it the way a real customer types (4-9 words, ends with "?").
+"answer": what the assistant replies (4-10 words): it really answers THAT question and moves it forward (a time, a choice, a next step).
+"moment": weekday and time of the story, e.g. "Friday, 7:40 PM", a time when a {world} is open and busy.
+"lines": exactly 5, one per picture, 5-10 words each, simple spoken English:
+ line 1: the headline, shown large. It names the work seen in picture 1 and the problem, so that a viewer knows in two seconds that this is about a
+   {world} and unanswered customers (pattern: "Your hands are in the dough. A customer is waiting.").
+ line 2: what this customer wants to know, in plain words. Mention the website.
+ line 3: why nobody answers: the hands are busy with exactly what picture 3 shows.
+ line 4: the assistant on the website answers, and what the customer can do now (same subject as the question).
+ line 5: {cta_rule}.
+Someone who only HEARS it understands the story; someone who only SEES it understands the same story. Never talk about anything that is not in the
+picture or on the screen. "you" is always the owner of the {world}. The lines follow from each other like one thought.
+TONE: calm and precise like a film by Apple or Shopify. No hype, no slang, no jokes, no exclamation marks. Correct punctuation.
+Never write prices or amounts of money, names of people or businesses, results or promises ("more clients", "double"), and never present this as a real client.
+hooks: 3 alternatives for line 1, each fitting picture 1 {{"text": 5-10 words, "type": question|bold_claim|number|pain|curiosity|myth}}; "best_hook": 0-2.
+cta: max 7 words. topic: max 8 words.
+Caption: 2-3 short lines in the same calm voice about this same story in a {world}, ending with a real question for owners. No emojis. hashtags: exactly {hashtags_count}.
+Return ONLY JSON: {{"topic","question","answer","moment","lines","hooks","best_hook","cta","caption","hashtags"}}
 """
 
 SHAPES = {
-    "pov": "POV: the viewer IS the customer or the owner, living one small frustrating moment, then the easy way.",
-    "before_after": "Before vs after: the same everyday moment done the slow way, then the calm way.",
-    "three_signs": "3 signs / 3 mistakes, one clip each, very fast, then one simple fix.",
-    "myth": "A belief most owners have, shown as true at first, then gently turned around.",
-    "day": "One working day, morning to night, in quick real moments; the messages keep coming; one change fixes the evening.",
-    "psychology": "What really happens in a customer's head while they wait for a reply, second by second.",
-    "do_this": "Stop doing X, do Y instead: a practical tip shown step by step with hands and screens.",
+    "owner": "told to the owner, second by second: what happens on the website while the hands are busy.",
+    "customer": "told from the customer's side: one simple question, and how it feels to get no answer, then an answer.",
+    "lesson": "one calm lesson: the work was never the problem, the unanswered question was.",
+    "contrast": "the contrast between how well the work is done and how quiet the website is.",
 }
-
-
-def _secs(text) -> float:
-    m = re.search(r"([\d.]+)\s*([a-z]*)", str(text or "").lower())
-    if not m:
-        return 0.0
-    unit = {"s": 1, "m": 60, "h": 3600, "d": 86400, "w": 604800}.get(m.group(2)[:1], 1)
-    return float(m.group(1).strip(".") or 0) * unit
-
-
-def _join_chat(shots: list) -> None:
-    """Writers often put the question on one shot and the answer on another: show both together, where the answer arrives."""
-    said = [(i, m) for i, s in enumerate(shots) if s["ui"]["type"] == "chat" for m in s["ui"]["messages"]]
-    if not said or any({m["from"] for m in s["ui"]["messages"]} == {"customer", "ai"} for s in shots if s["ui"]["type"] == "chat"):
-        return
-    q, a = (next((m for _, m in said if m["from"] == who), None) for who in ("customer", "ai"))
-    for s in shots:
-        if s["ui"]["type"] == "chat":
-            s["ui"] = {"type": "none"}
-    if q and a:
-        spot = next((s for s in shots[:-1] if s.get("scene") == "reply"), None) or shots[max(0, min(len(shots) - 2, max(i for i, _ in said)))]
-        spot["ui"] = {"type": "chat", "messages": [q, a], "badge": ""}
-
-
-def normalize(o: dict) -> dict:
-    from .story import _short, _ui
-    shots = []
-    for s in (o.get("shots") or [])[:8]:
-        if not isinstance(s, dict) or not _short(s.get("line"), 200) or not _short(s.get("query"), 80):
-            continue
-        ui = _ui(s.get("ui"))
-        if ui["type"] not in ("notifications", "chat", "checklist", "timer"):
-            ui = {"type": "none"}
-        if ui["type"] == "timer" and _secs(ui.get("from")) <= _secs(ui.get("to")):
-            ui = {"type": "none"}   # the timer only makes sense when the wait gets shorter
-        shots.append({"scene": str(s.get("scene") or "").strip().lower(), "query": _short(s["query"], 80), "alt": _short(s.get("alt"), 60), "line": _short(s["line"], 160), "ui": ui,
-                      "mood": s.get("mood") if s.get("mood") in ("bad", "good", "neutral") else "neutral",
-                      # fields the shared timeline / overlay expects
-                      "set": "real", "era": "now", "time": "day", "transition": "cut", "icon": "star", "cast": [], "props": []})
-    if len(shots) < 6:
-        raise ValueError(f"only {len(shots)} usable shots, need 6-8")
-    _join_chat(shots)
-    shots[-1]["ui"], shots[-1]["mood"] = {"type": "endcard"}, "good"
-    o["shots"], o["cast"] = shots, []
-    o["_voice_rate"] = "+0%"   # calm, unhurried read
-    o["business"] = _short(o.get("business") or "business", 20).lower()
-    o["business_name"] = o["business"].title()
-    return o
-
-
 MONEY = re.compile(r"[$€£]\s?\d|\b(dollars?|euros?|bucks|usd|eur|lei|pounds?)\b", re.I)
-AT_WORK = re.compile(r"\b(while|when) you('re| are)? (?!wait|think)\w+|\bwith (a )?(client|customer)s?\b", re.I)
-ASLEEP = re.compile(r"\b(sleep|asleep|midnight|overnight|at night|after hours)\b", re.I)
+FILLER = set("a an the do you your have is are can i we for of on in at to and or this that it there my our with any get be will would like how what when "
+             "please still long does".split())
+
+
+def _keywords(text) -> set:
+    return _words(text) - {_w for f in FILLER for _w in _words(f)}
+
+
+def _shots(o: dict, film: dict) -> list:
+    """The five shots of the film with the same conversation on screen from the question to the answer."""
+    q, a = ({"from": who, "text": o[k]} for who, k in (("customer", "question"), ("ai", "answer")))
+    title = f"{film['place'].capitalize()} website"
+    ui = [{"type": "none"},
+          {"type": "chat", "title": title, "status": "Online", "messages": [q], "seen": 0},
+          {"type": "chat", "title": title, "status": "No reply yet", "messages": [q], "seen": 1},
+          {"type": "chat", "title": title, "status": "Assistant online", "messages": [q, a], "seen": 1},
+          {"type": "endcard"}]
+    return [{"scene": sc, "line": ln, "ui": u, "mood": m, "query": "", "alt": "",
+             # fields the shared timeline / overlay expects
+             "set": "real", "era": "now", "time": "day", "transition": "cut", "icon": "star", "cast": [], "props": []}
+            for sc, ln, u, m in zip(("work", "asks", "work", "reply", "end"), o["lines"], ui, ("neutral", "neutral", "bad", "good", "good"))]
+
+
+def check_script(o: dict, film: dict) -> None:
+    """Refuses a script that is not one story about this place and this question."""
+    from .story import _short
+    for k in ("question", "answer", "moment"):
+        o[k] = _short(o.get(k), 90)
+        if not o[k]:
+            raise ValueError(f"{k} is missing")
+    if not isinstance(o.get("lines"), list) or len(o["lines"]) != 5:
+        raise ValueError("exactly 5 lines are needed")
+    o["lines"] = [_short(x, 160) for x in o["lines"]]
+    if any(not 3 <= len(x.split()) <= 14 for x in o["lines"]):
+        raise ValueError("a line is too short or too long")
+    if not o["question"].endswith("?") or not 3 <= len(o["question"].split()) <= 12 or len(o["answer"].split()) > 14:
+        raise ValueError("the question or the answer is not usable")
+    if MONEY.search(" ".join([o["question"], o["answer"], str(o.get("caption")), *o["lines"]])):   # an invented price would be taken for a real one
+        raise ValueError("no prices or amounts of money")
+    if not _keywords(o["question"]) & (_keywords(o["lines"][1]) | _keywords(o["lines"][3])):
+        raise ValueError("the voice does not talk about the customer's question")
+    if not any(w in " ".join(o["lines"][1:4]).lower() for w in ("website", "site", "page", "online")):
+        raise ValueError("the website is never mentioned")
 
 
 def generate_footage_story(cfg: dict, history: list) -> dict:
+    """Chooses the pictures first (one place, one customer), then has the voiceover written for exactly these pictures."""
     from .content import BRAND, _ctx, _need
     from .learning import choose_hook
     from .llm import generate
     from .story import _short
     ctx = _ctx(cfg, history, "reel")
-    plans = [h.get("plan") or {} for h in history if (h.get("plan") or {}).get("look") == LOOK]
-    used = [p.get("story_type") for p in plans[-3:]]
-    shape = random.choice([k for k in SHAPES if k not in used])
-    world, pool = pick_world(history)
+    plans = [h.get("plan") or {} for h in history or [] if (h.get("plan") or {}).get("look") == LOOK]
+    shape = random.choice([k for k in SHAPES if k not in [p.get("story_type") for p in plans[-2:]]])
+    film = pick_film(history)
+    place = film["place"]
     dm = cfg.get("dm") or {}
-    ctx.update(world=world, scenes="\n".join(f"  {k}: {v[0].format(world=world)}" for k, v in SCENES.items()), shape=f"{shape} - {SHAPES[shape]}", avoid=json.dumps([p.get("business") for p in plans[-4:]]),
-               cta_rule=(f'tell people to comment "{dm["keyword"]}" to get {dm.get("offer") or "a free demo"} (max 10 words)'
-                         if dm.get("enabled") and dm.get("keyword") else f'"Follow {ctx["name"]} for more."'))
+    topics = [x.strip() for x in film["can_ask"].split(",")]
+    asked = [p.get("ask") for p in plans[-20:]]
+    ask = random.choice([x for x in topics if x not in asked] or topics)
+    ctx.update(world=place, world_caps=place.upper(), work1=film["clips"][0]["shows"], who=film["who"], work2=film["clips"][2]["shows"], end=film["clips"][4]["shows"],
+               ask=ask, shape=SHAPES[shape], avoid=json.dumps([p["question"] for p in plans[-6:] if p.get("question")]),
+               cta_rule=(f'the call to action, spoken over picture 5: tell owners to comment "{dm["keyword"]}" to get {dm.get("offer") or "a free demo"} (max 10 words)'
+                         if dm.get("enabled") and dm.get("keyword") else f'the call to action: "Follow {ctx["name"]} for more."'))
 
     def check(o):
-        _need(o, "topic", "shots", "caption", "hashtags")
-        normalize(o)
-        for x in o["shots"][:-1]:
-            if x["scene"] in ("owner", "browses") and ASLEEP.search(x["line"]):
-                x["scene"] = "night"
-        for x in o["shots"][1:-1]:   # "while you cut hair" needs the work itself in the picture
-            if AT_WORK.search(x["line"]) and not ASLEEP.search(x["line"]) and all(y["scene"] != "busy" for y in o["shots"]):
-                x["scene"] = "busy"
-        sc = [x["scene"] for x in o["shots"]]
-        if any(x not in SCENES for x in sc):
-            raise ValueError(f"unknown scene in {sc}")
-        if sc[0] in ("busy", "visit", "owner", "reply") or sc[-1] != "visit" or max(sc.count("busy"), sc.count("visit")) > 1 or len(set(sc)) < 4:
-            raise ValueError(f"scenes do not tell the story: {sc}")
-        shown = " ".join([x["line"] + " " + json.dumps(x["ui"]) for x in o["shots"]] + [str(o["caption"])])
-        if MONEY.search(shown):   # the viewer would take an invented price for a real one
-            raise ValueError("no prices or amounts of money")
-        if not any(x["ui"]["type"] == "chat" for x in o["shots"]):
-            raise ValueError("the chat is missing")
-        hooks = [h for h in (o.get("hooks") or []) if isinstance(h, dict) and h.get("text")]
+        _need(o, "topic", "question", "answer", "lines", "caption", "hashtags")
+        check_script(o, film)
+        hooks = [h for h in (o.get("hooks") or []) if isinstance(h, dict) and h.get("text") and 3 <= len(str(h["text"]).split()) <= 12]
         if hooks:
             try:
                 best = int(o.get("best_hook", 0))
             except (TypeError, ValueError):
                 best = 0
             pick = hooks[choose_hook(hooks, best, random.Random())]
-            o["shots"][0]["line"] = _short(pick.get("spoken") or pick["text"], 160)
+            o["lines"][0] = _short(pick["text"], 160)
             o["hook_type"], o["hook_options"] = pick.get("type", ""), [{"text": h["text"], "type": h.get("type")} for h in hooks]
-        o["hook"], o["story_type"] = o["shots"][0]["line"], shape
+        o["shots"], o["cast"] = _shots(o, film), []
+        o["hook"], o["story_type"] = o["lines"][0], shape
         o["cta"] = _short(o.get("cta") or cfg["brand"]["call_to_action"], 60)
+        o["_voice_rate"] = "+0%"   # calm, unhurried read
 
     post = generate(BRAND.format(**ctx) + SCRIPT.format(**ctx), cfg, validate=check)
-    post["pillar"], post["business"], post["_pool"] = ctx["pillar"], world, pool
+    post.update(pillar=ctx["pillar"], business=place, business_name=place.title(), label=f"{place.capitalize()}  ·  {post['moment']}", ask=ask, _film=film)
     return post
 
 
+# ====================================================================== the approved films
+LIBRARY = ROOT / "data" / "clip_library.json"
+
+
+def _last_used(history: list) -> dict:
+    """{clip id: how recently it was used, higher = more recent}"""
+    return {c.get("id"): i for i, h in enumerate((history or [])[-60:]) for c in ((h.get("plan") or {}).get("clips") or [])}
+
+
+def pick_film(history: list, need: float = 5.0) -> dict:
+    """One place and one customer from the library a person has approved, those not seen for the longest time first."""
+    lib = json.loads(LIBRARY.read_text())
+    used = _last_used(history)
+    seen = [(h.get("plan") or {}).get("business") for h in (history or [])]
+    last = lambda n: max((i for i, x in enumerate(seen) if x == n), default=-1)  # noqa: E731
+
+    def clip(c):
+        v = _by_id(f"pixabay-{c['id']}")
+        return {**v, "shows": c.get("shows", "")} if v and (v.get("duration") or 0) >= need and _best_file(v) else None
+
+    def fresh(cs):
+        cs = random.sample(cs, len(cs))
+        return sorted(cs, key=lambda c: used.get(f"pixabay-{c['id']}", -1))
+
+    people = random.sample(lib["customers"], len(lib["customers"]))
+    for p in sorted(people, key=lambda p: used.get(f"pixabay-{p['ask']}", -1)):
+        ask, reply = clip({"id": p["ask"]}), clip({"id": p["reply"]})
+        if ask and reply:
+            break
+    else:
+        raise FootageError("no customer clip is available")
+    names = random.sample(list(lib["places"]), len(lib["places"]))
+    for name in sorted(names, key=last):
+        pl = lib["places"][name]
+        end = next(filter(None, map(clip, fresh(pl["end"]))), None)
+        work = [v for v in map(clip, fresh([c for c in pl["work"] if not end or f"pixabay-{c['id']}" != end["id"]])) if v][:2]
+        if end and len(work) == 2:
+            print(f"[footage] film: {name}, {p['who']}")
+            return {"place": name, "who": p["who"], "can_ask": pl["can_ask"], "clips": [work[0], ask, work[1], reply, end]}
+    raise FootageError("not enough approved clips for one film")
+
+
+def _by_id(vid: str) -> dict | None:
+    return next((v for v in _pixabay("", vid.removeprefix("pixabay-")) if v["id"] == vid), None)
+
+
+# ====================================================================== collecting candidates (python -m autoposter.library)
 # Businesses that stock libraries really have good, plentiful footage of: (words a clip must be tagged with, searches)
 WORLDS = {
     "coffee shop": ("coffee barista cafe espresso cappuccino latte", ("barista coffee shop", "coffee machine espresso", "barista pouring latte", "cafe customer coffee", "coffee shop counter")),
@@ -230,60 +247,6 @@ def _has_people(v: dict) -> bool:
     return bool(PEOPLE & set(re.findall(r"[a-z]+", str(v.get("tags")).lower())))
 
 
-def pick_world(history: list) -> tuple[str, list]:
-    """Chooses the kind of business from what can really be filmed well now, and returns its clips."""
-    recent, lib = _last_used(history), library()
-    used = [(h.get("plan") or {}).get("business") for h in (history or []) if (h.get("plan") or {}).get("look") == LOOK][-3:]
-    names = [n for n in WORLDS if n not in used]
-    random.shuffle(names)
-    for n in names:
-        pool = approved(n, recent) if lib.get(n) else []
-        if len(pool) >= 3:
-            print(f"[footage] {n}: approved clips")
-            return n, pool
-    best = ("", [])
-    for n in names[:4]:
-        pool = world_pool(n, recent)
-        print(f"[footage] {n}: {len(pool)} clips, {_shoot_size(pool)} from the largest shoot")
-        if sum(map(_has_people, pool)) >= 8:
-            return n, pool
-        if len(pool) > len(best[1]):
-            best = (n, pool)
-    if len(best[1]) < 5:
-        raise FootageError("not enough filmed clips for one coherent film")
-    return best
-
-
-def _shoot_size(pool: list) -> int:
-    names = [_author(v) for v in pool]
-    return max((names.count(a) for a in set(names)), default=0)
-
-
-def world_pool(name: str, recent: dict, size: int = 24) -> list:
-    must, queries = WORLDS[name]
-    must, found = _words(must), {}
-    for k, q in enumerate(queries):
-        for v in _search(q, "portrait"):
-            if v["id"] in recent or v["id"] in found or (v.get("duration") or 0) < 5 or not _best_file(v):
-                continue
-            hit = len(must & _words(_match(v, q) and v["tags"]))
-            if hit:
-                found[v["id"]] = {**v, "fit": hit + _match(v, q)}
-    names = [_author(v) for v in found.values()]
-    # clips by one author are usually one shoot: the same people, light and place
-    ranked = sorted(found.values(), key=lambda v: -(min(names.count(_author(v)), 8) * 1.0 + v["fit"] + 5 * _has_people(v)))
-    out, still = [], 0
-    for v in ranked[: size + 16]:
-        if not _has_people(v):   # a few details are fine, empty rooms do not carry a film
-            still += 1
-            if still > 6:
-                continue
-        im = _thumb(v)
-        if im is not None and not _studio(im) and np.asarray(im.resize((32, 32)), np.float32).mean() > 26:
-            out.append(v)
-    return out[:size]
-
-
 # ====================================================================== finding clips
 FAKE = ("3d", "animation", "animated", "render", "cartoon", "ai generated", "ai-generated", "motion graphics", "green screen", "greenscreen",
         "glitch", "neon", "effect", "horror", "psychedelic", "surreal", "hacker", "matrix", "vr", "silhouette")
@@ -296,42 +259,6 @@ _cache: dict = {}
 def _child(tags) -> bool:
     return bool(CHILDREN & set(re.findall(r"[a-z]+", str(tags).lower())))
 
-
-
-LIBRARY = ROOT / "data" / "clip_library.json"
-
-
-def library() -> dict:
-    """Clips a person has looked at and approved, by scene and by kind of business: {name: [Pixabay ids]}."""
-    if not env("PIXABAY_API_KEY", required=False):
-        return {}
-    try:
-        return json.loads(LIBRARY.read_text())
-    except (OSError, ValueError):
-        return {}
-
-
-def _last_used(history: list) -> dict:
-    """{clip id: how recently it was used, higher = more recent}"""
-    return {c.get("id"): i for i, h in enumerate((history or [])[-60:]) for c in ((h.get("plan") or {}).get("clips") or [])}
-
-
-def approved(name: str, used: dict, need: float = 0.0, size: int = 6) -> list:
-    """Approved clips for a scene or business, the ones not seen for the longest time first."""
-    ids = [f"pixabay-{i}" for i in library().get(name, [])]
-    random.shuffle(ids)
-    out = []
-    for i in sorted(ids, key=lambda i: used.get(i, -1)):
-        v = _by_id(i)
-        if v and (v.get("duration") or 0) >= need + 0.3 and _best_file(v):
-            out.append(v)
-        if len(out) == size:
-            break
-    return out
-
-
-def _by_id(vid: str) -> dict | None:
-    return next((v for v in _pixabay("", vid.removeprefix("pixabay-")) if v["id"] == vid), None)
 
 
 def _pixabay(query: str, vid: str = "") -> list:
@@ -350,7 +277,7 @@ def _pixabay(query: str, vid: str = "") -> list:
         raise FootageError(f"Pixabay search failed (HTTP {r.status_code})")
     out = []
     for h in r.json().get("hits", []):
-        if h.get("isAiGenerated") or _child(h.get("tags")) or any(w in (h.get("tags") or "").lower() for w in FAKE):
+        if not vid and (h.get("isAiGenerated") or _child(h.get("tags")) or any(w in (h.get("tags") or "").lower() for w in FAKE)):   # approved clips were looked at by a person
             continue
         sizes = [f for f in (h.get("videos") or {}).values() if f.get("url")]
         thumb = next((f["thumbnail"] for f in sizes if f.get("thumbnail")), None)
@@ -414,246 +341,23 @@ def _words(text) -> set:
     return out
 
 
-def _match(v: dict, *queries) -> int:
-    """How many of the searched words the clip is really tagged with. Stock search also returns loosely related clips."""
-    if "tags" not in v:
-        v["tags"] = str(v.get("url") or "").replace("-", " ")   # Pexels: the page address describes the clip
-    return max(len(_words(q) & _words(v["tags"])) for q in queries)
-
-
-_thumbs: dict = {}
-
-
-def _thumb(v: dict):
-    from PIL import Image
-    if v["id"] not in _thumbs:
-        try:
-            r = requests.get(v["image"], timeout=20)
-            r.raise_for_status()
-            _thumbs[v["id"]] = Image.open(io.BytesIO(r.content)).convert("RGB")
-        except (requests.RequestException, OSError, KeyError, TypeError):
-            _thumbs[v["id"]] = None
-    return _thumbs[v["id"]]
-
-
-def _studio(im) -> bool:
-    """A plain, bright or strongly coloured backdrop: the look of stock adverts, not of real life."""
-    if im is None:
-        return False
-    a = np.asarray(im.resize((96, 96)), np.float32)
-    edge = np.concatenate([a[:14].reshape(-1, 3), a[14:60, :10].reshape(-1, 3), a[14:60, -10:].reshape(-1, 3)])
-    mid = np.median(edge, axis=0)
-    flat = (np.abs(edge - mid).max(axis=1) < 22).mean()
-    return bool(flat > 0.72 and (mid.min() > 200 or (mid.max() > 120 and mid.max() - mid.min() > 70)))
-
-
-def _sheet(cands: list) -> bytes | None:
-    """One picture per shot with its candidate clips side by side, numbered."""
-    from PIL import Image, ImageDraw, ImageFont
-    from .render import FONT_BOLD
-    im = Image.new("RGB", (220 * len(cands), 390), "white")
-    d, font = ImageDraw.Draw(im), ImageFont.truetype(str(FONT_BOLD), 40)
-    got = 0
-    for i, v in enumerate(cands):
-        t = _thumb(v)
-        if t:
-            k = max(216 / t.width, 384 / t.height)
-            t = t.resize((round(t.width * k), round(t.height * k)))
-            x, y = (t.width - 216) // 2, (t.height - 384) // 2
-            im.paste(t.crop((x, y, x + 216, y + 384)), (i * 220 + 2, 3))
-            got += 1
-        d.rectangle((i * 220 + 2, 3, i * 220 + 50, 53), fill="black")
-        d.text((i * 220 + 14, 5), str(i), font=font, fill="white")
-    if not got:
-        return None
-    b = io.BytesIO()
-    im.save(b, "JPEG", quality=85)
-    return b.getvalue()
-
-
 def _author(v: dict) -> str:
     return str((v.get("user") or {}).get("name") or "?")[:20]
 
 
-def _one_shoot(cands: list) -> list:
-    """Puts clips by the author who covers most shots first (if they fit about as well), so the film looks like one shoot."""
-    count = {}
-    for c in cands:
-        for a in {_author(v) for v in c}:
-            count[a] = count.get(a, 0) + 1
-    return [sorted(c, key=lambda v: -(v.get("fit", 0) + min(1.5, 0.5 * (count[_author(v)] - 1)))) for c in cands]
-
-
-def _scene_clips(shot: dict, need: float, world: list, recent: dict, business: str = "") -> list:
-    """Up to 8 clips that really show the scene of this shot, the closest to its own description first."""
-    _, groups, queries = SCENES[shot["scene"]]
-    if library():
-        name = shot["scene"] if groups else business
-        good = approved(name, recent, need)
-        if len(good) >= 3:
-            return good
-    ok = lambda v: v["id"] not in recent and (v.get("duration") or 0) >= need + 0.3 and _best_file(v)  # noqa: E731
-    if groups is None:   # the business itself: its own pool
-        out = [{**v, "fit": v["fit"] + 2 * _match(v, shot["query"], shot["alt"])} for v in world if ok(v) and _has_people(v)]
-        return sorted(out, key=lambda v: -v["fit"])[:8]
-    groups = [_words(g) for g in groups]
-
-    def collect(gs):
-        found = {}
-        for q in (shot["query"], shot["alt"], *queries):
-            for v in _search(q, "portrait") if q else []:
-                tags = _words(v.get("tags"))
-                if v["id"] in found or not ok(v) or not all(g & tags for g in gs):
-                    continue
-                found[v["id"]] = {**v, "fit": 2 * _match(v, shot["query"], shot["alt"]) + sum(len(g & tags) for g in groups) + 2 * _has_people(v)}
-        return found
-    found = collect(groups)
-    if len(found) < 5:   # few clips carry the mood word in their tags; the editor and the check still look at the picture
-        found = {**collect(groups[:1]), **found}
-    out = []
-    for v in sorted(found.values(), key=lambda v: -v["fit"]):
-        im = _thumb(v)
-        if im is not None and not _studio(im):
-            out.append(v)
-        if len(out) == 10:
-            break
-    return out
-
-
-def _ranks(ans: dict) -> list:
-    return [[int(k) for k in (x if isinstance(x, list) else [x])] for x in ans["picks"]]
-
-
-def _cast(post: dict, tl: dict, cfg: dict, world: list, recent: dict) -> list:
-    """Per shot: its candidates, the chosen one first. All shots are chosen together, each for its own line."""
-    cands = []
-    for s, ts in zip(post["shots"], tl["shots"]):
-        c = _scene_clips(s, ts["dur"], world, recent, post["business"])
-        print(f"[footage] scene {s['scene']}: {len(c)} clips")
-        if not c:
-            raise FootageError(f"no clips for the scene '{s['scene']}'")
-        cands.append(c)
-    cands = _one_shoot(cands)
-    picks = []
-    try:
-        from .llm import generate
-        n = len(cands)
-        lines = "\n".join(f'Image {i + 1}: the voice says "{s["line"]}". The picture must show: {_scene(s, post)} (idea: {s["query"]}). '
-                          f'{len(cands[i])} options, by: {", ".join(_author(v) for v in cands[i])}' for i, s in enumerate(post["shots"]))
-        ans = generate(
-            f"You are the editor of a brand film for a large technology company. Each image shows the numbered candidate clips for one shot.\n{lines}\n"
-            "Choose ONE option per image. Rules, most important first: 1) the picture shows exactly what the voice says, so that someone watching without sound "
-            "follows the story, with a person or their hands clearly recognisable; 2) NEVER a child or teenager, a visible brand name, a revealing picture, or someone posing for the camera; 3) natural, real "
-            "places and natural light: no coloured or neon light, filters, glitches or other effects; 4) the shots look good next to each other: similar light and colours, clips by the same author where they fit equally well, "
-            "never the same clip twice; 5) image 1 is the strongest picture, understood in "
-            "half a second: a person with a phone or laptop, not just the back of a device.\n"
-            f'Return ONLY JSON: {{"picks": [[best, second, third option for image 1], [... for image 2], ...]}} with exactly {n} lists.',
-            cfg, kind="light", images=[_sheet(c) for c in cands], attempts=5, validate=lambda o: _ranks(o)[(n - 1) // 2])
-        picks = _ranks(ans)
-    except Exception as e:  # noqa: BLE001 - the order by tags is a fair start, and the check below looks at every picture
-        print(f"[footage] visual pick skipped ({type(e).__name__})")
-    out = []
-    for i, c in enumerate(cands):
-        top = list(dict.fromkeys(k for k in (picks[i] if i < len(picks) else []) if 0 <= k < len(c)))
-        out.append([c[k] for k in top] + [v for k, v in enumerate(c) if k not in top])
-    return out
-
-
-def _scene(shot: dict, post: dict) -> str:
-    return SCENES[shot["scene"]][0].format(world=post["business"])
-
-
-def _final_frames(paths: list[Path], tl: dict) -> bytes:
-    """What the viewer will really see: three moments of every chosen clip in its vertical crop, one column per shot."""
-    from PIL import Image, ImageDraw, ImageFont
-    from .render import FONT_BOLD
-    im = Image.new("RGB", (len(paths) * 236, 3 * 416 + 50), (0, 0, 0))
-    d, font = ImageDraw.Draw(im), ImageFont.truetype(str(FONT_BOLD), 38)
-    for i, (p, ts) in enumerate(zip(paths, tl["shots"])):
-        ss = max(0.0, min((_duration(p) - ts["dur"]) * 0.35, 4.0))
-        crop, px, _ = _framing(p, ss, ts["dur"])
-        d.text((i * 236 + 100, 0), str(i + 1), font=font, fill=(255, 255, 255))
-        for k, q in enumerate((0.05, 0.5, 0.95)):
-            raw = subprocess.run([FFMPEG, "-v", "error", "-ss", f"{ss + ts['dur'] * q:.2f}", "-i", str(p), "-frames:v", "1", "-vf",
-                                  f"{crop}scale=230:410:force_original_aspect_ratio=increase,crop=230:410:(iw-230)*{px:.3f}:(ih-410)*0.4",
-                                  "-f", "image2pipe", "-c:v", "png", "-"], capture_output=True, timeout=60).stdout
-            if raw:
-                im.paste(Image.open(io.BytesIO(raw)).convert("RGB"), (i * 236 + 3, 50 + k * 416))
-    b = io.BytesIO()
-    im.save(b, "JPEG", quality=90)
-    return b.getvalue()
-
-
-def _reject(post: dict, paths: list[Path], tl: dict, cfg: dict) -> dict:
-    """{shot: reason} for clips that must not be in a company film. Raises if nobody could look at them."""
-    from .llm import generate
-    lines = "\n".join(f'{i + 1}. voice: "{s["line"]}" - must show {_scene(s, post)}' for i, s in enumerate(post["shots"]))
-    ans = generate(
-        "You are the brand-safety and quality reviewer of a large technology company. Each numbered column shows three moments of one shot of a short film:\n"
-        f"{lines}\nReject a shot ONLY for one of these reasons: \"child\" (a child or teenager is visible), \"brand\" (a readable name or logo of a "
-        "company or product is prominent), \"mismatch\" (the picture does not show what is listed for that shot, for example no phone or laptop where a customer "
-        "should be writing), \"unclear\" (you cannot tell what is shown, or only the back or edge of a device, or it is very blurred or nearly black), \"effect\" (coloured or neon light, filters, "
-        "glitches, double exposure or anything that does not look like natural filming), \"unsafe\" (injury, alcohol focus, revealing "
-        "or suggestive, or framed on a body part such as chest, hips or stomach instead of the person or the work).\n"
-        'Return ONLY JSON: {"rejected": [{"shot": number, "reason": "child|brand|mismatch|unclear|effect|unsafe"}]} with an empty list if all shots are fine.',
-        cfg, kind="light", images=[_final_frames(paths, tl)], attempts=6, validate=lambda o: [int(x["shot"]) for x in o["rejected"]])
-    return {int(x["shot"]) - 1: str(x.get("reason"))[:20] for x in ans["rejected"] if 0 < int(x["shot"]) <= len(paths)}
-
-
-def _film(post: dict, tl: dict, cfg: dict, world: list, recent: dict, work: Path) -> list[Path]:
-    """Chooses, then checks the real pictures and swaps what fails. Unchecked or failing clips are never used."""
-    cands, used = _cast(post, tl, cfg, world, recent), set()
-
-    def take(i):
-        v = next((v for v in cands[i] if v["id"] not in used), None)
-        if v is None:
-            raise FootageError(f"no clean clip left for the scene '{post['shots'][i]['scene']}'")
-        used.add(v["id"])
-        return v
-    chosen = [take(i) for i in range(len(cands))]
-    for turn in range(5):
-        paths = _download(post, [[v] for v in chosen], [0] * len(chosen), work)
-        ok = {f"pixabay-{i}" for ids in library().values() for i in ids}
-        if all(v["id"] in ok for v in chosen):   # a person has already looked at every one of these
-            print("[footage] all clips are from the approved library")
-            return paths
-        bad = _reject(post, paths, tl, cfg)
-        print(f"[footage] quality check {turn + 1}: " + (", ".join(f"shot {i} {why}" for i, why in sorted(bad.items())) or "all shots pass"))
-        if not bad:
-            return paths
-        for i in bad:
-            chosen[i] = take(i)
-    raise FootageError("the clips did not pass the quality check")
-
-
-def find_clips(post: dict, tl: dict, cfg: dict, work: Path, recent: dict) -> list[Path]:
-    """Downloads one checked clip per shot. Each clip is used once and not again in later reels."""
-    world = post.pop("_pool", None) or world_pool(post["business"], recent)
-    return _film(post, tl, cfg, world, recent, work)
-
-
-def _download(post: dict, cands: list, picks: list, work: Path) -> list[Path]:
-    taken, paths, credits = set(), [], []
-    for i, c in enumerate(cands):
-        order = [c[picks[i]]] + [v for k, v in enumerate(c) if k != picks[i]]
-        v = next((v for v in order if v["id"] not in taken), None)
-        if not v:
-            raise FootageError(f"no unused clip for '{post['shots'][i]['query']}'")
-        taken.add(v["id"])
-        p = work / f"clip-{re.sub(r"[^a-zA-Z0-9]", "", str(v["id"]))}.mp4"
-        if p.exists() and p.stat().st_size:
-            paths.append(p)
-            credits.append({"id": v["id"], "url": v.get("url"), "by": _author(v)})
-            continue
-        with requests.get(_best_file(v)["link"], stream=True, timeout=120) as r:
-            r.raise_for_status()
-            with open(p, "wb") as fh:
-                for chunk in r.iter_content(1 << 16):
-                    fh.write(chunk)
+def _download(post: dict, clips: list, work: Path) -> list[Path]:
+    paths = []
+    for i, v in enumerate(clips):
+        p = work / f"clip-{re.sub(r'[^a-zA-Z0-9]', '', str(v['id']))}.mp4"
+        if not (p.exists() and p.stat().st_size):
+            with requests.get(_best_file(v)["link"], stream=True, timeout=120) as r:
+                r.raise_for_status()
+                with open(p, "wb") as fh:
+                    for chunk in r.iter_content(1 << 16):
+                        fh.write(chunk)
         paths.append(p)
-        credits.append({"id": v["id"], "url": v.get("url"), "by": (v.get("user") or {}).get("name")})
-        print(f"[footage] shot {i}: '{post['shots'][i]['query']}' -> {v.get('url')}")
-    post["_clips"] = credits
+        print(f"[footage] shot {i}: {post['shots'][i]['line']} -> {v.get('url')}")
+    post["_clips"] = [{"id": v["id"], "url": v.get("url"), "by": _author(v)} for v in {v["id"]: v for v in clips}.values()]
     return paths
 
 
@@ -747,7 +451,9 @@ def cut_frames(clips: list[Path], tl: dict, fps: int, out: Path) -> list[Path]:
         src = _source_fps(clip)
         slow = min(2.0, src / fps) if src >= 48 else 1.0
         span = n / fps / slow
-        ss = max(0.0, min((_duration(clip) - span) * 0.35, 4.0))
+        room = max(0.0, _duration(clip) - span)
+        # the customer: first the beginning of the clip (typing), later its end (reading, smiling)
+        ss = {"asks": min(room, 0.2), "reply": max(0.0, room - 0.2)}.get(tl["shots"][i].get("scene"), min(room * 0.35, 4.0))
         crop, px, grade = _framing(clip, ss, span)
         subprocess.run([FFMPEG, "-y", "-v", "error", "-ss", f"{ss:.3f}", "-i", str(clip), "-an", "-vf",
                         f"setpts={slow:.4f}*(PTS-STARTPTS),fps={fps},{crop}scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,"
@@ -770,14 +476,13 @@ def render_footage_reel(post: dict, cfg: dict, out: Path, work: Path, seed: int,
     fps = 30
     pal_name, pal = pick_light_palette(cfg, random.Random(seed))
     tl = build_timeline(post, vo)
-    recent = _last_used(history)
-    clips = clips or find_clips(post, tl, cfg, work, recent)
+    clips = clips or _download(post, post.pop("_film")["clips"], work)
     post["_plan"] = {"style": LOOK, "look": LOOK, "theme": "light", "palette": pal_name, "business": post["business"],
-                     "story_type": post.get("story_type"), "clips": post.get("_clips", [])}
+                     "story_type": post.get("story_type"), "ask": post.get("ask"), "question": post.get("question"), "clips": post.get("_clips", [])}
     print(f"[footage] {post.get('story_type')} | {len(clips)} filmed clips, {tl['total']:.1f}s")
     frames = cut_frames(clips, tl, fps, work / "cut")
     cues = []   # only what the screen really does: a soft tone when a card answers
     for s in tl["shots"]:
-        if s["ui"]["type"] in ("chat", "notifications"):
+        if s["scene"] in ("asks", "reply"):
             cues.append((s["start"] + 0.35, "tick"))
     return encode_story(post, cfg, tl, pal, fps, frames, out, work, seed, vo, overlay=FilmOverlay, cues=cues, music="brand", crf=18, maxrate=16)

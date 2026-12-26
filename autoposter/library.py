@@ -1,13 +1,13 @@
 """The approved clip library for the filmed reels (data/clip_library.json).
 
 `python -m autoposter.library sheets [category ...]` collects candidates for every category and uploads contact sheets: three moments of each
-clip, cropped exactly as the viewer would see it. A person looks at them and writes the ids worth keeping to data/clip_library.json.
+clip, cropped exactly as the viewer would see it. A person looks at them and writes the ids worth keeping to data/clip_library.json,
+with what each clip shows: the voiceover is written from those descriptions.
 Pixabay limits how often one may search, so the search results are fetched slowly and once.
 """
 from __future__ import annotations
 
 import io
-import json
 import subprocess
 import sys
 import tempfile
@@ -18,10 +18,8 @@ from pathlib import Path
 import requests
 
 from . import footage as F
-from .config import ROOT
 from .ff import FFMPEG
 
-FILE = ROOT / "data" / "clip_library.json"
 MORE = {   # extra searches, only used while collecting
     "asks": ("woman writing message phone", "man using phone cafe", "girl texting", "typing message mobile", "hand phone screen", "phone sofa home", "phone street woman"),
     "browses": ("woman laptop table", "man laptop couch", "searching internet", "typing laptop home", "tablet woman home", "couple laptop", "student laptop"),
@@ -30,13 +28,6 @@ MORE = {   # extra searches, only used while collecting
     "owner": ("entrepreneur", "woman working laptop cafe", "man office desk laptop", "online business woman", "startup laptop work", "manager laptop"),
     "reply": ("woman laughing phone", "happy texting", "smile smartphone", "man smiling phone", "happy woman laptop", "good news phone"),
 }
-
-
-def load() -> dict:
-    try:
-        return json.loads(FILE.read_text())
-    except (OSError, ValueError):
-        return {}
 
 
 def _collect(name: str, limit: int) -> list:

@@ -220,6 +220,8 @@ class FilmOverlay:
             # already readable on the very first frame (cover and first half second), settles upwards
             k = ease_out_cubic(_clamp((lt + 0.22 - i * 0.07) / 0.6))
             self.put(f, im, X - 4, y0 + i * lh + (1 - k) * 46, 0.25 + 0.75 * k)
+        if self.post.get("label"):   # where and when we are
+            self.put(f, self.text(self.post["label"], "semi", 40), X, y0 - 74, 0.9)
 
     # ---------------------------------------------------------------- cards
     def _enter(self, lt, d, delay=0.25):
@@ -254,11 +256,12 @@ class FilmOverlay:
         k, dy = self._enter(lt, d)
         y = self.cb - h + dy
         self.glass(f, X, y, CARD_W, h, k)
-        self._head(f, X + 40, y + 34, f"{self.brand} AI", "Online", k)
+        self._head(f, X + 40, y + 34, u.get("title") or f"{self.brand} AI", u.get("status") or "Online", k)
         step = min(0.95, max(0.5, (d - 1.5) / max(1, len(ms))))
         cy = y + 106
         for i, (b, ai) in enumerate(ms):
-            q = lt - 0.6 - i * step
+            seen = int(u.get("seen") or 0)   # messages the viewer already knows from the shot before
+            q = 9.0 if i < seen else lt - 0.6 - (i - seen) * step - (0.5 if seen else 0)
             x = X + 32 if ai else X + CARD_W - 32 - b.width
             if ai and -0.55 < q < 0:   # typing
                 a = _smooth((q + 0.55) / 0.15) * k
