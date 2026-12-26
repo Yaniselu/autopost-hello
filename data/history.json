@@ -15213,5 +15213,77 @@
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261225-235453-HSdY9PEwAwxSZ6Ph1b7QW3gjZosyrK.mp4",
    "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261225-235453-iYPvX23wnOyjwLkNML7OdfZKbcqqyx.jpg"
   ]
+ },
+ {
+  "time": "2026-12-26T02:12+02:00",
+  "type": "reel",
+  "mode": "test",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/51869127209",
+  "topic": "one-minute fixes that make a business look more professional online",
+  "pillar": "one-minute fixes that make a business look more professional online",
+  "hook": "Why do website visitors leave without a reply?",
+  "caption": "Professional websites answer questions instantly, even outside business hours. When replies are immediate, clients stay engaged and ready to work with you.\n\nComment DEMO and we will send you a free demo in DM.\n\n#designstudio #businessowner #webdesign #smallbusiness #automation",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "A client asks about your rates late at night.",
+    "type": "pain"
+   },
+   {
+    "text": "Your website is silent when clients visit.",
+    "type": "bold_claim"
+   },
+   {
+    "text": "Why do website visitors leave without a reply?",
+    "type": "question"
+   }
+  ],
+  "style": "real_footage",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "plan": {
+   "style": "real_footage",
+   "look": "real_footage",
+   "theme": "light",
+   "palette": "coral",
+   "business": "design studio",
+   "story_type": "three_signs",
+   "clips": [
+    {
+     "id": "pixabay-366163",
+     "url": "https://pixabay.com/videos/id-366163/",
+     "by": "GIUSEPPE-DE-BERGOLIS"
+    },
+    {
+     "id": "pixabay-79337",
+     "url": "https://pixabay.com/videos/id-79337/",
+     "by": "AlexKopeykin"
+    },
+    {
+     "id": "pixabay-78640",
+     "url": "https://pixabay.com/videos/id-78640/",
+     "by": "Engin_Akyurt"
+    },
+    {
+     "id": "pixabay-66667",
+     "url": "https://pixabay.com/videos/id-66667/",
+     "by": "ALLDI"
+    },
+    {
+     "id": "pixabay-174005",
+     "url": "https://pixabay.com/videos/id-174005/",
+     "by": "Amorn_mimi"
+    },
+    {
+     "id": "pixabay-69952",
+     "url": "https://pixabay.com/videos/id-69952/",
+     "by": "zameenaasman172"
+    }
+   ]
+  },
+  "status": "test",
+  "previews": [
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/reel-20261226-001256-Dk61somlUdARQ4ABrNANOoiufVDdqO.mp4",
+   "https://du2pm6als1feycap.public.blob.vercel-storage.com/previews/repost-reel-20261226-001256-zhRLvxJHVgZJMiMDC2ZcpzmVSvxJAN.jpg"
+  ]
  }
 ]
