@@ -1,0 +1,28 @@
+# Collects candidates for the approved clip library as contact sheets (never posts anything).
+name: Clip library
+on:
+  workflow_dispatch:
+    inputs:
+      names:
+        description: 'Categories separated by "|" (empty = all)'
+        default: ""
+permissions:
+  contents: read
+jobs:
+  sheets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+          NAMES: ${{ inputs.names }}
+        run: |
+          IFS='|' read -ra N <<< "$NAMES"
+          python -m autoposter.library sheets "${N[@]}"
