@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-27T11:01+00:00",
- "posts_measured": 281,
+ "updated": "2026-12-27T17:01+00:00",
+ "posts_measured": 283,
  "basic_only": false,
  "by_type": {
   "reel": {
-   "avg": 138.1,
-   "n": 206
+   "avg": 138.3,
+   "n": 207
   },
   "carousel": {
-   "avg": 140.7,
-   "n": 75
+   "avg": 140.8,
+   "n": 76
   }
  },
  "by_style": {
   "cinematic": {
-   "avg": 129.1,
+   "avg": 129.4,
    "n": 41
   },
   "liquid_glass": {
@@ -30,7 +30,7 @@
    "n": 2
   },
   "chalkboard": {
-   "avg": 152.0,
+   "avg": 152.4,
    "n": 3
   },
   "glow_sketch": {
@@ -42,7 +42,7 @@
    "n": 2
   },
   "comic": {
-   "avg": 149.5,
+   "avg": 149.7,
    "n": 2
   },
   "flat_vector": {
@@ -54,16 +54,20 @@
    "n": 2
   },
   "cgi_motion": {
-   "avg": 159.8,
+   "avg": 159.9,
    "n": 3
   },
   "lego": {
-   "avg": 133.3,
+   "avg": 133.5,
    "n": 2
   },
   "explainer_3d": {
-   "avg": 140.0,
+   "avg": 140.2,
    "n": 2
+  },
+  "real_footage": {
+   "avg": 178.3,
+   "n": 1
   }
  },
  "by_pillar": {
@@ -100,7 +104,7 @@
    "n": 10
   },
   "simple things a small business can put on autopilot this week, no tech skills": {
-   "avg": 148.0,
+   "avg": 148.1,
    "n": 12
   },
   "what to do when you get too many messages to answer": {
@@ -112,7 +116,7 @@
    "n": 1
   },
   "what happens behind the scenes when an AI assistant answers a customer": {
-   "avg": 145.0,
+   "avg": 145.2,
    "n": 2
   },
   "funny, relatable moments of running a small business (customers, messages, late replies)": {
@@ -128,11 +132,11 @@
    "n": 1
   },
   "how to stop losing customers on evenings and weekends": {
-   "avg": 145.1,
-   "n": 3
+   "avg": 154.1,
+   "n": 4
   },
   "a small business day with vs without an assistant that answers for you": {
-   "avg": 153.3,
+   "avg": 153.4,
    "n": 1
   },
   "small website mistakes that make visitors leave without asking": {
@@ -140,15 +144,15 @@
    "n": 1
   },
   "why showing prices and answers upfront gets more sales": {
-   "avg": 148.0,
-   "n": 2
+   "avg": 145.8,
+   "n": 3
   },
   "how to answer the same customer questions once and never again": {
    "avg": 137.0,
    "n": 1
   },
   "myths about AI for small businesses, explained like to a friend": {
-   "avg": 170.7,
+   "avg": 171.0,
    "n": 1
   },
   "tiny habits that make customers come back": {
@@ -156,11 +160,11 @@
    "n": 1
   },
   "how big brands reply in seconds and how a small shop can do the same": {
-   "avg": 146.4,
+   "avg": 147.0,
    "n": 1
   },
   "one-minute fixes that make a business look more professional online": {
-   "avg": 125.7,
+   "avg": 138.2,
    "n": 1
   }
  },
@@ -170,8 +174,8 @@
    "n": 81
   },
   "question": {
-   "avg": 142.3,
-   "n": 73
+   "avg": 143.0,
+   "n": 74
   },
   "bold_claim": {
    "avg": 113.3,
@@ -228,8 +232,8 @@
    "n": 28
   },
   "13:01": {
-   "avg": 139.9,
-   "n": 41
+   "avg": 140.3,
+   "n": 42
   },
   "18:54": {
    "avg": 147.5,
@@ -248,8 +252,8 @@
    "n": 27
   },
   "19:01": {
-   "avg": 142.7,
-   "n": 37
+   "avg": 143.7,
+   "n": 38
   },
   "20:54": {
    "avg": 137.2,
@@ -1189,6 +1193,23 @@
     "shares": 1,
     "total_interactions": 8,
     "avg_watch_s": 3.59
+   }
+  },
+  {
+   "hook": "Are you missing messages while training clients?",
+   "type": "reel",
+   "style": "real_footage",
+   "score": 178.33,
+   "permalink": "https://www.instagram.com/reel/Dha2KP3BRyM/",
+   "metrics": {
+    "views": 281,
+    "reach": 188,
+    "likes": 2,
+    "comments": 0,
+    "saved": 0,
+    "shares": 3,
+    "total_interactions": 5,
+    "avg_watch_s": 4.32
    }
   }
  ],

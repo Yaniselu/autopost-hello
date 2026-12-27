@@ -15770,5 +15770,71 @@
   "fb_link": "https://www.facebook.com/1491182390739007_122121817881546258",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-27T19:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-27T19:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/52141616358",
+  "topic": "simple things a small business can put on autopilot this week, no tech skills",
+  "pillar": "simple things a small business can put on autopilot this week, no tech skills",
+  "hook": "Can you reply while your hands are busy?",
+  "caption": "Your hands are busy baking while new messages arrive on your website. Let your website handle the questions so you can focus on the work. What is the most common question you get online?\n\n#smallbusiness #bakerylife #automation #webtools #customer service",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Your hands are in the dough. A customer is waiting.",
+    "type": "pain"
+   },
+   {
+    "text": "Can you reply while your hands are busy?",
+    "type": "question"
+   },
+   {
+    "text": "The message arrived while your hands were full.",
+    "type": "curiosity"
+   }
+  ],
+  "style": "real_footage",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "plan": {
+   "style": "real_footage",
+   "look": "real_footage",
+   "theme": "light",
+   "palette": "cobalt",
+   "business": "bakery",
+   "story_type": "owner",
+   "ask": "a birthday cake for Saturday",
+   "question": "Can you make a three-tier chocolate cake for Saturday?",
+   "clips": [
+    {
+     "id": "pixabay-207993",
+     "url": "https://pixabay.com/videos/id-207993/",
+     "by": "NGUYENTHONG7997"
+    },
+    {
+     "id": "pixabay-183448",
+     "url": "https://pixabay.com/videos/id-183448/",
+     "by": "Amorn_mimi"
+    },
+    {
+     "id": "pixabay-205889",
+     "url": "https://pixabay.com/videos/id-205889/",
+     "by": "AlfLucio"
+    },
+    {
+     "id": "pixabay-63066",
+     "url": "https://pixabay.com/videos/id-63066/",
+     "by": "AlexKopeykin"
+    }
+   ]
+  },
+  "ig_id": "18135825889882013",
+  "permalink": "https://www.instagram.com/reel/DhdbV6UBtNP/",
+  "fb_id": "1493695602206052",
+  "fb_link": "https://www.facebook.com/reel/1493695602206052",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
