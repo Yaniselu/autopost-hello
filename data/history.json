@@ -15902,5 +15902,76 @@
   "fb_link": "https://www.facebook.com/reel/1488005633512878",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-28T19:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-28T19:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/52342656057",
+  "topic": "Handling walk-in questions during busy hours",
+  "pillar": "why showing prices and answers upfront gets more sales",
+  "hook": "What happens when you cannot answer website messages?",
+  "caption": "A barber shop stays busy with clients in the chair while messages arrive on the website. An instant reply keeps the day moving without interrupting the work.\n\nWhen was the last time you missed a message while busy?\n\n#barbershop #smallbusiness #businessautomation #customercare #localbusiness",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "What happens when you cannot answer website messages?",
+    "type": "question"
+   },
+   {
+    "text": "Your hands are busy while customers wait online.",
+    "type": "pain"
+   },
+   {
+    "text": "How your website answers clients while you cut hair.",
+    "type": "curiosity"
+   }
+  ],
+  "style": "real_footage",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "plan": {
+   "style": "real_footage",
+   "look": "real_footage",
+   "theme": "light",
+   "palette": "cobalt",
+   "business": "barber shop",
+   "story_type": "lesson",
+   "ask": "a walk-in",
+   "question": "Can I just walk in for a fade today?",
+   "clips": [
+    {
+     "id": "pixabay-378920",
+     "url": "https://pixabay.com/videos/id-378920/",
+     "by": "mostafa_meraji"
+    },
+    {
+     "id": "pixabay-130647",
+     "url": "https://pixabay.com/videos/id-130647/",
+     "by": "SYG_Anime"
+    },
+    {
+     "id": "pixabay-378909",
+     "url": "https://pixabay.com/videos/id-378909/",
+     "by": "mostafa_meraji"
+    },
+    {
+     "id": "pixabay-130650",
+     "url": "https://pixabay.com/videos/id-130650/",
+     "by": "SYG_Anime"
+    },
+    {
+     "id": "pixabay-378911",
+     "url": "https://pixabay.com/videos/id-378911/",
+     "by": "mostafa_meraji"
+    }
+   ]
+  },
+  "ig_id": "18125902310003810",
+  "permalink": "https://www.instagram.com/reel/DhgAGcMhJ-j/",
+  "fb_id": "2282569299361006",
+  "fb_link": "https://www.facebook.com/reel/2282569299361006",
+  "status": "posted",
+  "repost": "ok"
  }
 ]

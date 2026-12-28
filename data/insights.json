@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-28T11:01+00:00",
- "posts_measured": 283,
+ "updated": "2026-12-28T17:01+00:00",
+ "posts_measured": 285,
  "basic_only": false,
  "by_type": {
   "reel": {
    "avg": 138.4,
-   "n": 207
+   "n": 209
   },
   "carousel": {
-   "avg": 140.8,
+   "avg": 140.9,
    "n": 76
   }
  },
@@ -54,20 +54,20 @@
    "n": 2
   },
   "cgi_motion": {
-   "avg": 160.1,
+   "avg": 160.3,
    "n": 3
   },
   "lego": {
-   "avg": 133.9,
+   "avg": 134.1,
    "n": 2
   },
   "explainer_3d": {
-   "avg": 140.2,
+   "avg": 140.4,
    "n": 2
   },
   "real_footage": {
-   "avg": 178.3,
-   "n": 1
+   "avg": 153.9,
+   "n": 3
   }
  },
  "by_pillar": {
@@ -104,8 +104,8 @@
    "n": 10
   },
   "simple things a small business can put on autopilot this week, no tech skills": {
-   "avg": 148.3,
-   "n": 12
+   "avg": 147.3,
+   "n": 14
   },
   "what to do when you get too many messages to answer": {
    "avg": 132.2,
@@ -116,7 +116,7 @@
    "n": 1
   },
   "what happens behind the scenes when an AI assistant answers a customer": {
-   "avg": 145.4,
+   "avg": 145.6,
    "n": 2
   },
   "funny, relatable moments of running a small business (customers, messages, late replies)": {
@@ -132,7 +132,7 @@
    "n": 1
   },
   "how to stop losing customers on evenings and weekends": {
-   "avg": 154.1,
+   "avg": 154.6,
    "n": 4
   },
   "a small business day with vs without an assistant that answers for you": {
@@ -144,7 +144,7 @@
    "n": 1
   },
   "why showing prices and answers upfront gets more sales": {
-   "avg": 145.8,
+   "avg": 147.2,
    "n": 3
   },
   "how to answer the same customer questions once and never again": {
@@ -160,11 +160,11 @@
    "n": 1
   },
   "how big brands reply in seconds and how a small shop can do the same": {
-   "avg": 147.0,
+   "avg": 147.4,
    "n": 1
   },
   "one-minute fixes that make a business look more professional online": {
-   "avg": 138.2,
+   "avg": 139.3,
    "n": 1
   }
  },
@@ -175,7 +175,7 @@
   },
   "question": {
    "avg": 143.0,
-   "n": 74
+   "n": 76
   },
   "bold_claim": {
    "avg": 113.3,
@@ -232,8 +232,8 @@
    "n": 28
   },
   "13:01": {
-   "avg": 140.4,
-   "n": 42
+   "avg": 140.3,
+   "n": 43
   },
   "18:54": {
    "avg": 147.5,
@@ -252,8 +252,8 @@
    "n": 27
   },
   "19:01": {
-   "avg": 143.8,
-   "n": 38
+   "avg": 144.1,
+   "n": 39
   },
   "20:54": {
    "avg": 137.2,
@@ -1210,6 +1210,23 @@
     "shares": 3,
     "total_interactions": 5,
     "avg_watch_s": 4.32
+   }
+  },
+  {
+   "hook": "Are you missing messages while training clients?",
+   "type": "reel",
+   "style": "real_footage",
+   "score": 178.63,
+   "permalink": "https://www.instagram.com/reel/Dha2KP3BRyM/",
+   "metrics": {
+    "views": 284,
+    "reach": 191,
+    "likes": 2,
+    "comments": 0,
+    "saved": 0,
+    "shares": 3,
+    "total_interactions": 5,
+    "avg_watch_s": 4.33
    }
   }
  ],
