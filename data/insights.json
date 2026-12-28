@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-27T17:01+00:00",
+ "updated": "2026-12-28T11:01+00:00",
  "posts_measured": 283,
  "basic_only": false,
  "by_type": {
   "reel": {
-   "avg": 138.3,
+   "avg": 138.4,
    "n": 207
   },
   "carousel": {
@@ -22,11 +22,11 @@
    "n": 36
   },
   "story": {
-   "avg": 141.3,
+   "avg": 141.4,
    "n": 105
   },
   "pixel_art": {
-   "avg": 148.9,
+   "avg": 149.1,
    "n": 2
   },
   "chalkboard": {
@@ -38,7 +38,7 @@
    "n": 2
   },
   "ps2": {
-   "avg": 142.6,
+   "avg": 143.2,
    "n": 2
   },
   "comic": {
@@ -50,15 +50,15 @@
    "n": 3
   },
   "minimal_line": {
-   "avg": 151.7,
+   "avg": 152.3,
    "n": 2
   },
   "cgi_motion": {
-   "avg": 159.9,
+   "avg": 160.1,
    "n": 3
   },
   "lego": {
-   "avg": 133.5,
+   "avg": 133.9,
    "n": 2
   },
   "explainer_3d": {
@@ -72,7 +72,7 @@
  },
  "by_pillar": {
   "an AI assistant answering website visitors 24/7 (before vs after)": {
-   "avg": 138.6,
+   "avg": 138.7,
    "n": 21
   },
   "losing customers because nobody replies fast enough": {
@@ -80,7 +80,7 @@
    "n": 40
   },
   "turning website visitors into leads and booked demos": {
-   "avg": 136.5,
+   "avg": 136.8,
    "n": 35
   },
   "answering customers in any language automatically": {
@@ -100,11 +100,11 @@
    "n": 11
   },
   "what happens after hours when your website gets a question": {
-   "avg": 122.2,
+   "avg": 122.3,
    "n": 10
   },
   "simple things a small business can put on autopilot this week, no tech skills": {
-   "avg": 148.1,
+   "avg": 148.3,
    "n": 12
   },
   "what to do when you get too many messages to answer": {
@@ -116,11 +116,11 @@
    "n": 1
   },
   "what happens behind the scenes when an AI assistant answers a customer": {
-   "avg": 145.2,
+   "avg": 145.4,
    "n": 2
   },
   "funny, relatable moments of running a small business (customers, messages, late replies)": {
-   "avg": 146.1,
+   "avg": 146.4,
    "n": 1
   },
   "one quick tip to turn more Instagram DMs and comments into customers": {
@@ -136,7 +136,7 @@
    "n": 4
   },
   "a small business day with vs without an assistant that answers for you": {
-   "avg": 153.4,
+   "avg": 153.8,
    "n": 1
   },
   "small website mistakes that make visitors leave without asking": {
@@ -148,11 +148,11 @@
    "n": 3
   },
   "how to answer the same customer questions once and never again": {
-   "avg": 137.0,
+   "avg": 138.1,
    "n": 1
   },
   "myths about AI for small businesses, explained like to a friend": {
-   "avg": 171.0,
+   "avg": 171.8,
    "n": 1
   },
   "tiny habits that make customers come back": {
@@ -170,7 +170,7 @@
  },
  "by_hook_type": {
   "pain": {
-   "avg": 136.7,
+   "avg": 136.8,
    "n": 81
   },
   "question": {
@@ -186,7 +186,7 @@
    "n": 4
   },
   "number": {
-   "avg": 141.8,
+   "avg": 141.9,
    "n": 24
   },
   "curiosity": {
@@ -216,7 +216,7 @@
    "n": 3
   },
   "20:01": {
-   "avg": 135.9,
+   "avg": 136.0,
    "n": 29
   },
   "08:01": {
@@ -228,11 +228,11 @@
    "n": 33
   },
   "10:31": {
-   "avg": 143.7,
+   "avg": 144.0,
    "n": 28
   },
   "13:01": {
-   "avg": 140.3,
+   "avg": 140.4,
    "n": 42
   },
   "18:54": {
@@ -252,7 +252,7 @@
    "n": 27
   },
   "19:01": {
-   "avg": 143.7,
+   "avg": 143.8,
    "n": 38
   },
   "20:54": {
@@ -352,7 +352,7 @@
    "n": 1
   },
   "11:37": {
-   "avg": 151.7,
+   "avg": 151.9,
    "n": 1
   },
   "11:39": {
@@ -364,7 +364,7 @@
    "n": 1
   },
   "11:44": {
-   "avg": 131.8,
+   "avg": 132.5,
    "n": 1
   },
   "11:47": {
@@ -384,7 +384,7 @@
    "n": 1
   },
   "11:57": {
-   "avg": 124.7,
+   "avg": 125.4,
    "n": 1
   },
   "11:59": {

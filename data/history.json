@@ -15836,5 +15836,71 @@
   "fb_link": "https://www.facebook.com/reel/1493695602206052",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-28T13:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-28T13:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/52280932229",
+  "topic": "Design studio customer questions handled automatically",
+  "pillar": "simple things a small business can put on autopilot this week, no tech skills",
+  "hook": "Missing website messages while working on client projects?",
+  "caption": "Your design studio stays busy with client work while new messages arrive on your website. Let your website handle the first reply so you never miss an inquiry.\n\nHow do you currently handle messages during busy project hours?\n\n#designstudio #branding #agency #automation #business",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Your hands are drawing sketches. A customer is waiting.",
+    "type": "pain"
+   },
+   {
+    "text": "Missing website messages while working on client projects?",
+    "type": "question"
+   },
+   {
+    "text": "Your design work is great, but your website is silent.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "real_footage",
+  "voice": "en-US-BrianMultilingualNeural",
+  "plan": {
+   "style": "real_footage",
+   "look": "real_footage",
+   "theme": "light",
+   "palette": "coral",
+   "business": "design studio",
+   "story_type": "contrast",
+   "ask": "a logo redesign",
+   "question": "Can you redesign our company logo by Friday?",
+   "clips": [
+    {
+     "id": "pixabay-87593",
+     "url": "https://pixabay.com/videos/id-87593/",
+     "by": "oybekostanov"
+    },
+    {
+     "id": "pixabay-366163",
+     "url": "https://pixabay.com/videos/id-366163/",
+     "by": "GIUSEPPE-DE-BERGOLIS"
+    },
+    {
+     "id": "pixabay-137260",
+     "url": "https://pixabay.com/videos/id-137260/",
+     "by": "blackmarketmusic"
+    },
+    {
+     "id": "pixabay-198445",
+     "url": "https://pixabay.com/videos/id-198445/",
+     "by": "MarvynMurdock"
+    }
+   ]
+  },
+  "ig_id": "18292905961291417",
+  "permalink": "https://www.instagram.com/reel/DhfW_MrgP_R/",
+  "fb_id": "1488005633512878",
+  "fb_link": "https://www.facebook.com/reel/1488005633512878",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
