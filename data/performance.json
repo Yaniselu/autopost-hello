@@ -5983,18 +5983,18 @@
   "permalink": "https://www.instagram.com/reel/DhYR3meO4-B/"
  },
  "18101098685150475": {
-  "fetched": "2026-12-28T17:01:19.465903+00:00",
+  "fetched": "2026-12-29T17:01:14.943920+00:00",
   "metrics": {
-   "views": 172,
-   "reach": 94,
+   "views": 174,
+   "reach": 95,
    "likes": 0,
    "comments": 0,
    "saved": 0,
    "shares": 0,
    "total_interactions": 0,
-   "avg_watch_s": 2.63
+   "avg_watch_s": 2.62
   },
-  "score": 139.35,
+  "score": 139.6,
   "type": "reel",
   "style": "cinematic",
   "pillar": "one-minute fixes that make a business look more professional online",
@@ -6005,18 +6005,18 @@
   "permalink": "https://www.instagram.com/reel/DhaNh-gt7Ym/"
  },
  "18105319613545154": {
-  "fetched": "2026-12-28T17:01:19.465903+00:00",
+  "fetched": "2026-12-29T17:01:14.943920+00:00",
   "metrics": {
-   "views": 284,
-   "reach": 191,
+   "views": 286,
+   "reach": 193,
    "likes": 2,
    "comments": 0,
    "saved": 0,
    "shares": 3,
    "total_interactions": 5,
-   "avg_watch_s": 4.33
+   "avg_watch_s": 4.3
   },
-  "score": 178.63,
+  "score": 178.69,
   "type": "reel",
   "style": "real_footage",
   "pillar": "how to stop losing customers on evenings and weekends",
@@ -6027,17 +6027,17 @@
   "permalink": "https://www.instagram.com/reel/Dha2KP3BRyM/"
  },
  "18218249956364701": {
-  "fetched": "2026-12-28T17:01:19.465903+00:00",
+  "fetched": "2026-12-29T17:01:14.943920+00:00",
   "metrics": {
-   "views": 305,
-   "reach": 68,
+   "views": 334,
+   "reach": 73,
    "likes": 1,
    "comments": 0,
    "saved": 0,
    "shares": 0,
    "total_interactions": 1
   },
-  "score": 144.09,
+  "score": 146.35,
   "type": "carousel",
   "style": null,
   "pillar": "why showing prices and answers upfront gets more sales",
@@ -6048,18 +6048,18 @@
   "permalink": "https://www.instagram.com/p/DhcxoGXoOB_/"
  },
  "18135825889882013": {
-  "fetched": "2026-12-28T17:01:19.465903+00:00",
+  "fetched": "2026-12-29T17:01:14.943920+00:00",
   "metrics": {
-   "views": 244,
-   "reach": 164,
+   "views": 248,
+   "reach": 167,
    "likes": 0,
    "comments": 0,
    "saved": 1,
    "shares": 0,
    "total_interactions": 1,
-   "avg_watch_s": 2.95
+   "avg_watch_s": 3.03
   },
-  "score": 154.33,
+  "score": 155.06,
   "type": "reel",
   "style": "real_footage",
   "pillar": "simple things a small business can put on autopilot this week, no tech skills",
@@ -6070,18 +6070,18 @@
   "permalink": "https://www.instagram.com/reel/DhdbV6UBtNP/"
  },
  "18292905961291417": {
-  "fetched": "2026-12-28T17:01:19.465903+00:00",
+  "fetched": "2026-12-29T17:01:14.943920+00:00",
   "metrics": {
-   "views": 115,
-   "reach": 59,
+   "views": 137,
+   "reach": 79,
    "likes": 0,
    "comments": 0,
    "saved": 0,
    "shares": 0,
    "total_interactions": 0,
-   "avg_watch_s": 2.46
+   "avg_watch_s": 2.17
   },
-  "score": 128.68,
+  "score": 131.86,
   "type": "reel",
   "style": "real_footage",
   "pillar": "simple things a small business can put on autopilot this week, no tech skills",
@@ -6090,5 +6090,48 @@
   "hour": "13:01",
   "time": "2026-12-28T13:01+02:00",
   "permalink": "https://www.instagram.com/reel/DhfW_MrgP_R/"
+ },
+ "18125902310003810": {
+  "fetched": "2026-12-29T17:01:14.943920+00:00",
+  "metrics": {
+   "views": 174,
+   "reach": 108,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 0,
+   "avg_watch_s": 3.01
+  },
+  "score": 141.16,
+  "type": "reel",
+  "style": "real_footage",
+  "pillar": "why showing prices and answers upfront gets more sales",
+  "hook_type": "question",
+  "hook": "What happens when you cannot answer website messages?",
+  "hour": "19:01",
+  "time": "2026-12-28T19:01+02:00",
+  "permalink": "https://www.instagram.com/reel/DhgAGcMhJ-j/"
+ },
+ "17895112419689504": {
+  "fetched": "2026-12-29T17:01:14.943920+00:00",
+  "metrics": {
+   "views": 248,
+   "reach": 49,
+   "likes": 0,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 0
+  },
+  "score": 137.94,
+  "type": "carousel",
+  "style": null,
+  "pillar": "how to stop losing customers on evenings and weekends",
+  "hook_type": null,
+  "hook": "Stop losing *weekend* sales",
+  "hour": "13:01",
+  "time": "2026-12-29T13:01+02:00",
+  "permalink": "https://www.instagram.com/p/Dhh70FCjxX_/"
  }
 }

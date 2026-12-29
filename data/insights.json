@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-29T11:02+00:00",
- "posts_measured": 285,
+ "updated": "2026-12-29T17:01+00:00",
+ "posts_measured": 287,
  "basic_only": false,
  "by_type": {
   "reel": {
    "avg": 138.5,
-   "n": 209
+   "n": 210
   },
   "carousel": {
    "avg": 140.9,
-   "n": 76
+   "n": 77
   }
  },
  "by_style": {
@@ -66,8 +66,8 @@
    "n": 2
   },
   "real_footage": {
-   "avg": 153.9,
-   "n": 3
+   "avg": 151.7,
+   "n": 4
   }
  },
  "by_pillar": {
@@ -104,7 +104,7 @@
    "n": 10
   },
   "simple things a small business can put on autopilot this week, no tech skills": {
-   "avg": 147.4,
+   "avg": 147.7,
    "n": 14
   },
   "what to do when you get too many messages to answer": {
@@ -132,8 +132,8 @@
    "n": 1
   },
   "how to stop losing customers on evenings and weekends": {
-   "avg": 154.7,
-   "n": 4
+   "avg": 151.3,
+   "n": 5
   },
   "a small business day with vs without an assistant that answers for you": {
    "avg": 153.8,
@@ -144,8 +144,8 @@
    "n": 1
   },
   "why showing prices and answers upfront gets more sales": {
-   "avg": 147.2,
-   "n": 3
+   "avg": 146.3,
+   "n": 4
   },
   "how to answer the same customer questions once and never again": {
    "avg": 138.1,
@@ -164,7 +164,7 @@
    "n": 1
   },
   "one-minute fixes that make a business look more professional online": {
-   "avg": 139.3,
+   "avg": 139.6,
    "n": 1
   }
  },
@@ -174,8 +174,8 @@
    "n": 81
   },
   "question": {
-   "avg": 143.0,
-   "n": 76
+   "avg": 143.1,
+   "n": 77
   },
   "bold_claim": {
    "avg": 113.3,
@@ -232,8 +232,8 @@
    "n": 28
   },
   "13:01": {
-   "avg": 140.3,
-   "n": 43
+   "avg": 140.4,
+   "n": 44
   },
   "18:54": {
    "avg": 147.5,
@@ -252,8 +252,8 @@
    "n": 27
   },
   "19:01": {
-   "avg": 144.1,
-   "n": 39
+   "avg": 144.0,
+   "n": 40
   },
   "20:54": {
    "avg": 137.2,
@@ -1227,6 +1227,23 @@
     "shares": 3,
     "total_interactions": 5,
     "avg_watch_s": 4.33
+   }
+  },
+  {
+   "hook": "Are you missing messages while training clients?",
+   "type": "reel",
+   "style": "real_footage",
+   "score": 178.69,
+   "permalink": "https://www.instagram.com/reel/Dha2KP3BRyM/",
+   "metrics": {
+    "views": 286,
+    "reach": 193,
+    "likes": 2,
+    "comments": 0,
+    "saved": 0,
+    "shares": 3,
+    "total_interactions": 5,
+    "avg_watch_s": 4.3
    }
   }
  ],

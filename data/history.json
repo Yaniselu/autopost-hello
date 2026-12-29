@@ -15990,5 +15990,71 @@
   "fb_link": "https://www.facebook.com/1491182390739007_122122288233546258",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-29T19:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-29T19:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/52569793052",
+  "topic": "Automating website questions during busy dinner hours",
+  "pillar": "simple things a small business can put on autopilot this week, no tech skills",
+  "hook": "What happens when website messages arrive during dinner rush?",
+  "caption": "During a busy dinner service, nobody has time to answer website messages about terrace seating. An assistant on your website can answer questions and reserve tables while your team cooks. How do you handle customer questions during your peak hours?\n\n#restaurantowner #smallbusiness #customersupport #hospitality #businessautomation",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Your hands are tossing vegetables while a customer is waiting.",
+    "type": "pain"
+   },
+   {
+    "text": "What happens when website messages arrive during dinner rush?",
+    "type": "question"
+   },
+   {
+    "text": "You are cooking dinner while your website loses a customer.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "real_footage",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "plan": {
+   "style": "real_footage",
+   "look": "real_footage",
+   "theme": "light",
+   "palette": "coral",
+   "business": "restaurant",
+   "story_type": "owner",
+   "ask": "the terrace",
+   "question": "Is your outdoor terrace open for dinner tonight?",
+   "clips": [
+    {
+     "id": "pixabay-24999",
+     "url": "https://pixabay.com/videos/id-24999/",
+     "by": "Engin_Akyurt"
+    },
+    {
+     "id": "pixabay-174005",
+     "url": "https://pixabay.com/videos/id-174005/",
+     "by": "Amorn_mimi"
+    },
+    {
+     "id": "pixabay-227131",
+     "url": "https://pixabay.com/videos/id-227131/",
+     "by": "kurt_BID"
+    },
+    {
+     "id": "pixabay-174220",
+     "url": "https://pixabay.com/videos/id-174220/",
+     "by": "GreenCardShow"
+    }
+   ]
+  },
+  "ig_id": "18121635281160421",
+  "permalink": "https://www.instagram.com/reel/Dhik37nsbVw/",
+  "fb_id": "1490384252652960",
+  "fb_link": "https://www.facebook.com/reel/1490384252652960",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
