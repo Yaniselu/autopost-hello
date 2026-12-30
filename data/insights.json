@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T17:01+00:00",
+ "updated": "2026-12-30T11:02+00:00",
  "posts_measured": 287,
  "basic_only": false,
  "by_type": {
@@ -8,17 +8,17 @@
    "n": 210
   },
   "carousel": {
-   "avg": 140.9,
+   "avg": 141.0,
    "n": 77
   }
  },
  "by_style": {
   "cinematic": {
-   "avg": 129.4,
+   "avg": 129.5,
    "n": 41
   },
   "liquid_glass": {
-   "avg": 129.4,
+   "avg": 129.5,
    "n": 36
   },
   "story": {
@@ -30,35 +30,35 @@
    "n": 2
   },
   "chalkboard": {
-   "avg": 152.5,
+   "avg": 152.8,
    "n": 3
   },
   "glow_sketch": {
-   "avg": 157.2,
+   "avg": 157.5,
    "n": 2
   },
   "ps2": {
-   "avg": 143.5,
+   "avg": 143.6,
    "n": 2
   },
   "comic": {
-   "avg": 149.8,
+   "avg": 150.0,
    "n": 2
   },
   "flat_vector": {
-   "avg": 158.9,
+   "avg": 159.1,
    "n": 3
   },
   "minimal_line": {
-   "avg": 152.2,
+   "avg": 152.3,
    "n": 2
   },
   "cgi_motion": {
-   "avg": 160.7,
+   "avg": 160.8,
    "n": 3
   },
   "lego": {
-   "avg": 134.4,
+   "avg": 134.5,
    "n": 2
   },
   "explainer_3d": {
@@ -66,7 +66,7 @@
    "n": 2
   },
   "real_footage": {
-   "avg": 151.7,
+   "avg": 152.9,
    "n": 4
   }
  },
@@ -104,7 +104,7 @@
    "n": 10
   },
   "simple things a small business can put on autopilot this week, no tech skills": {
-   "avg": 147.7,
+   "avg": 148.1,
    "n": 14
   },
   "what to do when you get too many messages to answer": {
@@ -112,7 +112,7 @@
    "n": 1
   },
   "customer service stories with a twist ending": {
-   "avg": 143.4,
+   "avg": 143.9,
    "n": 1
   },
   "what happens behind the scenes when an AI assistant answers a customer": {
@@ -124,19 +124,19 @@
    "n": 1
   },
   "one quick tip to turn more Instagram DMs and comments into customers": {
-   "avg": 153.0,
+   "avg": 153.4,
    "n": 1
   },
   "what customers really think when a business replies late (simple psychology)": {
-   "avg": 156.8,
+   "avg": 157.5,
    "n": 1
   },
   "how to stop losing customers on evenings and weekends": {
-   "avg": 151.3,
+   "avg": 152.5,
    "n": 5
   },
   "a small business day with vs without an assistant that answers for you": {
-   "avg": 153.8,
+   "avg": 153.9,
    "n": 1
   },
   "small website mistakes that make visitors leave without asking": {
@@ -144,7 +144,7 @@
    "n": 1
   },
   "why showing prices and answers upfront gets more sales": {
-   "avg": 146.3,
+   "avg": 146.7,
    "n": 4
   },
   "how to answer the same customer questions once and never again": {
@@ -156,15 +156,15 @@
    "n": 1
   },
   "tiny habits that make customers come back": {
-   "avg": 154.2,
+   "avg": 154.3,
    "n": 1
   },
   "how big brands reply in seconds and how a small shop can do the same": {
-   "avg": 147.7,
+   "avg": 147.8,
    "n": 1
   },
   "one-minute fixes that make a business look more professional online": {
-   "avg": 139.6,
+   "avg": 140.5,
    "n": 1
   }
  },
@@ -174,7 +174,7 @@
    "n": 81
   },
   "question": {
-   "avg": 143.1,
+   "avg": 143.2,
    "n": 77
   },
   "bold_claim": {
@@ -232,7 +232,7 @@
    "n": 28
   },
   "13:01": {
-   "avg": 140.4,
+   "avg": 140.6,
    "n": 44
   },
   "18:54": {
@@ -252,7 +252,7 @@
    "n": 27
   },
   "19:01": {
-   "avg": 144.0,
+   "avg": 144.2,
    "n": 40
   },
   "20:54": {
@@ -356,7 +356,7 @@
    "n": 1
   },
   "11:39": {
-   "avg": 153.6,
+   "avg": 153.9,
    "n": 1
   },
   "11:41": {
@@ -368,23 +368,23 @@
    "n": 1
   },
   "11:47": {
-   "avg": 149.0,
+   "avg": 149.3,
    "n": 1
   },
   "11:49": {
-   "avg": 156.9,
+   "avg": 157.3,
    "n": 1
   },
   "11:52": {
-   "avg": 166.4,
+   "avg": 166.5,
    "n": 1
   },
   "11:54": {
-   "avg": 155.9,
+   "avg": 156.1,
    "n": 1
   },
   "11:57": {
-   "avg": 125.4,
+   "avg": 125.6,
    "n": 1
   },
   "11:59": {
@@ -392,7 +392,7 @@
    "n": 1
   },
   "19:03": {
-   "avg": 154.2,
+   "avg": 154.3,
    "n": 1
   }
  },
@@ -1244,6 +1244,23 @@
     "shares": 3,
     "total_interactions": 5,
     "avg_watch_s": 4.3
+   }
+  },
+  {
+   "hook": "Are you missing messages while training clients?",
+   "type": "reel",
+   "style": "real_footage",
+   "score": 179.04,
+   "permalink": "https://www.instagram.com/reel/Dha2KP3BRyM/",
+   "metrics": {
+    "views": 291,
+    "reach": 195,
+    "likes": 2,
+    "comments": 0,
+    "saved": 0,
+    "shares": 3,
+    "total_interactions": 5,
+    "avg_watch_s": 4.28
    }
   }
  ],
