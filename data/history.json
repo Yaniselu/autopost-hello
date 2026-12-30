@@ -16122,5 +16122,71 @@
   "fb_link": "https://www.facebook.com/reel/2707911952964767",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-30T19:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-30T19:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/52797552727",
+  "topic": "how to stop losing customers on evenings and weekends",
+  "pillar": "how to stop losing customers on evenings and weekends",
+  "hook": "What happens when you cannot answer the phone?",
+  "caption": "When your hands are busy styling hair, website messages pile up. An automated assistant answers questions and books appointments instantly so you never miss a client. How do you currently handle weekend messages?\n\n#hairsalon #smallbusiness #salonowner #customercare #automation",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "What happens when you cannot answer the phone?",
+    "type": "question"
+   },
+   {
+    "text": "Your hair salon is losing bookings right now.",
+    "type": "pain"
+   },
+   {
+    "text": "Stop missing customer questions while working.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "real_footage",
+  "voice": "en-US-BrianMultilingualNeural",
+  "plan": {
+   "style": "real_footage",
+   "look": "real_footage",
+   "theme": "light",
+   "palette": "violet",
+   "business": "hair salon",
+   "story_type": "lesson",
+   "ask": "a wedding hairstyle",
+   "question": "Can I book a trial for a wedding updo?",
+   "clips": [
+    {
+     "id": "pixabay-51905",
+     "url": "https://pixabay.com/videos/id-51905/",
+     "by": "chuduyen215"
+    },
+    {
+     "id": "pixabay-183448",
+     "url": "https://pixabay.com/videos/id-183448/",
+     "by": "Amorn_mimi"
+    },
+    {
+     "id": "pixabay-50737",
+     "url": "https://pixabay.com/videos/id-50737/",
+     "by": "chuduyen215"
+    },
+    {
+     "id": "pixabay-51909",
+     "url": "https://pixabay.com/videos/id-51909/",
+     "by": "chuduyen215"
+    }
+   ]
+  },
+  "ig_id": "18115392872304792",
+  "permalink": "https://www.instagram.com/reel/DhlJdJwR67H/",
+  "fb_id": "1171379469015012",
+  "fb_link": "https://www.facebook.com/reel/1171379469015012",
+  "status": "posted",
+  "repost": "ok"
  }
 ]

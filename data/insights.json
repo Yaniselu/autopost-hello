@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-30T11:02+00:00",
- "posts_measured": 287,
+ "updated": "2026-12-30T17:01+00:00",
+ "posts_measured": 289,
  "basic_only": false,
  "by_type": {
   "reel": {
-   "avg": 138.5,
-   "n": 210
+   "avg": 138.6,
+   "n": 212
   },
   "carousel": {
    "avg": 141.0,
@@ -66,8 +66,8 @@
    "n": 2
   },
   "real_footage": {
-   "avg": 152.9,
-   "n": 4
+   "avg": 149.1,
+   "n": 6
   }
  },
  "by_pillar": {
@@ -104,8 +104,8 @@
    "n": 10
   },
   "simple things a small business can put on autopilot this week, no tech skills": {
-   "avg": 148.1,
-   "n": 14
+   "avg": 147.8,
+   "n": 15
   },
   "what to do when you get too many messages to answer": {
    "avg": 132.2,
@@ -144,8 +144,8 @@
    "n": 1
   },
   "why showing prices and answers upfront gets more sales": {
-   "avg": 146.7,
-   "n": 4
+   "avg": 145.3,
+   "n": 5
   },
   "how to answer the same customer questions once and never again": {
    "avg": 138.1,
@@ -170,12 +170,12 @@
  },
  "by_hook_type": {
   "pain": {
-   "avg": 136.8,
-   "n": 81
+   "avg": 136.9,
+   "n": 82
   },
   "question": {
    "avg": 143.2,
-   "n": 77
+   "n": 78
   },
   "bold_claim": {
    "avg": 113.3,
@@ -233,7 +233,7 @@
   },
   "13:01": {
    "avg": 140.6,
-   "n": 44
+   "n": 45
   },
   "18:54": {
    "avg": 147.5,
@@ -253,7 +253,7 @@
   },
   "19:01": {
    "avg": 144.2,
-   "n": 40
+   "n": 41
   },
   "20:54": {
    "avg": 137.2,

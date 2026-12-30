@@ -6133,5 +6133,49 @@
   "hour": "13:01",
   "time": "2026-12-29T13:01+02:00",
   "permalink": "https://www.instagram.com/p/Dhh70FCjxX_/"
+ },
+ "18121635281160421": {
+  "fetched": "2026-12-30T17:01:17.731187+00:00",
+  "metrics": {
+   "views": 165,
+   "reach": 89,
+   "likes": 1,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 1,
+   "avg_watch_s": 3.75
+  },
+  "score": 143.8,
+  "type": "reel",
+  "style": "real_footage",
+  "pillar": "simple things a small business can put on autopilot this week, no tech skills",
+  "hook_type": "question",
+  "hook": "What happens when website messages arrive during dinner rush?",
+  "hour": "19:01",
+  "time": "2026-12-29T19:01+02:00",
+  "permalink": "https://www.instagram.com/reel/Dhik37nsbVw/"
+ },
+ "18115997465526401": {
+  "fetched": "2026-12-30T17:01:17.731187+00:00",
+  "metrics": {
+   "views": 141,
+   "reach": 70,
+   "likes": 1,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 1,
+   "avg_watch_s": 3.62
+  },
+  "score": 139.38,
+  "type": "reel",
+  "style": "real_footage",
+  "pillar": "why showing prices and answers upfront gets more sales",
+  "hook_type": "pain",
+  "hook": "Your hands are pulling espresso. A customer is waiting.",
+  "hour": "13:01",
+  "time": "2026-12-30T13:01+02:00",
+  "permalink": "https://www.instagram.com/reel/DhkgeX2Arv-/"
  }
 }
