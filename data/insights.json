@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-30T17:01+00:00",
- "posts_measured": 289,
+ "updated": "2026-12-31T11:03+00:00",
+ "posts_measured": 290,
  "basic_only": false,
  "by_type": {
   "reel": {
    "avg": 138.6,
-   "n": 212
+   "n": 213
   },
   "carousel": {
    "avg": 141.0,
@@ -30,23 +30,23 @@
    "n": 2
   },
   "chalkboard": {
-   "avg": 152.8,
+   "avg": 153.2,
    "n": 3
   },
   "glow_sketch": {
-   "avg": 157.5,
+   "avg": 157.6,
    "n": 2
   },
   "ps2": {
-   "avg": 143.6,
+   "avg": 143.8,
    "n": 2
   },
   "comic": {
-   "avg": 150.0,
+   "avg": 150.1,
    "n": 2
   },
   "flat_vector": {
-   "avg": 159.1,
+   "avg": 159.2,
    "n": 3
   },
   "minimal_line": {
@@ -54,7 +54,7 @@
    "n": 2
   },
   "cgi_motion": {
-   "avg": 160.8,
+   "avg": 161.2,
    "n": 3
   },
   "lego": {
@@ -62,12 +62,12 @@
    "n": 2
   },
   "explainer_3d": {
-   "avg": 140.6,
+   "avg": 140.7,
    "n": 2
   },
   "real_footage": {
-   "avg": 149.1,
-   "n": 6
+   "avg": 148.8,
+   "n": 7
   }
  },
  "by_pillar": {
@@ -104,7 +104,7 @@
    "n": 10
   },
   "simple things a small business can put on autopilot this week, no tech skills": {
-   "avg": 147.8,
+   "avg": 148.0,
    "n": 15
   },
   "what to do when you get too many messages to answer": {
@@ -124,35 +124,35 @@
    "n": 1
   },
   "one quick tip to turn more Instagram DMs and comments into customers": {
-   "avg": 153.4,
+   "avg": 153.5,
    "n": 1
   },
   "what customers really think when a business replies late (simple psychology)": {
-   "avg": 157.5,
+   "avg": 157.7,
    "n": 1
   },
   "how to stop losing customers on evenings and weekends": {
-   "avg": 152.5,
-   "n": 5
+   "avg": 151.5,
+   "n": 6
   },
   "a small business day with vs without an assistant that answers for you": {
-   "avg": 153.9,
+   "avg": 154.3,
    "n": 1
   },
   "small website mistakes that make visitors leave without asking": {
-   "avg": 165.6,
+   "avg": 165.9,
    "n": 1
   },
   "why showing prices and answers upfront gets more sales": {
-   "avg": 145.3,
+   "avg": 145.8,
    "n": 5
   },
   "how to answer the same customer questions once and never again": {
-   "avg": 138.1,
+   "avg": 138.2,
    "n": 1
   },
   "myths about AI for small businesses, explained like to a friend": {
-   "avg": 173.0,
+   "avg": 173.1,
    "n": 1
   },
   "tiny habits that make customers come back": {
@@ -174,8 +174,8 @@
    "n": 82
   },
   "question": {
-   "avg": 143.2,
-   "n": 78
+   "avg": 143.3,
+   "n": 79
   },
   "bold_claim": {
    "avg": 113.3,
@@ -212,7 +212,7 @@
    "n": 1
   },
   "19:02": {
-   "avg": 154.4,
+   "avg": 154.5,
    "n": 3
   },
   "20:01": {
@@ -232,7 +232,7 @@
    "n": 28
   },
   "13:01": {
-   "avg": 140.6,
+   "avg": 140.7,
    "n": 45
   },
   "18:54": {
@@ -253,7 +253,7 @@
   },
   "19:01": {
    "avg": 144.2,
-   "n": 41
+   "n": 42
   },
   "20:54": {
    "avg": 137.2,

@@ -1,11 +1,11 @@
 {
- "time": "2026-12-28T11:01:25.015749+00:00",
+ "time": "2026-12-31T11:03:45.629328+00:00",
  "media_count": 30,
  "guide": {
-  "what_they_sell": "AI-powered website assistants that provide 24/7 multilingual customer support and automation for small businesses.",
-  "audience": "Small business owners, entrepreneurs, local service providers, e-commerce stores, and gym/restaurant owners who want to automate customer support and stop missing after-hours messages.",
-  "language": "English (with occasional Romanian posts)",
-  "tone": "Pragmatic, direct, problem-aware, helpful, and empathetic to business owners' busy schedules.",
+  "what_they_sell": "AI-powered automated assistants built on n8n for websites to respond to customers 24/7 in any language.",
+  "audience": "Small business owners, local service providers, solopreneurs, and entrepreneurs (e.g., hair salons, gyms, cafes, barbers).",
+  "language": "English (with occasional Romanian for localized posts).",
+  "tone": "Pragmatic, empathetic, helpful, direct, and business-focused.",
   "recurring_topics": [
    "Slow website response times losing leads",
    "The cost of manual data entry and busywork",
@@ -69,7 +69,11 @@
    "After-hours customer inquiries and lost weekend sales",
    "Automating repetitive FAQs to save time",
    "Fast response times building immediate trust",
-   "Not needing technical or coding skills to use AI"
+   "Not needing technical or coding skills to use AI",
+   "Handling customer inquiries after hours",
+   "Saving time by automating repetitive website questions",
+   "Preventing missed sales while busy working hands-on (training, styling, baking)",
+   "Instant replies building customer trust"
   ],
   "best_performing_patterns": [
    "Event coverage and community engagement (e.g., Craiova Hackathon posts)",
@@ -122,7 +126,10 @@
    "Engaging questions at the end of captions to drive community interaction",
    "Relatable pain-point hooks addressing lost customers or busy schedules",
    "Engaging questions at the end of captions to drive comments",
-   "Short, punchy carousel or reel text addressing a specific business friction point"
+   "Short, punchy carousel or reel text addressing a specific business friction point",
+   "Relatable pain-point questions tied to a specific profession or situation",
+   "Playful holiday or conceptual reels paired with thoughtful engagement questions",
+   "Conversational captions prompting comments or asking about workflow struggles"
   ],
   "hook_examples": [
    "Most website visitors leave if they do not get an immediate answer.",
@@ -173,10 +180,11 @@
    "Late night messages shouldn't wait until morning.",
    "Stop spending hours answering the same website questions every day.",
    "Moșul are elfi. Tu pe cine ai?",
-   "Are you missing messages while training clients?"
+   "Are you missing messages while training clients?",
+   "When your hands are busy styling hair, website messages pile up."
   ],
-  "cta_style": "Action-oriented and low-friction: either 'Comment DEMO and we'll send you a free demo in DM', 'Save this for later', or an engaging question prompting replies.",
-  "visual_notes": "Clean typography, minimalist branding with dark overlays or high-contrast text, 3D animated character illustrations, and professional UI mockups of laptops and smartphones.",
+  "cta_style": "Ask a relevant question about their current business workflow or invite them to comment DEMO for a free demo in DMs.",
+  "visual_notes": "Short vertical video reels and clean feed carousels, featuring bold white overlay text on muted background video footage or simple 3D animated scenarios.",
   "do": [
    "Focus heavily on the pain of delayed responses and lost revenue",
    "Keep text overlays clear and easy to read on mobile",
@@ -227,7 +235,10 @@
    "Always include the 'Comment DEMO' call to action",
    "Address specific operational pain points of small business owners",
    "Use engaging questions to spark community conversation",
-   "Highlight the cost of slow replies or missed messages"
+   "Highlight the cost of slow replies or missed messages",
+   "Focus on specific daily pain points of small business owners",
+   "Include engaging questions at the end of captions",
+   "Keep sentences short and punchy"
   ],
   "dont": [
    "Use overly technical jargon without explaining the business benefit",
@@ -275,7 +286,9 @@
    "Make captions overly long or academic",
    "Forget to ask an engagement question at the end of the post",
    "Use overly complex tech jargon or complicated setup instructions",
-   "Post without a clear call-to-action or engagement prompt"
+   "Post without a clear call-to-action or engagement prompt",
+   "Use overly technical jargon about AI or workflows without context",
+   "Ignore the specific industry context of small business owners"
   ]
  }
 }
