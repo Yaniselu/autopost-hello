@@ -16205,5 +16205,71 @@
   "fb_link": "https://www.facebook.com/1491182390739007_122122836537546258",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2026-12-31T19:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2026-12-31T19:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/53004344530",
+  "topic": "Handling gym questions during peak hours",
+  "pillar": "small website mistakes that make visitors leave without asking",
+  "hook": "What happens when you are busy training?",
+  "caption": "When a gym is packed with clients, nobody is watching the website inbox. An instant reply keeps new members moving forward.\n\nHow do you currently handle messages during peak hours?\n\n#gymowner #fitnessbusiness #smallbiz #automation #leadgeneration",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "What happens when you are busy training?",
+    "type": "question"
+   },
+   {
+    "text": "Your gym is busy. Your website is losing leads.",
+    "type": "pain"
+   },
+   {
+    "text": "Stop missing website questions during your workout classes.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "real_footage",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "plan": {
+   "style": "real_footage",
+   "look": "real_footage",
+   "theme": "light",
+   "palette": "cobalt",
+   "business": "gym",
+   "story_type": "owner",
+   "ask": "a personal trainer",
+   "question": "Can I join a beginner weight class tonight?",
+   "clips": [
+    {
+     "id": "pixabay-135161",
+     "url": "https://pixabay.com/videos/id-135161/",
+     "by": "blackmarketmusic"
+    },
+    {
+     "id": "pixabay-366163",
+     "url": "https://pixabay.com/videos/id-366163/",
+     "by": "GIUSEPPE-DE-BERGOLIS"
+    },
+    {
+     "id": "pixabay-135156",
+     "url": "https://pixabay.com/videos/id-135156/",
+     "by": "blackmarketmusic"
+    },
+    {
+     "id": "pixabay-116336",
+     "url": "https://pixabay.com/videos/id-116336/",
+     "by": "Ahmed020"
+    }
+   ]
+  },
+  "ig_id": "18431746318155585",
+  "permalink": "https://www.instagram.com/reel/DhnudstTaQ4/",
+  "fb_id": "1178010668564416",
+  "fb_link": "https://www.facebook.com/reel/1178010668564416",
+  "status": "posted",
+  "repost": "ok"
  }
 ]
