@@ -16342,5 +16342,71 @@
   "fb_link": "https://www.facebook.com/reel/1371386621735096",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2027-01-01T19:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2027-01-01T19:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/53169846218",
+  "topic": "Design studio customer brochure questions",
+  "pillar": "simple things a small business can put on autopilot this week, no tech skills",
+  "hook": "Why do website questions pile up during work hours?",
+  "caption": "Your team is busy sketching new ideas while website visitors wait for answers. Let your website handle the brochure requests automatically. What question do your clients ask most often?\n\n#designstudio #webdesign #businessautomation #smallbiz #customercare",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Your pencils are sketching. A customer is waiting.",
+    "type": "pain"
+   },
+   {
+    "text": "Why do website questions pile up during work hours?",
+    "type": "question"
+   },
+   {
+    "text": "Your studio is busy while website messages wait.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "real_footage",
+  "voice": "en-US-AvaMultilingualNeural",
+  "plan": {
+   "style": "real_footage",
+   "look": "real_footage",
+   "theme": "light",
+   "palette": "emerald",
+   "business": "design studio",
+   "story_type": "lesson",
+   "ask": "a brochure for an event",
+   "question": "Can I download the full event brochure now?",
+   "clips": [
+    {
+     "id": "pixabay-137248",
+     "url": "https://pixabay.com/videos/id-137248/",
+     "by": "blackmarketmusic"
+    },
+    {
+     "id": "pixabay-174005",
+     "url": "https://pixabay.com/videos/id-174005/",
+     "by": "Amorn_mimi"
+    },
+    {
+     "id": "pixabay-69952",
+     "url": "https://pixabay.com/videos/id-69952/",
+     "by": "zameenaasman172"
+    },
+    {
+     "id": "pixabay-198445",
+     "url": "https://pixabay.com/videos/id-198445/",
+     "by": "MarvynMurdock"
+    }
+   ]
+  },
+  "ig_id": "17900163774616117",
+  "permalink": "https://www.instagram.com/reel/DhqS6vnP3A-/",
+  "fb_id": "1897295598252905",
+  "fb_link": "https://www.facebook.com/reel/1897295598252905",
+  "status": "posted",
+  "repost": "ok"
  }
 ]

@@ -1,11 +1,11 @@
 {
- "updated": "2027-01-01T11:01+00:00",
- "posts_measured": 292,
+ "updated": "2027-01-01T17:01+00:00",
+ "posts_measured": 293,
  "basic_only": false,
  "by_type": {
   "reel": {
    "avg": 138.7,
-   "n": 214
+   "n": 215
   },
   "carousel": {
    "avg": 141.0,
@@ -66,8 +66,8 @@
    "n": 2
   },
   "real_footage": {
-   "avg": 148.5,
-   "n": 8
+   "avg": 148.6,
+   "n": 9
   }
  },
  "by_pillar": {
@@ -132,8 +132,8 @@
    "n": 1
   },
   "how to stop losing customers on evenings and weekends": {
-   "avg": 152.2,
-   "n": 6
+   "avg": 151.8,
+   "n": 7
   },
   "a small business day with vs without an assistant that answers for you": {
    "avg": 154.4,
@@ -174,8 +174,8 @@
    "n": 82
   },
   "question": {
-   "avg": 143.3,
-   "n": 80
+   "avg": 143.4,
+   "n": 81
   },
   "bold_claim": {
    "avg": 113.3,
@@ -232,8 +232,8 @@
    "n": 28
   },
   "13:01": {
-   "avg": 140.9,
-   "n": 46
+   "avg": 141.0,
+   "n": 47
   },
   "18:54": {
    "avg": 147.5,
