@@ -16271,5 +16271,76 @@
   "fb_link": "https://www.facebook.com/reel/1178010668564416",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2027-01-01T13:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2027-01-01T13:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/53129007277",
+  "topic": "how to stop losing customers on evenings and weekends",
+  "pillar": "how to stop losing customers on evenings and weekends",
+  "hook": "What happens when your hands are busy?",
+  "caption": "Saturday afternoon rush in the bakery means nobody is looking at the screen. A custom cake inquiry waits on the website until the assistant answers.\n\nHow do you handle customer messages when you are busy?\n\n#bakery #smallbiz #automation #customcake #businessowner",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Your hands are in the dough. A customer is waiting.",
+    "type": "pain"
+   },
+   {
+    "text": "What happens when your hands are busy?",
+    "type": "question"
+   },
+   {
+    "text": "A customer is typing while your hands are busy.",
+    "type": "curiosity"
+   }
+  ],
+  "style": "real_footage",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "plan": {
+   "style": "real_footage",
+   "look": "real_footage",
+   "theme": "light",
+   "palette": "cobalt",
+   "business": "bakery",
+   "story_type": "contrast",
+   "ask": "a custom cake",
+   "question": "Can you make a three tier chocolate birthday cake?",
+   "clips": [
+    {
+     "id": "pixabay-49549",
+     "url": "https://pixabay.com/videos/id-49549/",
+     "by": "x_OI"
+    },
+    {
+     "id": "pixabay-130647",
+     "url": "https://pixabay.com/videos/id-130647/",
+     "by": "SYG_Anime"
+    },
+    {
+     "id": "pixabay-254753",
+     "url": "https://pixabay.com/videos/id-254753/",
+     "by": "xBriantcx"
+    },
+    {
+     "id": "pixabay-130650",
+     "url": "https://pixabay.com/videos/id-130650/",
+     "by": "SYG_Anime"
+    },
+    {
+     "id": "pixabay-258562",
+     "url": "https://pixabay.com/videos/id-258562/",
+     "by": "SOÑA"
+    }
+   ]
+  },
+  "ig_id": "18102927698394641",
+  "permalink": "https://www.instagram.com/reel/DhpqC0Wtnbb/",
+  "fb_id": "1371386621735096",
+  "fb_link": "https://www.facebook.com/reel/1371386621735096",
+  "status": "posted",
+  "repost": "ok"
  }
 ]

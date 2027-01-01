@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-31T17:01+00:00",
- "posts_measured": 291,
+ "updated": "2027-01-01T11:01+00:00",
+ "posts_measured": 292,
  "basic_only": false,
  "by_type": {
   "reel": {
-   "avg": 138.6,
-   "n": 213
+   "avg": 138.7,
+   "n": 214
   },
   "carousel": {
-   "avg": 140.9,
+   "avg": 141.0,
    "n": 78
   }
  },
@@ -30,11 +30,11 @@
    "n": 2
   },
   "chalkboard": {
-   "avg": 153.2,
+   "avg": 153.3,
    "n": 3
   },
   "glow_sketch": {
-   "avg": 157.6,
+   "avg": 157.8,
    "n": 2
   },
   "ps2": {
@@ -42,15 +42,15 @@
    "n": 2
   },
   "comic": {
-   "avg": 150.1,
+   "avg": 150.3,
    "n": 2
   },
   "flat_vector": {
-   "avg": 159.2,
+   "avg": 159.3,
    "n": 3
   },
   "minimal_line": {
-   "avg": 152.3,
+   "avg": 152.7,
    "n": 2
   },
   "cgi_motion": {
@@ -66,8 +66,8 @@
    "n": 2
   },
   "real_footage": {
-   "avg": 148.8,
-   "n": 7
+   "avg": 148.5,
+   "n": 8
   }
  },
  "by_pillar": {
@@ -104,7 +104,7 @@
    "n": 10
   },
   "simple things a small business can put on autopilot this week, no tech skills": {
-   "avg": 148.0,
+   "avg": 148.1,
    "n": 15
   },
   "what to do when you get too many messages to answer": {
@@ -120,7 +120,7 @@
    "n": 2
   },
   "funny, relatable moments of running a small business (customers, messages, late replies)": {
-   "avg": 140.1,
+   "avg": 144.0,
    "n": 2
   },
   "one quick tip to turn more Instagram DMs and comments into customers": {
@@ -128,27 +128,27 @@
    "n": 1
   },
   "what customers really think when a business replies late (simple psychology)": {
-   "avg": 157.7,
+   "avg": 158.0,
    "n": 1
   },
   "how to stop losing customers on evenings and weekends": {
-   "avg": 151.5,
+   "avg": 152.2,
    "n": 6
   },
   "a small business day with vs without an assistant that answers for you": {
-   "avg": 154.3,
+   "avg": 154.4,
    "n": 1
   },
   "small website mistakes that make visitors leave without asking": {
-   "avg": 165.9,
-   "n": 1
+   "avg": 153.3,
+   "n": 2
   },
   "why showing prices and answers upfront gets more sales": {
-   "avg": 145.8,
+   "avg": 146.5,
    "n": 5
   },
   "how to answer the same customer questions once and never again": {
-   "avg": 138.2,
+   "avg": 138.9,
    "n": 1
   },
   "myths about AI for small businesses, explained like to a friend": {
@@ -156,7 +156,7 @@
    "n": 1
   },
   "tiny habits that make customers come back": {
-   "avg": 154.3,
+   "avg": 154.7,
    "n": 1
   },
   "how big brands reply in seconds and how a small shop can do the same": {
@@ -175,7 +175,7 @@
   },
   "question": {
    "avg": 143.3,
-   "n": 79
+   "n": 80
   },
   "bold_claim": {
    "avg": 113.3,
@@ -186,7 +186,7 @@
    "n": 4
   },
   "number": {
-   "avg": 141.9,
+   "avg": 142.0,
    "n": 24
   },
   "curiosity": {
@@ -232,7 +232,7 @@
    "n": 28
   },
   "13:01": {
-   "avg": 140.6,
+   "avg": 140.9,
    "n": 46
   },
   "18:54": {
@@ -252,8 +252,8 @@
    "n": 27
   },
   "19:01": {
-   "avg": 144.2,
-   "n": 42
+   "avg": 144.3,
+   "n": 43
   },
   "20:54": {
    "avg": 137.2,
@@ -392,7 +392,7 @@
    "n": 1
   },
   "19:03": {
-   "avg": 154.3,
+   "avg": 154.7,
    "n": 1
   }
  },
