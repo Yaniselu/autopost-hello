@@ -16425,5 +16425,71 @@
   "fb_link": "https://www.facebook.com/1491182390739007_122123287941546258",
   "status": "posted",
   "repost": "ok"
+ },
+ {
+  "time": "2027-01-02T19:01+02:00",
+  "type": "reel",
+  "mode": "scheduled",
+  "slot": "reel@2027-01-02T19:00:00+02:00",
+  "run_url": "https://github.com/Yaniselu/autopost-hello/actions/runs/53328598865",
+  "topic": "Answering Saturday appointment questions while cutting hair",
+  "pillar": "tiny habits that make customers come back",
+  "hook": "What happens when a customer asks for Saturday slots?",
+  "caption": "When your hands are busy with a client, online questions sit unread. An automatic website assistant answers instantly so you never lose a booking. How do you handle website questions during peak shop hours?\n\n#barbershopowner #smallbusiness #customerservice #barberlife #businessautomation",
+  "hook_type": "question",
+  "hook_options": [
+   {
+    "text": "Your hands are cutting hair. A customer is waiting.",
+    "type": "pain"
+   },
+   {
+    "text": "What happens when a customer asks for Saturday slots?",
+    "type": "question"
+   },
+   {
+    "text": "Your hands are busy while website messages pile up.",
+    "type": "bold_claim"
+   }
+  ],
+  "style": "real_footage",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "plan": {
+   "style": "real_footage",
+   "look": "real_footage",
+   "theme": "light",
+   "palette": "violet",
+   "business": "barber shop",
+   "story_type": "owner",
+   "ask": "Saturday appointments",
+   "question": "Do you have open slots for this Saturday?",
+   "clips": [
+    {
+     "id": "pixabay-378905",
+     "url": "https://pixabay.com/videos/id-378905/",
+     "by": "mostafa_meraji"
+    },
+    {
+     "id": "pixabay-174009",
+     "url": "https://pixabay.com/videos/id-174009/",
+     "by": "Amorn_mimi"
+    },
+    {
+     "id": "pixabay-378906",
+     "url": "https://pixabay.com/videos/id-378906/",
+     "by": "mostafa_meraji"
+    },
+    {
+     "id": "pixabay-378921",
+     "url": "https://pixabay.com/videos/id-378921/",
+     "by": "mostafa_meraji"
+    }
+   ]
+  },
+  "ig_id": "18142273558780914",
+  "permalink": "https://www.instagram.com/reel/Dhs38p9BtyF/",
+  "fb_id": "1492180689696397",
+  "fb_link": "https://www.facebook.com/reel/1492180689696397",
+  "status": "posted",
+  "repost": "ok"
  }
 ]

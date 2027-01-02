@@ -6286,5 +6286,26 @@
   "hour": "19:01",
   "time": "2027-01-01T19:01+02:00",
   "permalink": "https://www.instagram.com/reel/DhqS6vnP3A-/"
+ },
+ "17986282926139549": {
+  "fetched": "2027-01-02T17:01:49.848518+00:00",
+  "metrics": {
+   "views": 259,
+   "reach": 59,
+   "likes": 1,
+   "comments": 0,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 1
+  },
+  "score": 140.02,
+  "type": "carousel",
+  "style": null,
+  "pillar": "simple things a small business can put on autopilot this week, no tech skills",
+  "hook_type": null,
+  "hook": "Three tasks to put on *autopilot*",
+  "hour": "13:00",
+  "time": "2027-01-02T13:00+02:00",
+  "permalink": "https://www.instagram.com/p/DhsOV6OF4H0/"
  }
 }
